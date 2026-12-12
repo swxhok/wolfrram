@@ -1,0 +1,185 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      6664,        177]
+NotebookOptionsPosition[      6080,        159]
+NotebookOutlinePosition[      6490,        175]
+CellTagsIndexPosition[      6447,        172]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"FindDigitsSolution", "[", 
+    RowBox[{"numbers_List", ",", "target_Integer"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"operations", ",", "helper", ",", "solution"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"operations", "=", 
+       RowBox[{"{", 
+        RowBox[{"Plus", ",", "Subtract", ",", "Times", ",", "Divide"}], 
+        "}"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"helper", "[", 
+        RowBox[{
+        "remainingNums_List", ",", "currentValue_", ",", "expression_"}], 
+        "]"}], ":=", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"remainingNums", "\[Equal]", 
+          RowBox[{"{", "}"}]}], ",", 
+         RowBox[{"If", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"Round", "[", 
+             RowBox[{"currentValue", ",", 
+              RowBox[{"10", "^", 
+               RowBox[{"-", "5"}]}]}], "]"}], "\[Equal]", "target"}], ",", 
+           "expression", ",", "Nothing"}], "]"}], ",", 
+         RowBox[{
+          RowBox[{"Table", "[", 
+           RowBox[{
+            RowBox[{"With", "[", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"newNums", "=", 
+                 RowBox[{"Delete", "[", 
+                  RowBox[{"remainingNums", ",", "i"}], "]"}]}], ",", 
+                RowBox[{"num", "=", 
+                 RowBox[{"remainingNums", "[", 
+                  RowBox[{"[", "i", "]"}], "]"}]}]}], "}"}], ",", 
+              RowBox[{"Table", "[", 
+               RowBox[{
+                RowBox[{"Quiet", "[", 
+                 RowBox[{"With", "[", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"newValue", "=", 
+                    RowBox[{"op", "[", 
+                    RowBox[{"currentValue", ",", "num"}], "]"}]}], "}"}], ",", 
+                   RowBox[{"If", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"NumberQ", "[", "newValue", "]"}], "&&", 
+                    RowBox[{"IntegerQ", "[", "newValue", "]"}], "&&", 
+                    RowBox[{"newValue", "\[GreaterEqual]", "0"}]}], ",", 
+                    RowBox[{"helper", "[", 
+                    RowBox[{"newNums", ",", "newValue", ",", 
+                    RowBox[{"StringJoin", "[", 
+                    RowBox[{
+                    "\"\<(\>\"", ",", "expression", ",", "\"\< \>\"", ",", 
+                    RowBox[{"SymbolName", "[", "op", "]"}], ",", "\"\< \>\"", 
+                    ",", 
+                    RowBox[{"ToString", "[", "num", "]"}], ",", "\"\<)\>\""}],
+                     "]"}]}], "]"}], ",", "Nothing"}], "]"}]}], "]"}], "]"}], 
+                ",", 
+                RowBox[{"{", 
+                 RowBox[{"op", ",", "operations"}], "}"}]}], "]"}]}], "]"}], 
+            ",", 
+            RowBox[{"{", 
+             RowBox[{"i", ",", 
+              RowBox[{"Length", "[", "remainingNums", "]"}]}], "}"}]}], "]"}],
+           "//", "Flatten"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"solution", "=", 
+       RowBox[{
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"helper", "[", 
+           RowBox[{
+            RowBox[{"Rest", "[", "perm", "]"}], ",", 
+            RowBox[{"First", "[", "perm", "]"}], ",", 
+            RowBox[{"ToString", "[", 
+             RowBox[{"First", "[", "perm", "]"}], "]"}]}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"perm", ",", 
+            RowBox[{"Permutations", "[", "numbers", "]"}]}], "}"}]}], "]"}], "//",
+         "Flatten"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"If", "[", 
+       RowBox[{
+        RowBox[{"solution", "\[Equal]", 
+         RowBox[{"{", "}"}]}], ",", "\"\<No solution found.\>\"", ",", 
+        RowBox[{"First", "[", "solution", "]"}]}], "]"}]}]}], "]"}]}], 
+  "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{"Get", " ", "user", " ", "input"}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"userNumbers", "=", 
+   RowBox[{"ToExpression", "/@", 
+    RowBox[{"StringSplit", "[", 
+     RowBox[{
+     "InputString", "[", "\"\<Enter the numbers separated by spaces: \>\"", 
+      "]"}], "]"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"userTarget", "=", 
+    RowBox[{"ToExpression", "[", 
+     RowBox[{"InputString", "[", "\"\<Enter the target number: \>\"", "]"}], 
+     "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{"Find", " ", "and", " ", "print", " ", "the", " ", "solution"}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{"solution", "=", 
+  RowBox[{"FindDigitsSolution", "[", 
+   RowBox[{"userNumbers", ",", "userTarget"}], "]"}]}], "\n", 
+ RowBox[{"Print", "[", "solution", "]"}], "\n"}], "Input",
+ CellChangeTimes->{3.8910558271129007`*^9},
+ CellLabel->"In[1]:=",ExpressionUUID->"41614fa6-9398-412f-92e2-3528c75d03b5"],
+
+Cell[BoxData["\<\"(((((3 Plus 25) Subtract 7) Times 20) Plus 5) Subtract \
+13)\"\>"], "Output",
+ CellChangeTimes->{3.8910561102988544`*^9, 3.8910594502177143`*^9, 
+  3.8920943164690933`*^9},
+ CellLabel->"Out[4]=",ExpressionUUID->"3a50da70-3cb9-465d-8e52-cd10eca685ad"],
+
+Cell[BoxData["\<\"(((((3 Plus 25) Subtract 7) Times 20) Plus 5) Subtract \
+13)\"\>"], "Print",
+ CellChangeTimes->{3.8910561103018246`*^9, 3.8910594502337914`*^9, 
+  3.8920943164781294`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"760e9336-69ff-4ca7-8559-fe13b1348cdf"]
+}, Open  ]]
+},
+WindowSize->{932.25, 768.},
+WindowMargins->{{Automatic, -1260}, {Automatic, 22.5}},
+FrontEndVersion->"13.2 for Microsoft Windows (64-bit) (January 30, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"8711e247-bd10-4cc6-a937-eca5bd7c7424"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 4917, 120, 409, "Input",ExpressionUUID->"41614fa6-9398-412f-92e2-3528c75d03b5"],
+Cell[5500, 144, 268, 4, 32, "Output",ExpressionUUID->"3a50da70-3cb9-465d-8e52-cd10eca685ad"],
+Cell[5771, 150, 293, 6, 22, "Print",ExpressionUUID->"760e9336-69ff-4ca7-8559-fe13b1348cdf"]
+}, Open  ]]
+}
+]
+*)
+

@@ -1,0 +1,6469 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    174185,       6461]
+NotebookOptionsPosition[    173265,       6438]
+NotebookOutlinePosition[    173669,       6454]
+CellTagsIndexPosition[    173626,       6451]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"::", "Title", "::"}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{"Daily", " ", "Savings", " ", "Scheme", " ", 
+    RowBox[{"(", 
+     RowBox[{"Zero", " ", "Interest", " ", "Version"}], ")"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "Set", " ", "the", " ", "start", " ", "and", " ", "end", " ", "dates"}], 
+   "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"startDate", "=", 
+     RowBox[{"DateObject", "[", 
+      RowBox[{"{", 
+       RowBox[{"2026", ",", "1", ",", "02"}], "}"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"endDate", "=", 
+     RowBox[{"DateObject", "[", 
+      RowBox[{"{", 
+       RowBox[{"2027", ",", "01", ",", "01"}], "}"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Initialize", " ", "variables"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"balance", "=", "0.0"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"dayCounter", "=", "0"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"dailyData", "=", 
+     RowBox[{"{", "}"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Loop", " ", "through", " ", "each", " ", "day"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Do", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"dayCounter", "++"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"dailyDeposit", "=", 
+        RowBox[{"dayCounter", "*", "0.01"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"balance", "+=", "dailyDeposit"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"AppendTo", "[", 
+        RowBox[{"dailyData", ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"DateString", "[", 
+            RowBox[{"currentDate", ",", 
+             RowBox[{"{", 
+              
+              RowBox[{"\"\<Day\>\"", ",", "\"\</\>\"", ",", "\"\<Month\>\"", 
+               ",", "\"\</\>\"", ",", "\"\<Year\>\""}], "}"}]}], "]"}], ",", 
+           RowBox[{"NumberForm", "[", 
+            RowBox[{"dailyDeposit", ",", 
+             RowBox[{"{", 
+              RowBox[{"Infinity", ",", "2"}], "}"}]}], "]"}], ",", 
+           RowBox[{"NumberForm", "[", 
+            RowBox[{"balance", ",", 
+             RowBox[{"{", 
+              RowBox[{"Infinity", ",", "2"}], "}"}]}], "]"}]}], "}"}]}], 
+        "]"}], ";"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"currentDate", ",", 
+        RowBox[{"DateRange", "[", 
+         RowBox[{"startDate", ",", "endDate"}], "]"}]}], "}"}]}], "]"}], 
+    ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Add", " ", "headers", " ", "and", " ", "display", " ", "the", " ", 
+     "grid"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"outputTable", "=", 
+     RowBox[{"Prepend", "[", 
+      RowBox[{"dailyData", ",", 
+       RowBox[{"{", 
+        RowBox[{"\"\<Date\>\"", ",", "\"\<Amount Saved (\[Sterling])\>\"", 
+         ",", "\"\<Balance (\[Sterling])\>\""}], "}"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{"Grid", "[", 
+    RowBox[{"outputTable", ",", 
+     RowBox[{"Frame", "->", "All"}], ",", 
+     RowBox[{"Alignment", "->", "Left"}]}], "]"}], "\[IndentingNewLine]", 
+   "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Print", " ", "the", " ", "balance", " ", "on", " ", "day", " ", "251", " ",
+      "and", " ", "day", " ", "365"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Balance on Day 251 (\>\"", ",", 
+      RowBox[{"DateString", "[", 
+       RowBox[{"startDate", "+", "250"}], "]"}], ",", "\"\<): \[Sterling]\>\"",
+       ",", 
+      RowBox[{"dailyData", "[", 
+       RowBox[{"[", 
+        RowBox[{"251", ",", "3"}], "]"}], "]"}]}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Final Balance on Day 365 (\>\"", ",", 
+      RowBox[{"DateString", "[", "endDate", "]"}], 
+      ",", "\"\<): \[Sterling]\>\"", ",", 
+      RowBox[{
+       RowBox[{"Last", "[", "dailyData", "]"}], "[", 
+       RowBox[{"[", "3", "]"}], "]"}]}], "]"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{3.968219968856306*^9, 3.968219968856306*^9}, {
+  3.9914599486156445`*^9, 3.9914599700732327`*^9}, {3.9914600857266903`*^9, 
+  3.9914601005083065`*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"0ab686fa-dd3b-b943-9554-bb88409f0961"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {"\<\"Date\"\>", "\<\"Amount Saved (\[Sterling])\"\>", "\<\"Balance (\
+\[Sterling])\"\>"},
+    {"\<\"02/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.01\"\>",
+        ShowStringCharacters->False],
+       0.01,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.01\"\>",
+        ShowStringCharacters->False],
+       0.01,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.02\"\>",
+        ShowStringCharacters->False],
+       0.02,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.03\"\>",
+        ShowStringCharacters->False],
+       0.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.03\"\>",
+        ShowStringCharacters->False],
+       0.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.06\"\>",
+        ShowStringCharacters->False],
+       0.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.04\"\>",
+        ShowStringCharacters->False],
+       0.04,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.10\"\>",
+        ShowStringCharacters->False],
+       0.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.05\"\>",
+        ShowStringCharacters->False],
+       0.05,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.15\"\>",
+        ShowStringCharacters->False],
+       0.15000000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.06\"\>",
+        ShowStringCharacters->False],
+       0.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.21\"\>",
+        ShowStringCharacters->False],
+       0.21000000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.07\"\>",
+        ShowStringCharacters->False],
+       0.07,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.28\"\>",
+        ShowStringCharacters->False],
+       0.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.08\"\>",
+        ShowStringCharacters->False],
+       0.08,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.36\"\>",
+        ShowStringCharacters->False],
+       0.36000000000000004`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.09\"\>",
+        ShowStringCharacters->False],
+       0.09,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.45\"\>",
+        ShowStringCharacters->False],
+       0.45000000000000007`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.10\"\>",
+        ShowStringCharacters->False],
+       0.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.55\"\>",
+        ShowStringCharacters->False],
+       0.55,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.11\"\>",
+        ShowStringCharacters->False],
+       0.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.66\"\>",
+        ShowStringCharacters->False],
+       0.66,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.12\"\>",
+        ShowStringCharacters->False],
+       0.12,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.78\"\>",
+        ShowStringCharacters->False],
+       0.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.13\"\>",
+        ShowStringCharacters->False],
+       0.13,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.91\"\>",
+        ShowStringCharacters->False],
+       0.91,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.14\"\>",
+        ShowStringCharacters->False],
+       0.14,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.05\"\>",
+        ShowStringCharacters->False],
+       1.05,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.15\"\>",
+        ShowStringCharacters->False],
+       0.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.20\"\>",
+        ShowStringCharacters->False],
+       1.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.16\"\>",
+        ShowStringCharacters->False],
+       0.16,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.36\"\>",
+        ShowStringCharacters->False],
+       1.3599999999999999`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.17\"\>",
+        ShowStringCharacters->False],
+       0.17,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.53\"\>",
+        ShowStringCharacters->False],
+       1.5299999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.18\"\>",
+        ShowStringCharacters->False],
+       0.18,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.71\"\>",
+        ShowStringCharacters->False],
+       1.7099999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.19\"\>",
+        ShowStringCharacters->False],
+       0.19,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.90\"\>",
+        ShowStringCharacters->False],
+       1.8999999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.20\"\>",
+        ShowStringCharacters->False],
+       0.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.10\"\>",
+        ShowStringCharacters->False],
+       2.0999999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.21\"\>",
+        ShowStringCharacters->False],
+       0.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.31\"\>",
+        ShowStringCharacters->False],
+       2.3099999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.22\"\>",
+        ShowStringCharacters->False],
+       0.22,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.53\"\>",
+        ShowStringCharacters->False],
+       2.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.23\"\>",
+        ShowStringCharacters->False],
+       0.23,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.76\"\>",
+        ShowStringCharacters->False],
+       2.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.24\"\>",
+        ShowStringCharacters->False],
+       0.24,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.00\"\>",
+        ShowStringCharacters->False],
+       3.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.25\"\>",
+        ShowStringCharacters->False],
+       0.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.25\"\>",
+        ShowStringCharacters->False],
+       3.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.26\"\>",
+        ShowStringCharacters->False],
+       0.26,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.51\"\>",
+        ShowStringCharacters->False],
+       3.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.27\"\>",
+        ShowStringCharacters->False],
+       0.27,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.78\"\>",
+        ShowStringCharacters->False],
+       3.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.28\"\>",
+        ShowStringCharacters->False],
+       0.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"4.06\"\>",
+        ShowStringCharacters->False],
+       4.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.29\"\>",
+        ShowStringCharacters->False],
+       0.29,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"4.35\"\>",
+        ShowStringCharacters->False],
+       4.35,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"31/01/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.30\"\>",
+        ShowStringCharacters->False],
+       0.3,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"4.65\"\>",
+        ShowStringCharacters->False],
+       4.6499999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.31\"\>",
+        ShowStringCharacters->False],
+       0.31,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"4.96\"\>",
+        ShowStringCharacters->False],
+       4.959999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.32\"\>",
+        ShowStringCharacters->False],
+       0.32,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"5.28\"\>",
+        ShowStringCharacters->False],
+       5.279999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.33\"\>",
+        ShowStringCharacters->False],
+       0.33,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"5.61\"\>",
+        ShowStringCharacters->False],
+       5.609999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.34\"\>",
+        ShowStringCharacters->False],
+       0.34,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"5.95\"\>",
+        ShowStringCharacters->False],
+       5.949999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.35\"\>",
+        ShowStringCharacters->False],
+       0.35000000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"6.30\"\>",
+        ShowStringCharacters->False],
+       6.299999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.36\"\>",
+        ShowStringCharacters->False],
+       0.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"6.66\"\>",
+        ShowStringCharacters->False],
+       6.659999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.37\"\>",
+        ShowStringCharacters->False],
+       0.37,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"7.03\"\>",
+        ShowStringCharacters->False],
+       7.029999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.38\"\>",
+        ShowStringCharacters->False],
+       0.38,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"7.41\"\>",
+        ShowStringCharacters->False],
+       7.409999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.39\"\>",
+        ShowStringCharacters->False],
+       0.39,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"7.80\"\>",
+        ShowStringCharacters->False],
+       7.799999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.40\"\>",
+        ShowStringCharacters->False],
+       0.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"8.20\"\>",
+        ShowStringCharacters->False],
+       8.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.41\"\>",
+        ShowStringCharacters->False],
+       0.41000000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"8.61\"\>",
+        ShowStringCharacters->False],
+       8.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.42\"\>",
+        ShowStringCharacters->False],
+       0.42,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"9.03\"\>",
+        ShowStringCharacters->False],
+       9.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.43\"\>",
+        ShowStringCharacters->False],
+       0.43,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"9.46\"\>",
+        ShowStringCharacters->False],
+       9.459999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.44\"\>",
+        ShowStringCharacters->False],
+       0.44,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"9.90\"\>",
+        ShowStringCharacters->False],
+       9.899999999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.45\"\>",
+        ShowStringCharacters->False],
+       0.45,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"10.35\"\>",
+        ShowStringCharacters->False],
+       10.349999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.46\"\>",
+        ShowStringCharacters->False],
+       0.46,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"10.81\"\>",
+        ShowStringCharacters->False],
+       10.809999999999999`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.47\"\>",
+        ShowStringCharacters->False],
+       0.47000000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"11.28\"\>",
+        ShowStringCharacters->False],
+       11.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.48\"\>",
+        ShowStringCharacters->False],
+       0.48,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"11.76\"\>",
+        ShowStringCharacters->False],
+       11.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.49\"\>",
+        ShowStringCharacters->False],
+       0.49,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"12.25\"\>",
+        ShowStringCharacters->False],
+       12.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.50\"\>",
+        ShowStringCharacters->False],
+       0.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"12.75\"\>",
+        ShowStringCharacters->False],
+       12.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.51\"\>",
+        ShowStringCharacters->False],
+       0.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"13.26\"\>",
+        ShowStringCharacters->False],
+       13.26,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.52\"\>",
+        ShowStringCharacters->False],
+       0.52,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"13.78\"\>",
+        ShowStringCharacters->False],
+       13.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.53\"\>",
+        ShowStringCharacters->False],
+       0.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"14.31\"\>",
+        ShowStringCharacters->False],
+       14.309999999999999`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.54\"\>",
+        ShowStringCharacters->False],
+       0.54,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"14.85\"\>",
+        ShowStringCharacters->False],
+       14.849999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.55\"\>",
+        ShowStringCharacters->False],
+       0.55,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"15.40\"\>",
+        ShowStringCharacters->False],
+       15.399999999999999`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.56\"\>",
+        ShowStringCharacters->False],
+       0.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"15.96\"\>",
+        ShowStringCharacters->False],
+       15.959999999999999`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.57\"\>",
+        ShowStringCharacters->False],
+       0.5700000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"16.53\"\>",
+        ShowStringCharacters->False],
+       16.529999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/02/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.58\"\>",
+        ShowStringCharacters->False],
+       0.58,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"17.11\"\>",
+        ShowStringCharacters->False],
+       17.109999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.59\"\>",
+        ShowStringCharacters->False],
+       0.59,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"17.70\"\>",
+        ShowStringCharacters->False],
+       17.699999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.60\"\>",
+        ShowStringCharacters->False],
+       0.6,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"18.30\"\>",
+        ShowStringCharacters->False],
+       18.299999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.61\"\>",
+        ShowStringCharacters->False],
+       0.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"18.91\"\>",
+        ShowStringCharacters->False],
+       18.909999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.62\"\>",
+        ShowStringCharacters->False],
+       0.62,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"19.53\"\>",
+        ShowStringCharacters->False],
+       19.529999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.63\"\>",
+        ShowStringCharacters->False],
+       0.63,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"20.16\"\>",
+        ShowStringCharacters->False],
+       20.159999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.64\"\>",
+        ShowStringCharacters->False],
+       0.64,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"20.80\"\>",
+        ShowStringCharacters->False],
+       20.799999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.65\"\>",
+        ShowStringCharacters->False],
+       0.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"21.45\"\>",
+        ShowStringCharacters->False],
+       21.449999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.66\"\>",
+        ShowStringCharacters->False],
+       0.66,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"22.11\"\>",
+        ShowStringCharacters->False],
+       22.109999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.67\"\>",
+        ShowStringCharacters->False],
+       0.67,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"22.78\"\>",
+        ShowStringCharacters->False],
+       22.779999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.68\"\>",
+        ShowStringCharacters->False],
+       0.68,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"23.46\"\>",
+        ShowStringCharacters->False],
+       23.459999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.69\"\>",
+        ShowStringCharacters->False],
+       0.6900000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"24.15\"\>",
+        ShowStringCharacters->False],
+       24.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.70\"\>",
+        ShowStringCharacters->False],
+       0.7000000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"24.85\"\>",
+        ShowStringCharacters->False],
+       24.849999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.71\"\>",
+        ShowStringCharacters->False],
+       0.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"25.56\"\>",
+        ShowStringCharacters->False],
+       25.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.72\"\>",
+        ShowStringCharacters->False],
+       0.72,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"26.28\"\>",
+        ShowStringCharacters->False],
+       26.279999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.73\"\>",
+        ShowStringCharacters->False],
+       0.73,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"27.01\"\>",
+        ShowStringCharacters->False],
+       27.009999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.74\"\>",
+        ShowStringCharacters->False],
+       0.74,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"27.75\"\>",
+        ShowStringCharacters->False],
+       27.749999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.75\"\>",
+        ShowStringCharacters->False],
+       0.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"28.50\"\>",
+        ShowStringCharacters->False],
+       28.499999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.76\"\>",
+        ShowStringCharacters->False],
+       0.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"29.26\"\>",
+        ShowStringCharacters->False],
+       29.259999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.77\"\>",
+        ShowStringCharacters->False],
+       0.77,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"30.03\"\>",
+        ShowStringCharacters->False],
+       30.029999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.78\"\>",
+        ShowStringCharacters->False],
+       0.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"30.81\"\>",
+        ShowStringCharacters->False],
+       30.81,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.79\"\>",
+        ShowStringCharacters->False],
+       0.79,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"31.60\"\>",
+        ShowStringCharacters->False],
+       31.599999999999998`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.80\"\>",
+        ShowStringCharacters->False],
+       0.8,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"32.40\"\>",
+        ShowStringCharacters->False],
+       32.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.81\"\>",
+        ShowStringCharacters->False],
+       0.81,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"33.21\"\>",
+        ShowStringCharacters->False],
+       33.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.82\"\>",
+        ShowStringCharacters->False],
+       0.8200000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"34.03\"\>",
+        ShowStringCharacters->False],
+       34.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.83\"\>",
+        ShowStringCharacters->False],
+       0.8300000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"34.86\"\>",
+        ShowStringCharacters->False],
+       34.86,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.84\"\>",
+        ShowStringCharacters->False],
+       0.84,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"35.70\"\>",
+        ShowStringCharacters->False],
+       35.7,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.85\"\>",
+        ShowStringCharacters->False],
+       0.85,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"36.55\"\>",
+        ShowStringCharacters->False],
+       36.550000000000004`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.86\"\>",
+        ShowStringCharacters->False],
+       0.86,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"37.41\"\>",
+        ShowStringCharacters->False],
+       37.410000000000004`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.87\"\>",
+        ShowStringCharacters->False],
+       0.87,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"38.28\"\>",
+        ShowStringCharacters->False],
+       38.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.88\"\>",
+        ShowStringCharacters->False],
+       0.88,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"39.16\"\>",
+        ShowStringCharacters->False],
+       39.160000000000004`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"31/03/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.89\"\>",
+        ShowStringCharacters->False],
+       0.89,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"40.05\"\>",
+        ShowStringCharacters->False],
+       40.050000000000004`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.90\"\>",
+        ShowStringCharacters->False],
+       0.9,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"40.95\"\>",
+        ShowStringCharacters->False],
+       40.95,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.91\"\>",
+        ShowStringCharacters->False],
+       0.91,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"41.86\"\>",
+        ShowStringCharacters->False],
+       41.86,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.92\"\>",
+        ShowStringCharacters->False],
+       0.92,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"42.78\"\>",
+        ShowStringCharacters->False],
+       42.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.93\"\>",
+        ShowStringCharacters->False],
+       0.93,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"43.71\"\>",
+        ShowStringCharacters->False],
+       43.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.94\"\>",
+        ShowStringCharacters->False],
+       0.9400000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"44.65\"\>",
+        ShowStringCharacters->False],
+       44.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.95\"\>",
+        ShowStringCharacters->False],
+       0.9500000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"45.60\"\>",
+        ShowStringCharacters->False],
+       45.6,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.96\"\>",
+        ShowStringCharacters->False],
+       0.96,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"46.56\"\>",
+        ShowStringCharacters->False],
+       46.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.97\"\>",
+        ShowStringCharacters->False],
+       0.97,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"47.53\"\>",
+        ShowStringCharacters->False],
+       47.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.98\"\>",
+        ShowStringCharacters->False],
+       0.98,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"48.51\"\>",
+        ShowStringCharacters->False],
+       48.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"0.99\"\>",
+        ShowStringCharacters->False],
+       0.99,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"49.50\"\>",
+        ShowStringCharacters->False],
+       49.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.00\"\>",
+        ShowStringCharacters->False],
+       1.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"50.50\"\>",
+        ShowStringCharacters->False],
+       50.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.01\"\>",
+        ShowStringCharacters->False],
+       1.01,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"51.51\"\>",
+        ShowStringCharacters->False],
+       51.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.02\"\>",
+        ShowStringCharacters->False],
+       1.02,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"52.53\"\>",
+        ShowStringCharacters->False],
+       52.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.03\"\>",
+        ShowStringCharacters->False],
+       1.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"53.56\"\>",
+        ShowStringCharacters->False],
+       53.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.04\"\>",
+        ShowStringCharacters->False],
+       1.04,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"54.60\"\>",
+        ShowStringCharacters->False],
+       54.6,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.05\"\>",
+        ShowStringCharacters->False],
+       1.05,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"55.65\"\>",
+        ShowStringCharacters->False],
+       55.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.06\"\>",
+        ShowStringCharacters->False],
+       1.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"56.71\"\>",
+        ShowStringCharacters->False],
+       56.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.07\"\>",
+        ShowStringCharacters->False],
+       1.07,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"57.78\"\>",
+        ShowStringCharacters->False],
+       57.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.08\"\>",
+        ShowStringCharacters->False],
+       1.08,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"58.86\"\>",
+        ShowStringCharacters->False],
+       58.86,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.09\"\>",
+        ShowStringCharacters->False],
+       1.09,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"59.95\"\>",
+        ShowStringCharacters->False],
+       59.95,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.10\"\>",
+        ShowStringCharacters->False],
+       1.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"61.05\"\>",
+        ShowStringCharacters->False],
+       61.050000000000004`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.11\"\>",
+        ShowStringCharacters->False],
+       1.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"62.16\"\>",
+        ShowStringCharacters->False],
+       62.160000000000004`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.12\"\>",
+        ShowStringCharacters->False],
+       1.12,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"63.28\"\>",
+        ShowStringCharacters->False],
+       63.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.13\"\>",
+        ShowStringCharacters->False],
+       1.1300000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"64.41\"\>",
+        ShowStringCharacters->False],
+       64.41,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.14\"\>",
+        ShowStringCharacters->False],
+       1.1400000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"65.55\"\>",
+        ShowStringCharacters->False],
+       65.55,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.15\"\>",
+        ShowStringCharacters->False],
+       1.1500000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"66.70\"\>",
+        ShowStringCharacters->False],
+       66.7,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.16\"\>",
+        ShowStringCharacters->False],
+       1.16,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"67.86\"\>",
+        ShowStringCharacters->False],
+       67.86,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.17\"\>",
+        ShowStringCharacters->False],
+       1.17,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"69.03\"\>",
+        ShowStringCharacters->False],
+       69.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.18\"\>",
+        ShowStringCharacters->False],
+       1.18,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"70.21\"\>",
+        ShowStringCharacters->False],
+       70.21000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/04/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.19\"\>",
+        ShowStringCharacters->False],
+       1.19,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"71.40\"\>",
+        ShowStringCharacters->False],
+       71.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.20\"\>",
+        ShowStringCharacters->False],
+       1.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"72.60\"\>",
+        ShowStringCharacters->False],
+       72.60000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.21\"\>",
+        ShowStringCharacters->False],
+       1.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"73.81\"\>",
+        ShowStringCharacters->False],
+       73.81,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.22\"\>",
+        ShowStringCharacters->False],
+       1.22,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"75.03\"\>",
+        ShowStringCharacters->False],
+       75.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.23\"\>",
+        ShowStringCharacters->False],
+       1.23,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"76.26\"\>",
+        ShowStringCharacters->False],
+       76.26,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.24\"\>",
+        ShowStringCharacters->False],
+       1.24,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"77.50\"\>",
+        ShowStringCharacters->False],
+       77.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.25\"\>",
+        ShowStringCharacters->False],
+       1.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"78.75\"\>",
+        ShowStringCharacters->False],
+       78.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.26\"\>",
+        ShowStringCharacters->False],
+       1.26,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"80.01\"\>",
+        ShowStringCharacters->False],
+       80.01,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.27\"\>",
+        ShowStringCharacters->False],
+       1.27,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"81.28\"\>",
+        ShowStringCharacters->False],
+       81.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.28\"\>",
+        ShowStringCharacters->False],
+       1.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"82.56\"\>",
+        ShowStringCharacters->False],
+       82.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.29\"\>",
+        ShowStringCharacters->False],
+       1.29,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"83.85\"\>",
+        ShowStringCharacters->False],
+       83.85000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.30\"\>",
+        ShowStringCharacters->False],
+       1.3,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"85.15\"\>",
+        ShowStringCharacters->False],
+       85.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.31\"\>",
+        ShowStringCharacters->False],
+       1.31,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"86.46\"\>",
+        ShowStringCharacters->False],
+       86.46000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.32\"\>",
+        ShowStringCharacters->False],
+       1.32,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"87.78\"\>",
+        ShowStringCharacters->False],
+       87.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.33\"\>",
+        ShowStringCharacters->False],
+       1.33,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"89.11\"\>",
+        ShowStringCharacters->False],
+       89.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.34\"\>",
+        ShowStringCharacters->False],
+       1.34,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"90.45\"\>",
+        ShowStringCharacters->False],
+       90.45,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.35\"\>",
+        ShowStringCharacters->False],
+       1.35,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"91.80\"\>",
+        ShowStringCharacters->False],
+       91.8,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.36\"\>",
+        ShowStringCharacters->False],
+       1.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"93.16\"\>",
+        ShowStringCharacters->False],
+       93.16,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.37\"\>",
+        ShowStringCharacters->False],
+       1.37,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"94.53\"\>",
+        ShowStringCharacters->False],
+       94.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.38\"\>",
+        ShowStringCharacters->False],
+       1.3800000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"95.91\"\>",
+        ShowStringCharacters->False],
+       95.91,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.39\"\>",
+        ShowStringCharacters->False],
+       1.3900000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"97.30\"\>",
+        ShowStringCharacters->False],
+       97.3,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.40\"\>",
+        ShowStringCharacters->False],
+       1.4000000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"98.70\"\>",
+        ShowStringCharacters->False],
+       98.7,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.41\"\>",
+        ShowStringCharacters->False],
+       1.41,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"100.11\"\>",
+        ShowStringCharacters->False],
+       100.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.42\"\>",
+        ShowStringCharacters->False],
+       1.42,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"101.53\"\>",
+        ShowStringCharacters->False],
+       101.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.43\"\>",
+        ShowStringCharacters->False],
+       1.43,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"102.96\"\>",
+        ShowStringCharacters->False],
+       102.96000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.44\"\>",
+        ShowStringCharacters->False],
+       1.44,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"104.40\"\>",
+        ShowStringCharacters->False],
+       104.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.45\"\>",
+        ShowStringCharacters->False],
+       1.45,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"105.85\"\>",
+        ShowStringCharacters->False],
+       105.85000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.46\"\>",
+        ShowStringCharacters->False],
+       1.46,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"107.31\"\>",
+        ShowStringCharacters->False],
+       107.31,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.47\"\>",
+        ShowStringCharacters->False],
+       1.47,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"108.78\"\>",
+        ShowStringCharacters->False],
+       108.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.48\"\>",
+        ShowStringCharacters->False],
+       1.48,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"110.26\"\>",
+        ShowStringCharacters->False],
+       110.26,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.49\"\>",
+        ShowStringCharacters->False],
+       1.49,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"111.75\"\>",
+        ShowStringCharacters->False],
+       111.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"31/05/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.50\"\>",
+        ShowStringCharacters->False],
+       1.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"113.25\"\>",
+        ShowStringCharacters->False],
+       113.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.51\"\>",
+        ShowStringCharacters->False],
+       1.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"114.76\"\>",
+        ShowStringCharacters->False],
+       114.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.52\"\>",
+        ShowStringCharacters->False],
+       1.52,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"116.28\"\>",
+        ShowStringCharacters->False],
+       116.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.53\"\>",
+        ShowStringCharacters->False],
+       1.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"117.81\"\>",
+        ShowStringCharacters->False],
+       117.81,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.54\"\>",
+        ShowStringCharacters->False],
+       1.54,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"119.35\"\>",
+        ShowStringCharacters->False],
+       119.35000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.55\"\>",
+        ShowStringCharacters->False],
+       1.55,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"120.90\"\>",
+        ShowStringCharacters->False],
+       120.9,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.56\"\>",
+        ShowStringCharacters->False],
+       1.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"122.46\"\>",
+        ShowStringCharacters->False],
+       122.46000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.57\"\>",
+        ShowStringCharacters->False],
+       1.57,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"124.03\"\>",
+        ShowStringCharacters->False],
+       124.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.58\"\>",
+        ShowStringCharacters->False],
+       1.58,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"125.61\"\>",
+        ShowStringCharacters->False],
+       125.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.59\"\>",
+        ShowStringCharacters->False],
+       1.59,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"127.20\"\>",
+        ShowStringCharacters->False],
+       127.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.60\"\>",
+        ShowStringCharacters->False],
+       1.6,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"128.80\"\>",
+        ShowStringCharacters->False],
+       128.8,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.61\"\>",
+        ShowStringCharacters->False],
+       1.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"130.41\"\>",
+        ShowStringCharacters->False],
+       130.41000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.62\"\>",
+        ShowStringCharacters->False],
+       1.62,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"132.03\"\>",
+        ShowStringCharacters->False],
+       132.03000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.63\"\>",
+        ShowStringCharacters->False],
+       1.6300000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"133.66\"\>",
+        ShowStringCharacters->False],
+       133.66000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.64\"\>",
+        ShowStringCharacters->False],
+       1.6400000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"135.30\"\>",
+        ShowStringCharacters->False],
+       135.3,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.65\"\>",
+        ShowStringCharacters->False],
+       1.6500000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"136.95\"\>",
+        ShowStringCharacters->False],
+       136.95000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.66\"\>",
+        ShowStringCharacters->False],
+       1.6600000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"138.61\"\>",
+        ShowStringCharacters->False],
+       138.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.67\"\>",
+        ShowStringCharacters->False],
+       1.67,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"140.28\"\>",
+        ShowStringCharacters->False],
+       140.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.68\"\>",
+        ShowStringCharacters->False],
+       1.68,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"141.96\"\>",
+        ShowStringCharacters->False],
+       141.96,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.69\"\>",
+        ShowStringCharacters->False],
+       1.69,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"143.65\"\>",
+        ShowStringCharacters->False],
+       143.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.70\"\>",
+        ShowStringCharacters->False],
+       1.7,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"145.35\"\>",
+        ShowStringCharacters->False],
+       145.35,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.71\"\>",
+        ShowStringCharacters->False],
+       1.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"147.06\"\>",
+        ShowStringCharacters->False],
+       147.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.72\"\>",
+        ShowStringCharacters->False],
+       1.72,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"148.78\"\>",
+        ShowStringCharacters->False],
+       148.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.73\"\>",
+        ShowStringCharacters->False],
+       1.73,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"150.51\"\>",
+        ShowStringCharacters->False],
+       150.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.74\"\>",
+        ShowStringCharacters->False],
+       1.74,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"152.25\"\>",
+        ShowStringCharacters->False],
+       152.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.75\"\>",
+        ShowStringCharacters->False],
+       1.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"154.00\"\>",
+        ShowStringCharacters->False],
+       154.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.76\"\>",
+        ShowStringCharacters->False],
+       1.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"155.76\"\>",
+        ShowStringCharacters->False],
+       155.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.77\"\>",
+        ShowStringCharacters->False],
+       1.77,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"157.53\"\>",
+        ShowStringCharacters->False],
+       157.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.78\"\>",
+        ShowStringCharacters->False],
+       1.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"159.31\"\>",
+        ShowStringCharacters->False],
+       159.31,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.79\"\>",
+        ShowStringCharacters->False],
+       1.79,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"161.10\"\>",
+        ShowStringCharacters->False],
+       161.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/06/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.80\"\>",
+        ShowStringCharacters->False],
+       1.8,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"162.90\"\>",
+        ShowStringCharacters->False],
+       162.9,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.81\"\>",
+        ShowStringCharacters->False],
+       1.81,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"164.71\"\>",
+        ShowStringCharacters->False],
+       164.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.82\"\>",
+        ShowStringCharacters->False],
+       1.82,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"166.53\"\>",
+        ShowStringCharacters->False],
+       166.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.83\"\>",
+        ShowStringCharacters->False],
+       1.83,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"168.36\"\>",
+        ShowStringCharacters->False],
+       168.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.84\"\>",
+        ShowStringCharacters->False],
+       1.84,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"170.20\"\>",
+        ShowStringCharacters->False],
+       170.20000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.85\"\>",
+        ShowStringCharacters->False],
+       1.85,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"172.05\"\>",
+        ShowStringCharacters->False],
+       172.05,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.86\"\>",
+        ShowStringCharacters->False],
+       1.86,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"173.91\"\>",
+        ShowStringCharacters->False],
+       173.91000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.87\"\>",
+        ShowStringCharacters->False],
+       1.87,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"175.78\"\>",
+        ShowStringCharacters->False],
+       175.78000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.88\"\>",
+        ShowStringCharacters->False],
+       1.8800000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"177.66\"\>",
+        ShowStringCharacters->False],
+       177.66000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.89\"\>",
+        ShowStringCharacters->False],
+       1.8900000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"179.55\"\>",
+        ShowStringCharacters->False],
+       179.55,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.90\"\>",
+        ShowStringCharacters->False],
+       1.9000000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"181.45\"\>",
+        ShowStringCharacters->False],
+       181.45000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.91\"\>",
+        ShowStringCharacters->False],
+       1.9100000000000001`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"183.36\"\>",
+        ShowStringCharacters->False],
+       183.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.92\"\>",
+        ShowStringCharacters->False],
+       1.92,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"185.28\"\>",
+        ShowStringCharacters->False],
+       185.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.93\"\>",
+        ShowStringCharacters->False],
+       1.93,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"187.21\"\>",
+        ShowStringCharacters->False],
+       187.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.94\"\>",
+        ShowStringCharacters->False],
+       1.94,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"189.15\"\>",
+        ShowStringCharacters->False],
+       189.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.95\"\>",
+        ShowStringCharacters->False],
+       1.95,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"191.10\"\>",
+        ShowStringCharacters->False],
+       191.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.96\"\>",
+        ShowStringCharacters->False],
+       1.96,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"193.06\"\>",
+        ShowStringCharacters->False],
+       193.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.97\"\>",
+        ShowStringCharacters->False],
+       1.97,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"195.03\"\>",
+        ShowStringCharacters->False],
+       195.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.98\"\>",
+        ShowStringCharacters->False],
+       1.98,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"197.01\"\>",
+        ShowStringCharacters->False],
+       197.01,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"1.99\"\>",
+        ShowStringCharacters->False],
+       1.99,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"199.00\"\>",
+        ShowStringCharacters->False],
+       199.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.00\"\>",
+        ShowStringCharacters->False],
+       2.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"201.00\"\>",
+        ShowStringCharacters->False],
+       201.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.01\"\>",
+        ShowStringCharacters->False],
+       2.0100000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"203.01\"\>",
+        ShowStringCharacters->False],
+       203.01,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.02\"\>",
+        ShowStringCharacters->False],
+       2.02,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"205.03\"\>",
+        ShowStringCharacters->False],
+       205.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.03\"\>",
+        ShowStringCharacters->False],
+       2.0300000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"207.06\"\>",
+        ShowStringCharacters->False],
+       207.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.04\"\>",
+        ShowStringCharacters->False],
+       2.04,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"209.10\"\>",
+        ShowStringCharacters->False],
+       209.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.05\"\>",
+        ShowStringCharacters->False],
+       2.05,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"211.15\"\>",
+        ShowStringCharacters->False],
+       211.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.06\"\>",
+        ShowStringCharacters->False],
+       2.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"213.21\"\>",
+        ShowStringCharacters->False],
+       213.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.07\"\>",
+        ShowStringCharacters->False],
+       2.07,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"215.28\"\>",
+        ShowStringCharacters->False],
+       215.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.08\"\>",
+        ShowStringCharacters->False],
+       2.08,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"217.36\"\>",
+        ShowStringCharacters->False],
+       217.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.09\"\>",
+        ShowStringCharacters->False],
+       2.09,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"219.45\"\>",
+        ShowStringCharacters->False],
+       219.45000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.10\"\>",
+        ShowStringCharacters->False],
+       2.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"221.55\"\>",
+        ShowStringCharacters->False],
+       221.55,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"31/07/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.11\"\>",
+        ShowStringCharacters->False],
+       2.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"223.66\"\>",
+        ShowStringCharacters->False],
+       223.66000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.12\"\>",
+        ShowStringCharacters->False],
+       2.12,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"225.78\"\>",
+        ShowStringCharacters->False],
+       225.78000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.13\"\>",
+        ShowStringCharacters->False],
+       2.13,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"227.91\"\>",
+        ShowStringCharacters->False],
+       227.91000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.14\"\>",
+        ShowStringCharacters->False],
+       2.14,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"230.05\"\>",
+        ShowStringCharacters->False],
+       230.05,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.15\"\>",
+        ShowStringCharacters->False],
+       2.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"232.20\"\>",
+        ShowStringCharacters->False],
+       232.20000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.16\"\>",
+        ShowStringCharacters->False],
+       2.16,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"234.36\"\>",
+        ShowStringCharacters->False],
+       234.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.17\"\>",
+        ShowStringCharacters->False],
+       2.17,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"236.53\"\>",
+        ShowStringCharacters->False],
+       236.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.18\"\>",
+        ShowStringCharacters->False],
+       2.18,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"238.71\"\>",
+        ShowStringCharacters->False],
+       238.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.19\"\>",
+        ShowStringCharacters->False],
+       2.19,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"240.90\"\>",
+        ShowStringCharacters->False],
+       240.9,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.20\"\>",
+        ShowStringCharacters->False],
+       2.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"243.10\"\>",
+        ShowStringCharacters->False],
+       243.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.21\"\>",
+        ShowStringCharacters->False],
+       2.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"245.31\"\>",
+        ShowStringCharacters->False],
+       245.31,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.22\"\>",
+        ShowStringCharacters->False],
+       2.22,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"247.53\"\>",
+        ShowStringCharacters->False],
+       247.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.23\"\>",
+        ShowStringCharacters->False],
+       2.23,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"249.76\"\>",
+        ShowStringCharacters->False],
+       249.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.24\"\>",
+        ShowStringCharacters->False],
+       2.24,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"252.00\"\>",
+        ShowStringCharacters->False],
+       252.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.25\"\>",
+        ShowStringCharacters->False],
+       2.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"254.25\"\>",
+        ShowStringCharacters->False],
+       254.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.26\"\>",
+        ShowStringCharacters->False],
+       2.2600000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"256.51\"\>",
+        ShowStringCharacters->False],
+       256.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.27\"\>",
+        ShowStringCharacters->False],
+       2.27,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"258.78\"\>",
+        ShowStringCharacters->False],
+       258.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.28\"\>",
+        ShowStringCharacters->False],
+       2.2800000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"261.06\"\>",
+        ShowStringCharacters->False],
+       261.05999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.29\"\>",
+        ShowStringCharacters->False],
+       2.29,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"263.35\"\>",
+        ShowStringCharacters->False],
+       263.34999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.30\"\>",
+        ShowStringCharacters->False],
+       2.3000000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"265.65\"\>",
+        ShowStringCharacters->False],
+       265.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.31\"\>",
+        ShowStringCharacters->False],
+       2.31,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"267.96\"\>",
+        ShowStringCharacters->False],
+       267.96,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.32\"\>",
+        ShowStringCharacters->False],
+       2.32,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"270.28\"\>",
+        ShowStringCharacters->False],
+       270.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.33\"\>",
+        ShowStringCharacters->False],
+       2.33,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"272.61\"\>",
+        ShowStringCharacters->False],
+       272.60999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.34\"\>",
+        ShowStringCharacters->False],
+       2.34,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"274.95\"\>",
+        ShowStringCharacters->False],
+       274.94999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.35\"\>",
+        ShowStringCharacters->False],
+       2.35,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"277.30\"\>",
+        ShowStringCharacters->False],
+       277.29999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.36\"\>",
+        ShowStringCharacters->False],
+       2.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"279.66\"\>",
+        ShowStringCharacters->False],
+       279.65999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.37\"\>",
+        ShowStringCharacters->False],
+       2.37,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"282.03\"\>",
+        ShowStringCharacters->False],
+       282.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.38\"\>",
+        ShowStringCharacters->False],
+       2.38,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"284.41\"\>",
+        ShowStringCharacters->False],
+       284.40999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.39\"\>",
+        ShowStringCharacters->False],
+       2.39,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"286.80\"\>",
+        ShowStringCharacters->False],
+       286.79999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.40\"\>",
+        ShowStringCharacters->False],
+       2.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"289.20\"\>",
+        ShowStringCharacters->False],
+       289.19999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.41\"\>",
+        ShowStringCharacters->False],
+       2.41,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"291.61\"\>",
+        ShowStringCharacters->False],
+       291.60999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"31/08/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.42\"\>",
+        ShowStringCharacters->False],
+       2.42,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"294.03\"\>",
+        ShowStringCharacters->False],
+       294.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.43\"\>",
+        ShowStringCharacters->False],
+       2.43,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"296.46\"\>",
+        ShowStringCharacters->False],
+       296.46,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.44\"\>",
+        ShowStringCharacters->False],
+       2.44,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"298.90\"\>",
+        ShowStringCharacters->False],
+       298.9,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.45\"\>",
+        ShowStringCharacters->False],
+       2.45,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"301.35\"\>",
+        ShowStringCharacters->False],
+       301.34999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.46\"\>",
+        ShowStringCharacters->False],
+       2.46,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"303.81\"\>",
+        ShowStringCharacters->False],
+       303.80999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.47\"\>",
+        ShowStringCharacters->False],
+       2.47,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"306.28\"\>",
+        ShowStringCharacters->False],
+       306.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.48\"\>",
+        ShowStringCharacters->False],
+       2.48,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"308.76\"\>",
+        ShowStringCharacters->False],
+       308.76,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.49\"\>",
+        ShowStringCharacters->False],
+       2.49,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"311.25\"\>",
+        ShowStringCharacters->False],
+       311.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.50\"\>",
+        ShowStringCharacters->False],
+       2.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"313.75\"\>",
+        ShowStringCharacters->False],
+       313.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.51\"\>",
+        ShowStringCharacters->False],
+       2.5100000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"316.26\"\>",
+        ShowStringCharacters->False],
+       316.26,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.52\"\>",
+        ShowStringCharacters->False],
+       2.52,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"318.78\"\>",
+        ShowStringCharacters->False],
+       318.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.53\"\>",
+        ShowStringCharacters->False],
+       2.5300000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"321.31\"\>",
+        ShowStringCharacters->False],
+       321.30999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.54\"\>",
+        ShowStringCharacters->False],
+       2.54,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"323.85\"\>",
+        ShowStringCharacters->False],
+       323.84999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.55\"\>",
+        ShowStringCharacters->False],
+       2.5500000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"326.40\"\>",
+        ShowStringCharacters->False],
+       326.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.56\"\>",
+        ShowStringCharacters->False],
+       2.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"328.96\"\>",
+        ShowStringCharacters->False],
+       328.96,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.57\"\>",
+        ShowStringCharacters->False],
+       2.57,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"331.53\"\>",
+        ShowStringCharacters->False],
+       331.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.58\"\>",
+        ShowStringCharacters->False],
+       2.58,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"334.11\"\>",
+        ShowStringCharacters->False],
+       334.10999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.59\"\>",
+        ShowStringCharacters->False],
+       2.59,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"336.70\"\>",
+        ShowStringCharacters->False],
+       336.69999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.60\"\>",
+        ShowStringCharacters->False],
+       2.6,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"339.30\"\>",
+        ShowStringCharacters->False],
+       339.29999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.61\"\>",
+        ShowStringCharacters->False],
+       2.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"341.91\"\>",
+        ShowStringCharacters->False],
+       341.90999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.62\"\>",
+        ShowStringCharacters->False],
+       2.62,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"344.53\"\>",
+        ShowStringCharacters->False],
+       344.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.63\"\>",
+        ShowStringCharacters->False],
+       2.63,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"347.16\"\>",
+        ShowStringCharacters->False],
+       347.15999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.64\"\>",
+        ShowStringCharacters->False],
+       2.64,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"349.80\"\>",
+        ShowStringCharacters->False],
+       349.79999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.65\"\>",
+        ShowStringCharacters->False],
+       2.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"352.45\"\>",
+        ShowStringCharacters->False],
+       352.44999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.66\"\>",
+        ShowStringCharacters->False],
+       2.66,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"355.11\"\>",
+        ShowStringCharacters->False],
+       355.10999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.67\"\>",
+        ShowStringCharacters->False],
+       2.67,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"357.78\"\>",
+        ShowStringCharacters->False],
+       357.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.68\"\>",
+        ShowStringCharacters->False],
+       2.68,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"360.46\"\>",
+        ShowStringCharacters->False],
+       360.46,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.69\"\>",
+        ShowStringCharacters->False],
+       2.69,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"363.15\"\>",
+        ShowStringCharacters->False],
+       363.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.70\"\>",
+        ShowStringCharacters->False],
+       2.7,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"365.85\"\>",
+        ShowStringCharacters->False],
+       365.84999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.71\"\>",
+        ShowStringCharacters->False],
+       2.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"368.56\"\>",
+        ShowStringCharacters->False],
+       368.55999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/09/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.72\"\>",
+        ShowStringCharacters->False],
+       2.72,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"371.28\"\>",
+        ShowStringCharacters->False],
+       371.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.73\"\>",
+        ShowStringCharacters->False],
+       2.73,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"374.01\"\>",
+        ShowStringCharacters->False],
+       374.01,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.74\"\>",
+        ShowStringCharacters->False],
+       2.74,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"376.75\"\>",
+        ShowStringCharacters->False],
+       376.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.75\"\>",
+        ShowStringCharacters->False],
+       2.75,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"379.50\"\>",
+        ShowStringCharacters->False],
+       379.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.76\"\>",
+        ShowStringCharacters->False],
+       2.7600000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"382.26\"\>",
+        ShowStringCharacters->False],
+       382.26,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.77\"\>",
+        ShowStringCharacters->False],
+       2.77,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"385.03\"\>",
+        ShowStringCharacters->False],
+       385.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.78\"\>",
+        ShowStringCharacters->False],
+       2.7800000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"387.81\"\>",
+        ShowStringCharacters->False],
+       387.80999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.79\"\>",
+        ShowStringCharacters->False],
+       2.79,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"390.60\"\>",
+        ShowStringCharacters->False],
+       390.59999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.80\"\>",
+        ShowStringCharacters->False],
+       2.8000000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"393.40\"\>",
+        ShowStringCharacters->False],
+       393.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.81\"\>",
+        ShowStringCharacters->False],
+       2.81,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"396.21\"\>",
+        ShowStringCharacters->False],
+       396.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.82\"\>",
+        ShowStringCharacters->False],
+       2.82,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"399.03\"\>",
+        ShowStringCharacters->False],
+       399.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.83\"\>",
+        ShowStringCharacters->False],
+       2.83,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"401.86\"\>",
+        ShowStringCharacters->False],
+       401.85999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.84\"\>",
+        ShowStringCharacters->False],
+       2.84,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"404.70\"\>",
+        ShowStringCharacters->False],
+       404.69999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.85\"\>",
+        ShowStringCharacters->False],
+       2.85,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"407.55\"\>",
+        ShowStringCharacters->False],
+       407.54999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.86\"\>",
+        ShowStringCharacters->False],
+       2.86,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"410.41\"\>",
+        ShowStringCharacters->False],
+       410.40999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.87\"\>",
+        ShowStringCharacters->False],
+       2.87,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"413.28\"\>",
+        ShowStringCharacters->False],
+       413.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.88\"\>",
+        ShowStringCharacters->False],
+       2.88,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"416.16\"\>",
+        ShowStringCharacters->False],
+       416.15999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.89\"\>",
+        ShowStringCharacters->False],
+       2.89,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"419.05\"\>",
+        ShowStringCharacters->False],
+       419.04999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.90\"\>",
+        ShowStringCharacters->False],
+       2.9,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"421.95\"\>",
+        ShowStringCharacters->False],
+       421.94999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.91\"\>",
+        ShowStringCharacters->False],
+       2.91,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"424.86\"\>",
+        ShowStringCharacters->False],
+       424.85999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.92\"\>",
+        ShowStringCharacters->False],
+       2.92,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"427.78\"\>",
+        ShowStringCharacters->False],
+       427.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.93\"\>",
+        ShowStringCharacters->False],
+       2.93,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"430.71\"\>",
+        ShowStringCharacters->False],
+       430.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.94\"\>",
+        ShowStringCharacters->False],
+       2.94,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"433.65\"\>",
+        ShowStringCharacters->False],
+       433.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.95\"\>",
+        ShowStringCharacters->False],
+       2.95,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"436.60\"\>",
+        ShowStringCharacters->False],
+       436.59999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.96\"\>",
+        ShowStringCharacters->False],
+       2.96,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"439.56\"\>",
+        ShowStringCharacters->False],
+       439.55999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.97\"\>",
+        ShowStringCharacters->False],
+       2.97,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"442.53\"\>",
+        ShowStringCharacters->False],
+       442.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.98\"\>",
+        ShowStringCharacters->False],
+       2.98,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"445.51\"\>",
+        ShowStringCharacters->False],
+       445.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"2.99\"\>",
+        ShowStringCharacters->False],
+       2.99,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"448.50\"\>",
+        ShowStringCharacters->False],
+       448.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.00\"\>",
+        ShowStringCharacters->False],
+       3.,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"451.50\"\>",
+        ShowStringCharacters->False],
+       451.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.01\"\>",
+        ShowStringCharacters->False],
+       3.0100000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"454.51\"\>",
+        ShowStringCharacters->False],
+       454.51,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.02\"\>",
+        ShowStringCharacters->False],
+       3.02,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"457.53\"\>",
+        ShowStringCharacters->False],
+       457.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"31/10/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.03\"\>",
+        ShowStringCharacters->False],
+       3.0300000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"460.56\"\>",
+        ShowStringCharacters->False],
+       460.55999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.04\"\>",
+        ShowStringCharacters->False],
+       3.04,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"463.60\"\>",
+        ShowStringCharacters->False],
+       463.59999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.05\"\>",
+        ShowStringCharacters->False],
+       3.0500000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"466.65\"\>",
+        ShowStringCharacters->False],
+       466.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.06\"\>",
+        ShowStringCharacters->False],
+       3.06,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"469.71\"\>",
+        ShowStringCharacters->False],
+       469.71,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.07\"\>",
+        ShowStringCharacters->False],
+       3.0700000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"472.78\"\>",
+        ShowStringCharacters->False],
+       472.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.08\"\>",
+        ShowStringCharacters->False],
+       3.08,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"475.86\"\>",
+        ShowStringCharacters->False],
+       475.85999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.09\"\>",
+        ShowStringCharacters->False],
+       3.09,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"478.95\"\>",
+        ShowStringCharacters->False],
+       478.94999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.10\"\>",
+        ShowStringCharacters->False],
+       3.1,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"482.05\"\>",
+        ShowStringCharacters->False],
+       482.04999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.11\"\>",
+        ShowStringCharacters->False],
+       3.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"485.16\"\>",
+        ShowStringCharacters->False],
+       485.15999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.12\"\>",
+        ShowStringCharacters->False],
+       3.12,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"488.28\"\>",
+        ShowStringCharacters->False],
+       488.28,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.13\"\>",
+        ShowStringCharacters->False],
+       3.13,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"491.41\"\>",
+        ShowStringCharacters->False],
+       491.40999999999997`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.14\"\>",
+        ShowStringCharacters->False],
+       3.14,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"494.55\"\>",
+        ShowStringCharacters->False],
+       494.54999999999995`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.15\"\>",
+        ShowStringCharacters->False],
+       3.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"497.70\"\>",
+        ShowStringCharacters->False],
+       497.69999999999993`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.16\"\>",
+        ShowStringCharacters->False],
+       3.16,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"500.86\"\>",
+        ShowStringCharacters->False],
+       500.85999999999996`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.17\"\>",
+        ShowStringCharacters->False],
+       3.17,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"504.03\"\>",
+        ShowStringCharacters->False],
+       504.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.18\"\>",
+        ShowStringCharacters->False],
+       3.18,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"507.21\"\>",
+        ShowStringCharacters->False],
+       507.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.19\"\>",
+        ShowStringCharacters->False],
+       3.19,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"510.40\"\>",
+        ShowStringCharacters->False],
+       510.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.20\"\>",
+        ShowStringCharacters->False],
+       3.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"513.60\"\>",
+        ShowStringCharacters->False],
+       513.6,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.21\"\>",
+        ShowStringCharacters->False],
+       3.21,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"516.81\"\>",
+        ShowStringCharacters->False],
+       516.8100000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.22\"\>",
+        ShowStringCharacters->False],
+       3.22,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"520.03\"\>",
+        ShowStringCharacters->False],
+       520.0300000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.23\"\>",
+        ShowStringCharacters->False],
+       3.23,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"523.26\"\>",
+        ShowStringCharacters->False],
+       523.2600000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.24\"\>",
+        ShowStringCharacters->False],
+       3.24,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"526.50\"\>",
+        ShowStringCharacters->False],
+       526.5000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.25\"\>",
+        ShowStringCharacters->False],
+       3.25,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"529.75\"\>",
+        ShowStringCharacters->False],
+       529.7500000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.26\"\>",
+        ShowStringCharacters->False],
+       3.2600000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"533.01\"\>",
+        ShowStringCharacters->False],
+       533.0100000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.27\"\>",
+        ShowStringCharacters->False],
+       3.27,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"536.28\"\>",
+        ShowStringCharacters->False],
+       536.2800000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.28\"\>",
+        ShowStringCharacters->False],
+       3.2800000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"539.56\"\>",
+        ShowStringCharacters->False],
+       539.5600000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.29\"\>",
+        ShowStringCharacters->False],
+       3.29,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"542.85\"\>",
+        ShowStringCharacters->False],
+       542.85,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.30\"\>",
+        ShowStringCharacters->False],
+       3.3000000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"546.15\"\>",
+        ShowStringCharacters->False],
+       546.15,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.31\"\>",
+        ShowStringCharacters->False],
+       3.31,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"549.46\"\>",
+        ShowStringCharacters->False],
+       549.4599999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.32\"\>",
+        ShowStringCharacters->False],
+       3.3200000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"552.78\"\>",
+        ShowStringCharacters->False],
+       552.78,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/11/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.33\"\>",
+        ShowStringCharacters->False],
+       3.33,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"556.11\"\>",
+        ShowStringCharacters->False],
+       556.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.34\"\>",
+        ShowStringCharacters->False],
+       3.34,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"559.45\"\>",
+        ShowStringCharacters->False],
+       559.45,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"02/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.35\"\>",
+        ShowStringCharacters->False],
+       3.35,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"562.80\"\>",
+        ShowStringCharacters->False],
+       562.8000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"03/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.36\"\>",
+        ShowStringCharacters->False],
+       3.36,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"566.16\"\>",
+        ShowStringCharacters->False],
+       566.1600000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"04/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.37\"\>",
+        ShowStringCharacters->False],
+       3.37,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"569.53\"\>",
+        ShowStringCharacters->False],
+       569.5300000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"05/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.38\"\>",
+        ShowStringCharacters->False],
+       3.38,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"572.91\"\>",
+        ShowStringCharacters->False],
+       572.9100000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"06/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.39\"\>",
+        ShowStringCharacters->False],
+       3.39,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"576.30\"\>",
+        ShowStringCharacters->False],
+       576.3000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"07/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.40\"\>",
+        ShowStringCharacters->False],
+       3.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"579.70\"\>",
+        ShowStringCharacters->False],
+       579.7,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"08/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.41\"\>",
+        ShowStringCharacters->False],
+       3.41,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"583.11\"\>",
+        ShowStringCharacters->False],
+       583.11,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"09/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.42\"\>",
+        ShowStringCharacters->False],
+       3.42,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"586.53\"\>",
+        ShowStringCharacters->False],
+       586.53,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"10/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.43\"\>",
+        ShowStringCharacters->False],
+       3.43,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"589.96\"\>",
+        ShowStringCharacters->False],
+       589.9599999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"11/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.44\"\>",
+        ShowStringCharacters->False],
+       3.44,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"593.40\"\>",
+        ShowStringCharacters->False],
+       593.4,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"12/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.45\"\>",
+        ShowStringCharacters->False],
+       3.45,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"596.85\"\>",
+        ShowStringCharacters->False],
+       596.85,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"13/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.46\"\>",
+        ShowStringCharacters->False],
+       3.46,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"600.31\"\>",
+        ShowStringCharacters->False],
+       600.3100000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"14/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.47\"\>",
+        ShowStringCharacters->False],
+       3.47,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"603.78\"\>",
+        ShowStringCharacters->False],
+       603.7800000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"15/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.48\"\>",
+        ShowStringCharacters->False],
+       3.48,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"607.26\"\>",
+        ShowStringCharacters->False],
+       607.2600000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"16/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.49\"\>",
+        ShowStringCharacters->False],
+       3.49,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"610.75\"\>",
+        ShowStringCharacters->False],
+       610.7500000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"17/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.50\"\>",
+        ShowStringCharacters->False],
+       3.5,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"614.25\"\>",
+        ShowStringCharacters->False],
+       614.2500000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"18/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.51\"\>",
+        ShowStringCharacters->False],
+       3.5100000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"617.76\"\>",
+        ShowStringCharacters->False],
+       617.7600000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"19/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.52\"\>",
+        ShowStringCharacters->False],
+       3.52,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"621.28\"\>",
+        ShowStringCharacters->False],
+       621.2800000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"20/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.53\"\>",
+        ShowStringCharacters->False],
+       3.5300000000000002`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"624.81\"\>",
+        ShowStringCharacters->False],
+       624.8100000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"21/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.54\"\>",
+        ShowStringCharacters->False],
+       3.54,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"628.35\"\>",
+        ShowStringCharacters->False],
+       628.35,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"22/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.55\"\>",
+        ShowStringCharacters->False],
+       3.5500000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"631.90\"\>",
+        ShowStringCharacters->False],
+       631.9,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"23/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.56\"\>",
+        ShowStringCharacters->False],
+       3.56,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"635.46\"\>",
+        ShowStringCharacters->False],
+       635.4599999999999,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"24/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.57\"\>",
+        ShowStringCharacters->False],
+       3.5700000000000003`,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"639.03\"\>",
+        ShowStringCharacters->False],
+       639.03,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"25/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.58\"\>",
+        ShowStringCharacters->False],
+       3.58,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"642.61\"\>",
+        ShowStringCharacters->False],
+       642.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"26/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.59\"\>",
+        ShowStringCharacters->False],
+       3.59,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"646.20\"\>",
+        ShowStringCharacters->False],
+       646.2,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"27/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.60\"\>",
+        ShowStringCharacters->False],
+       3.6,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"649.80\"\>",
+        ShowStringCharacters->False],
+       649.8000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"28/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.61\"\>",
+        ShowStringCharacters->False],
+       3.61,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"653.41\"\>",
+        ShowStringCharacters->False],
+       653.4100000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"29/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.62\"\>",
+        ShowStringCharacters->False],
+       3.62,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"657.03\"\>",
+        ShowStringCharacters->False],
+       657.0300000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"30/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.63\"\>",
+        ShowStringCharacters->False],
+       3.63,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"660.66\"\>",
+        ShowStringCharacters->False],
+       660.6600000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"31/12/2026\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.64\"\>",
+        ShowStringCharacters->False],
+       3.64,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"664.30\"\>",
+        ShowStringCharacters->False],
+       664.3000000000001,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]},
+    {"\<\"01/01/2027\"\>", 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"3.65\"\>",
+        ShowStringCharacters->False],
+       3.65,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ], 
+     TagBox[
+      InterpretationBox[
+       StyleBox["\<\"667.95\"\>",
+        ShowStringCharacters->False],
+       667.95,
+       AutoDelete->True],
+      NumberForm[#, {
+        DirectedInfinity[1], 2}]& ]}
+   },
+   AutoDelete->False,
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+  "Grid"]], "Output",
+ CellChangeTimes->{3.9682199723013783`*^9, 3.9914599811854076`*^9, 
+  3.9914601083967667`*^9},
+ CellLabel->"Out[19]=",ExpressionUUID->"14af0529-e7eb-5243-a793-c6faf42d4a40"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{3.9682199723173447`*^9, 3.991459981207445*^9, 
+  3.99146010841782*^9},
+ CellLabel->
+  "During evaluation of \
+In[12]:=",ExpressionUUID->"858c0a7e-2afe-f148-bae7-9e59ce41f274"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "DateString", "arg", 
+   "\"Argument \\!\\(\\*RowBox[{\\\"250\\\", \\\"+\\\", \
+RowBox[{\\\"DateObject\\\", \\\"[\\\", RowBox[{RowBox[{\\\"{\\\", \
+RowBox[{\\\"2026\\\", \\\",\\\", \\\"1\\\", \\\",\\\", \\\"2\\\"}], \
+\\\"}\\\"}], \\\",\\\", \\\"\\\\\\\"Day\\\\\\\"\\\"}], \\\"]\\\"}]}]\\) \
+cannot be interpreted as a date or time input or as a date string format.\"", 
+   2, 21, 2, 17225632902772270780, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9682199723173447`*^9, 3.9914599812290688`*^9, 
+  3.991460108419857*^9},
+ CellLabel->
+  "During evaluation of \
+In[12]:=",ExpressionUUID->"653a64ed-6f3f-0248-a788-3861c2b2d90c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Balance on Day 251 (\"\>", "\[InvisibleSpace]", 
+   RowBox[{"DateString", "[", 
+    RowBox[{"250", "+", 
+     TemplateBox[{
+       RowBox[{"\"Fri 2 Jan 2026\""}], 
+       RowBox[{"DateObject", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{"2026", ",", "1", ",", "2"}], "}"}], ",", "\"Day\""}], 
+         "]"}]},
+      "DateObject",
+      Editable->False]}], "]"}], 
+   "\[InvisibleSpace]", "\<\"): \[Sterling]\"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox["\<\"316.26\"\>",
+      ShowStringCharacters->False],
+     316.26,
+     AutoDelete->True],
+    NumberForm[#, {
+      DirectedInfinity[1], 2}]& ]}],
+  SequenceForm["Balance on Day 251 (", 
+   DateString[250 + DateObject[{2026, 1, 2}, "Day"]], "): \[Sterling]", 
+   NumberForm[316.26, {
+     DirectedInfinity[1], 2}]],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9682199723173447`*^9, 3.991459981207445*^9, 
+  3.991460108425829*^9},
+ CellLabel->
+  "During evaluation of \
+In[12]:=",ExpressionUUID->"ef71359a-9c4d-274e-9799-59beef647ded"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Final Balance on Day 365 (\"\>", 
+   "\[InvisibleSpace]", "\<\"Fri 1 Jan 2027\"\>", 
+   "\[InvisibleSpace]", "\<\"): \[Sterling]\"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox["\<\"667.95\"\>",
+      ShowStringCharacters->False],
+     667.95,
+     AutoDelete->True],
+    NumberForm[#, {
+      DirectedInfinity[1], 2}]& ]}],
+  SequenceForm[
+  "Final Balance on Day 365 (", "Fri 1 Jan 2027", "): \[Sterling]", 
+   NumberForm[667.95, {
+     DirectedInfinity[1], 2}]],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9682199723173447`*^9, 3.991459981207445*^9, 
+  3.991460108428398*^9},
+ CellLabel->
+  "During evaluation of \
+In[12]:=",ExpressionUUID->"4c98dc3a-95a5-2844-9920-06408ec7c483"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{569.25, 608.25},
+WindowMargins->{{429, Automatic}, {42, Automatic}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"18b910f4-53bb-c54c-a9fd-71fb3fc7d6df"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 4294, 109, 599, "Input",ExpressionUUID->"0ab686fa-dd3b-b943-9554-bb88409f0961"],
+Cell[4873, 133, 165534, 6217, 6555, "Output",ExpressionUUID->"14af0529-e7eb-5243-a793-c6faf42d4a40"],
+Cell[170410, 6352, 229, 5, 22, "Print",ExpressionUUID->"858c0a7e-2afe-f148-bae7-9e59ce41f274"],
+Cell[170642, 6359, 698, 15, 44, "Message",ExpressionUUID->"653a64ed-6f3f-0248-a788-3861c2b2d90c"],
+Cell[CellGroupData[{
+Cell[171365, 6378, 1101, 32, 28, "Print",ExpressionUUID->"ef71359a-9c4d-274e-9799-59beef647ded"],
+Cell[172469, 6412, 768, 22, 22, "Print",ExpressionUUID->"4c98dc3a-95a5-2844-9920-06408ec7c483"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

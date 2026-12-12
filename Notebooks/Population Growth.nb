@@ -1,0 +1,1286 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     54066,       1278]
+NotebookOptionsPosition[     52157,       1238]
+NotebookOutlinePosition[     52562,       1254]
+CellTagsIndexPosition[     52519,       1251]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", "Plotting", " ",
+     "the", " ", "Verhulst", " ", "Logistic", " ", "Equation"}], "*)"}], 
+  RowBox[{
+   RowBox[{"Manipulate", "[", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Define", " ", "the", " ", "logistic", " ", "differential", " ", 
+      "equation"}], "*)"}], 
+    RowBox[{
+     RowBox[{
+      RowBox[{"ode", "=", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"P", "'"}], "[", "t", "]"}], "==", 
+        RowBox[{"r", " ", 
+         RowBox[{"P", "[", "t", "]"}], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{
+            RowBox[{"P", "[", "t", "]"}], "/", "K"}]}], ")"}]}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+       "Solve", " ", "the", " ", "differential", " ", "equation", " ", 
+        "numerically"}], "*)"}], 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+        "NDSolveValue", " ", "is", " ", "used", " ", "for", " ", "numerical", 
+         " ", "solution"}], ",", 
+        RowBox[{"suitable", " ", "for", " ", "Manipulate"}]}], "*)"}], 
+      RowBox[{"(*", 
+       RowBox[{
+       "We", " ", "handle", " ", "the", " ", "case", " ", "where", " ", "P0", 
+        " ", "is", " ", "exactly", " ", "0", " ", "or", " ", "K", " ", "to", " ",
+         "avoid", " ", "numerical", " ", "issues", " ", "or", " ", "provide", 
+        " ", "clear", " ", "behavior"}], "*)"}], 
+      RowBox[{"solution", "=", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"P0", "==", "0"}], ",", 
+         RowBox[{"Function", "[", 
+          RowBox[{"t", ",", "0"}], "]"}], ",", 
+         RowBox[{"(*", 
+          RowBox[{
+           RowBox[{
+           "If", " ", "initial", " ", "population", " ", "is", " ", "0"}], ",", 
+           RowBox[{"it", " ", "stays", " ", "0"}]}], "*)"}], 
+         RowBox[{"If", "[", 
+          RowBox[{
+           RowBox[{"P0", "==", "K"}], ",", 
+           RowBox[{"Function", "[", 
+            RowBox[{"t", ",", "K"}], "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+             RowBox[{
+             "If", " ", "initial", " ", "population", " ", "is", " ", "at", " ",
+               "carrying", " ", "capacity"}], ",", 
+             RowBox[{"it", " ", "stays", " ", "there"}]}], "*)"}], 
+           RowBox[{"NDSolveValue", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"ode", ",", 
+               RowBox[{
+                RowBox[{"P", "[", "0", "]"}], "==", "P0"}]}], "}"}], ",", "P",
+              ",", 
+             RowBox[{"{", 
+              RowBox[{"t", ",", "0", ",", "tMax"}], "}"}]}], "]"}]}], "]"}]}],
+         "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{"Plot", " ", "the", " ", "solution", " ", "P", 
+        RowBox[{"(", "t", ")"}], " ", 
+        RowBox[{"vs", ".", "t"}]}], "*)"}], 
+      RowBox[{"Plot", "[", 
+       RowBox[{
+        RowBox[{"solution", "[", "t", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"t", ",", "0", ",", "tMax"}], "}"}], ",", 
+        RowBox[{"PlotRange", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0", ",", "tMax"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", 
+             RowBox[{"K", "*", "1.2"}]}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Set", " ", "plot", " ", "range"}], ",", 
+          RowBox[{"y", "-", 
+           RowBox[{
+           "axis", " ", "goes", " ", "a", " ", "bit", " ", "above", " ", 
+            "K"}]}]}], "*)"}], 
+        RowBox[{"AxesLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<Time (t)\>\"", ",", "\"\<Population P(t)\>\""}], 
+          "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           
+           RowBox[{"\"\<Verhulst Logistic Growth: dP/dt = rP(1 - P/K)\\n\>\"",
+             "<>", "\"\<r = \>\"", "<>", 
+            RowBox[{"ToString", "[", 
+             RowBox[{"NumberForm", "[", 
+              RowBox[{"r", ",", 
+               RowBox[{"{", 
+                RowBox[{"2", ",", "2"}], "}"}]}], "]"}], "]"}], 
+            "<>", "\"\<, K = \>\"", "<>", 
+            RowBox[{"ToString", "[", "K", "]"}], "<>", 
+            RowBox[{"(*", 
+             RowBox[{"Corrected", ":", 
+              RowBox[{
+              "Directly", " ", "convert", " ", "K", " ", "to", " ", 
+               "string"}]}], "*)"}], "\"\<, P(0) = \>\"", "<>", 
+            RowBox[{"ToString", "[", "P0", "]"}]}], ",", 
+           RowBox[{"(*", 
+            RowBox[{"Corrected", ":", 
+             RowBox[{
+             "Directly", " ", "convert", " ", "P0", " ", "to", " ", 
+              "string"}]}], "*)"}], "Bold", ",", "14"}], "]"}]}], ",", 
+        RowBox[{"GridLines", "->", 
+         RowBox[{"{", 
+          RowBox[{"Automatic", ",", 
+           RowBox[{"{", "K", "}"}]}], "}"}]}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Show", " ", "grid", " ", "lines"}], ",", 
+          RowBox[{
+           RowBox[{
+           "and", " ", "a", " ", "specific", " ", "line", " ", "at", " ", 
+            "y"}], "=", "K"}]}], "*)"}], 
+        RowBox[{"GridLinesStyle", "->", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Gray", ",", "Dashed"}], "]"}]}], ",", 
+        RowBox[{"Epilog", "->", 
+         RowBox[{"{", 
+          RowBox[{"(*", 
+           RowBox[{
+           "Add", " ", "text", " ", "annotation", " ", "for", " ", "carrying",
+             " ", "capacity"}], "*)"}], 
+          RowBox[{"Text", "[", 
+           RowBox[{
+            RowBox[{"Style", "[", 
+             RowBox[{"\"\<Carrying Capacity (K)\>\"", ",", "Medium", ",", 
+              RowBox[{"Darker", "[", "Blue", "]"}]}], "]"}], ",", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"tMax", "*", "0.8"}], ",", 
+              RowBox[{"K", "+", 
+               RowBox[{"K", "*", "0.05"}]}]}], "}"}]}], "]"}], "}"}]}], ",", 
+        RowBox[{"PlotStyle", "->", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Style", " ", "for", " ", "the", " ", "solution", " ", "curve"}], 
+         "*)"}], 
+        RowBox[{"ImageSize", "->", "Large"}], ",", 
+        RowBox[{"BaseStyle", "->", "12"}]}], "]"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"--", 
+         RowBox[{"-", "Controls"}]}], " ", "for", " ", 
+        RowBox[{"Manipulate", "--"}]}], "-"}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"r", ",", "0.5", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Intrinsic Rate (r):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "0.01", ",", "2", ",", "0.01", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"K", ",", "1000", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Carrying Capacity (K):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "100", ",", "5000", ",", "100", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"P0", ",", "10", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Initial Population P(0):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "0", ",", 
+       RowBox[{"Dynamic", "[", 
+        RowBox[{"K", "*", "1.1"}], "]"}], ",", "1", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"tMax", ",", "50", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Time Horizon (tMax):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "10", ",", "200", ",", "5", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"ControlPlacement", "->", "Top"}], ",", 
+     RowBox[{"Initialization", ":>", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+        "Print", "[", "\"\<Interactive Logistic Growth Model\>\"", "]"}], ";",
+         "\[IndentingNewLine]", 
+        RowBox[{
+        "Print", 
+         "[", "\"\<Adjust the sliders to see how parameters r, K, P(0), and \
+tMax affect the population curve.\>\"", "]"}], ";"}], ")"}]}]}], "]"}], 
+   "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9561392376867065`*^9, 3.9561392376867065`*^9}},
+ CellLabel->"In[8]:=",ExpressionUUID->"779b9c34-8ba1-8745-a2b2-06c4f4ec0baa"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{K$$ = 1000, $CellContext`P0$$ = 10, $CellContext`r$$ = 
+    0.5, $CellContext`tMax$$ = 50, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`r$$], 0.5, 
+       Style["Intrinsic Rate (r):", Bold]}, 0.01, 2, 0.01, ControlType -> 
+      Manipulator}, {{
+       Hold[K$$], 1000, 
+       Style["Carrying Capacity (K):", Bold]}, 100, 5000, 100, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`P0$$], 10, 
+       Style["Initial Population P(0):", Bold]}, 0, 
+      Dynamic[K$$ 1.1], 1, ControlType -> Manipulator}, {{
+       Hold[$CellContext`tMax$$], 50, 
+       Style["Time Horizon (tMax):", Bold]}, 10, 200, 5, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    576., {183.31371887309786`, 189.04565267709393`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {
+       K$$ = 1000, $CellContext`P0$$ = 10, $CellContext`r$$ = 
+        0.5, $CellContext`tMax$$ = 50}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, 
+      "Body" :> ($CellContext`ode = 
+        Derivative[
+          1][$CellContext`P][$CellContext`t] == $CellContext`r$$ \
+$CellContext`P[$CellContext`t] (1 - $CellContext`P[$CellContext`t]/
+           K$$); $CellContext`solution = If[$CellContext`P0$$ == 0, 
+          Function[$CellContext`t, 0], 
+          If[$CellContext`P0$$ == K$$, 
+           Function[$CellContext`t$, K$$], 
+           
+           NDSolveValue[{$CellContext`ode, $CellContext`P[
+              0] == $CellContext`P0$$}, $CellContext`P, {$CellContext`t, 
+             0, $CellContext`tMax$$}]]]; Plot[
+         $CellContext`solution[$CellContext`t], {$CellContext`t, 
+          0, $CellContext`tMax$$}, 
+         PlotRange -> {{0, $CellContext`tMax$$}, {0, K$$ 1.2}}, 
+         AxesLabel -> {"Time (t)", "Population P(t)"}, PlotLabel -> 
+         Style[((((("Verhulst Logistic Growth: dP/dt = rP(1 - P/K)\n" <> 
+                "r = ") <> ToString[
+                 NumberForm[$CellContext`r$$, {2, 2}]]) <> ", K = ") <> 
+             ToString[K$$]) <> ", P(0) = ") <> ToString[$CellContext`P0$$], 
+           Bold, 14], GridLines -> {Automatic, {K$$}}, GridLinesStyle -> 
+         Directive[Gray, Dashed], Epilog -> {
+           Text[
+            Style["Carrying Capacity (K)", Medium, 
+             Darker[Blue]], {$CellContext`tMax$$ 0.8, K$$ + K$$ 0.05}]}, 
+         PlotStyle -> Directive[Thick, Blue], ImageSize -> Large, BaseStyle -> 
+         12]), "Specifications" :> {{{$CellContext`r$$, 0.5, 
+          Style["Intrinsic Rate (r):", Bold]}, 0.01, 2, 0.01, Appearance -> 
+         "Labeled"}, {{K$$, 1000, 
+          Style["Carrying Capacity (K):", Bold]}, 100, 5000, 100, Appearance -> 
+         "Labeled"}, {{$CellContext`P0$$, 10, 
+          Style["Initial Population P(0):", Bold]}, 0, 
+         Dynamic[K$$ 1.1], 1, Appearance -> 
+         "Labeled"}, {{$CellContext`tMax$$, 50, 
+          Style["Time Horizon (tMax):", Bold]}, 10, 200, 5, Appearance -> 
+         "Labeled"}}, "Options" :> {ControlPlacement -> Top}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      623.0999999999999, {257.5245587168479, 263.25649252084395`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>((Print["Interactive Logistic Growth Model"]; 
+      Print["Adjust the sliders to see how parameters r, K, P(0), and tMax \
+affect the population curve."]; Null); Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9561392427732563`*^9},
+ CellLabel->"Out[8]=",ExpressionUUID->"728e5f4d-b660-9c46-ac09-7f06287c1012"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Interactive Logistic Growth Model\"\>"], "Print",
+ CellChangeTimes->{3.9561392427890015`*^9},
+ CellLabel->"",ExpressionUUID->"d7d6e813-c9ee-cf41-a411-6367caeb7b91"],
+
+Cell[BoxData["\<\"Adjust the sliders to see how parameters r, K, P(0), and \
+tMax affect the population curve.\"\>"], "Print",
+ CellChangeTimes->{3.9561392427890015`*^9},
+ CellLabel->"",ExpressionUUID->"47b6bb75-3f5a-f54f-859b-6c6bf1c8cd61"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", "Plotting", " ",
+     "Growth", " ", "Rate", " ", 
+    RowBox[{"vs", ".", "Population"}], " ", "Size"}], "*)"}], 
+  RowBox[{
+   RowBox[{"Manipulate", "[", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Define", " ", "the", " ", "growth", " ", "rate", " ", "function", " ", 
+      "based", " ", "on", " ", "the", " ", "Verhulst", " ", "equation"}], 
+     "*)"}], 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{"dP", "/", "dt"}], "=", 
+      RowBox[{"r", "*", "P", "*", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", 
+         RowBox[{"P", "/", "K"}]}], ")"}]}]}], "*)"}], 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"growthRate", "[", 
+        RowBox[{"popSize_", ",", "rVal_", ",", "KVal_"}], "]"}], ":=", 
+       RowBox[{"rVal", "*", "popSize", "*", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          RowBox[{"popSize", "/", "KVal"}]}], ")"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+       "Calculate", " ", "key", " ", "points", " ", "for", " ", 
+        "annotation"}], "*)"}], 
+      RowBox[{"maxGrowthRateP", "=", 
+       RowBox[{"K", "/", "2"}]}], ";", 
+      RowBox[{"(*", 
+       RowBox[{
+       "Population", " ", "at", " ", "which", " ", "growth", " ", "rate", " ",
+         "is", " ", "maximum"}], "*)"}], 
+      RowBox[{"maxGrowthRateValue", "=", 
+       RowBox[{"growthRate", "[", 
+        RowBox[{"maxGrowthRateP", ",", "r", ",", "K"}], "]"}]}], ";", 
+      RowBox[{"(*", 
+       RowBox[{"Maximum", " ", "growth", " ", "rate", " ", "value"}], "*)"}], 
+      RowBox[{"(*", 
+       RowBox[{"Plot", " ", "the", " ", "growth", " ", "rate", " ", 
+        RowBox[{"vs", ".", "population"}], " ", "size"}], "*)"}], 
+      RowBox[{"Plot", "[", 
+       RowBox[{
+        RowBox[{"growthRate", "[", 
+         RowBox[{"P", ",", "r", ",", "K"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"P", ",", "0", ",", 
+          RowBox[{"K", "*", "1.5"}]}], "}"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Plot", " ", "P", " ", "from", " ", "0", " ", "up", " ", "to", " ", 
+          "1.5", " ", "times", " ", "K", " ", "to", " ", "see", " ", 
+          "negative", " ", "growth"}], "*)"}], 
+        RowBox[{"PlotRange", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0", ",", 
+             RowBox[{"K", "*", "1.5"}]}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"-", "maxGrowthRateValue"}], "*", "0.5"}], ",", 
+             RowBox[{"maxGrowthRateValue", "*", "1.2"}]}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Adjust", " ", "y"}], "-", 
+          RowBox[{
+          "axis", " ", "to", " ", "show", " ", "peak", " ", "and", " ", 
+           "some", " ", "negative"}]}], "*)"}], 
+        RowBox[{"AxesLabel", "->", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<Population Size (P)\>\"", 
+           ",", "\"\<Growth Rate (dP/dt)\>\""}], "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           
+           RowBox[{"\"\<Logistic Growth Rate vs. Population Size\\n\>\"", 
+            "<>", "\"\<dP/dt = rP(1 - P/K)\\n\>\"", "<>", "\"\<r = \>\"", "<>", 
+            RowBox[{"ToString", "[", 
+             RowBox[{"NumberForm", "[", 
+              RowBox[{"r", ",", 
+               RowBox[{"{", 
+                RowBox[{"2", ",", "2"}], "}"}]}], "]"}], "]"}], 
+            "<>", "\"\<, K = \>\"", "<>", 
+            RowBox[{"ToString", "[", "K", "]"}]}], ",", "Bold", ",", "14"}], 
+          "]"}]}], ",", 
+        RowBox[{"GridLines", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"K", ",", "maxGrowthRateP"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "maxGrowthRateValue"}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Grid", " ", "lines", " ", "at", " ", "K"}], ",", 
+          RowBox[{"P_max", "_growth"}], ",", 
+          RowBox[{
+           RowBox[{"and", " ", 
+            RowBox[{"dP", "/", "dt"}]}], "=", "0"}], ",", 
+          RowBox[{"max_dP", "/", "dt"}]}], "*)"}], 
+        RowBox[{"GridLinesStyle", "->", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Gray", ",", "Dashed"}], "]"}]}], ",", 
+        RowBox[{"Epilog", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"PointSize", "[", "Medium", "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{"Point", " ", "at", " ", 
+             RowBox[{"(", 
+              RowBox[{"0", ",", "0"}], ")"}]}], "*)"}], 
+           RowBox[{"Darker", "[", "Green", "]"}], ",", 
+           RowBox[{"Tooltip", "[", 
+            RowBox[{
+             RowBox[{"Point", "[", 
+              RowBox[{"{", 
+               RowBox[{"0", ",", "0"}], "}"}], "]"}], 
+             ",", "\"\<P=0, Growth Rate=0\>\""}], "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{"Point", " ", "at", " ", "carrying", " ", "capacity", " ", 
+             RowBox[{"(", 
+              RowBox[{"K", ",", "0"}], ")"}]}], "*)"}], 
+           RowBox[{"Darker", "[", "Red", "]"}], ",", 
+           RowBox[{"Tooltip", "[", 
+            RowBox[{
+             RowBox[{"Point", "[", 
+              RowBox[{"{", 
+               RowBox[{"K", ",", "0"}], "}"}], "]"}], 
+             ",", "\"\<P=K (Carrying Capacity), Growth Rate=0\>\""}], "]"}], ",", 
+           RowBox[{"Text", "[", 
+            RowBox[{
+             RowBox[{"Style", "[", 
+              RowBox[{"\"\<K\>\"", ",", "Bold"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"K", ",", 
+               RowBox[{
+                RowBox[{"-", "maxGrowthRateValue"}], "*", "0.1"}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0", ",", "1"}], "}"}]}], "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+            "Point", " ", "of", " ", "maximum", " ", "growth", " ", "rate"}], 
+            "*)"}], 
+           RowBox[{"Darker", "[", "Orange", "]"}], ",", 
+           RowBox[{"Tooltip", "[", 
+            RowBox[{
+             RowBox[{"Point", "[", 
+              RowBox[{"{", 
+               RowBox[{"maxGrowthRateP", ",", "maxGrowthRateValue"}], "}"}], 
+              "]"}], ",", 
+             RowBox[{"\"\<Max Growth Rate at P = K/2 = \>\"", "<>", 
+              RowBox[{"ToString", "[", "maxGrowthRateP", "]"}], 
+              "<>", "\"\<\\ndP/dt = rK/4 = \>\"", "<>", 
+              RowBox[{"ToString", "[", 
+               RowBox[{"NumberForm", "[", 
+                RowBox[{"maxGrowthRateValue", ",", 
+                 RowBox[{"{", 
+                  RowBox[{"3", ",", "2"}], "}"}]}], "]"}], "]"}]}]}], "]"}], ",", 
+           RowBox[{"Text", "[", 
+            RowBox[{
+             RowBox[{"Style", "[", 
+              RowBox[{"\"\<K/2\>\"", ",", "Bold"}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"maxGrowthRateP", ",", 
+               RowBox[{
+                RowBox[{"-", "maxGrowthRateValue"}], "*", "0.1"}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"0", ",", "1"}], "}"}]}], "]"}]}], "}"}]}], ",", 
+        RowBox[{"PlotStyle", "->", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Thick", ",", "Magenta"}], "]"}]}], ",", 
+        RowBox[{"ImageSize", "->", "Large"}], ",", 
+        RowBox[{"BaseStyle", "->", "12"}]}], "]"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"--", 
+         RowBox[{"-", "Controls"}]}], " ", "for", " ", 
+        RowBox[{"Manipulate", "--"}]}], "-"}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"r", ",", "0.5", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Intrinsic Rate (r):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "0.01", ",", "2", ",", "0.01", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"K", ",", "1000", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Carrying Capacity (K):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "100", ",", "5000", ",", "100", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"ControlPlacement", "->", "Top"}], ",", 
+     RowBox[{"Initialization", ":>", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+        "Print", 
+         "[", "\"\<Interactive Logistic Growth Rate vs. Population Size Model\
+\>\"", "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+        "Print", 
+         "[", "\"\<Adjust r and K to see how they affect the growth rate \
+curve.\>\"", "]"}], ";"}], ")"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9561393680393143`*^9, 3.9561393680393143`*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"9d3a828f-9c13-544c-a71d-d4ee46eb0696"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{K$$ = 4100, $CellContext`r$$ = 0.01, Typeset`show$$ = 
+    True, Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`r$$], 0.5, 
+       Style["Intrinsic Rate (r):", Bold]}, 0.01, 2, 0.01, ControlType -> 
+      Manipulator}, {{
+       Hold[K$$], 1000, 
+       Style["Carrying Capacity (K):", Bold]}, 100, 5000, 100, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    576., {164.13223803862294`, 169.86417184261902`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {K$$ = 1000, $CellContext`r$$ = 0.5}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> ($CellContext`growthRate[
+          Pattern[$CellContext`popSize, 
+           Blank[]], 
+          Pattern[$CellContext`rVal, 
+           Blank[]], 
+          Pattern[$CellContext`KVal, 
+           Blank[]]] := $CellContext`rVal $CellContext`popSize (
+          1 - $CellContext`popSize/$CellContext`KVal); \
+$CellContext`maxGrowthRateP = 
+        K$$/2; $CellContext`maxGrowthRateValue = \
+$CellContext`growthRate[$CellContext`maxGrowthRateP, $CellContext`r$$, K$$]; 
+       Plot[
+         $CellContext`growthRate[$CellContext`P, $CellContext`r$$, 
+          K$$], {$CellContext`P, 0, K$$ 1.5}, 
+         PlotRange -> {{
+           0, K$$ 1.5}, {(-$CellContext`maxGrowthRateValue) 
+            0.5, $CellContext`maxGrowthRateValue 1.2}}, 
+         AxesLabel -> {"Population Size (P)", "Growth Rate (dP/dt)"}, 
+         PlotLabel -> 
+         Style["Logistic Growth Rate vs. Population Size\n" <> 
+           "dP/dt = rP(1 - P/K)\n" <> "r = " <> ToString[
+             NumberForm[$CellContext`r$$, {2, 2}]] <> ", K = " <> 
+           ToString[K$$], Bold, 14], 
+         GridLines -> {{K$$, $CellContext`maxGrowthRateP}, {
+           0, $CellContext`maxGrowthRateValue}}, GridLinesStyle -> 
+         Directive[Gray, Dashed], Epilog -> {
+           PointSize[Medium], 
+           Darker[Green], 
+           Tooltip[
+            Point[{0, 0}], "P=0, Growth Rate=0"], 
+           Darker[Red], 
+           Tooltip[
+            Point[{K$$, 0}], "P=K (Carrying Capacity), Growth Rate=0"], 
+           Text[
+            Style["K", Bold], {K$$, (-$CellContext`maxGrowthRateValue) 0.1}, {
+            0, 1}], 
+           Darker[Orange], 
+           Tooltip[
+            
+            Point[{$CellContext`maxGrowthRateP, \
+$CellContext`maxGrowthRateValue}], "Max Growth Rate at P = K/2 = " <> 
+            ToString[$CellContext`maxGrowthRateP] <> "\ndP/dt = rK/4 = " <> 
+            ToString[
+              NumberForm[$CellContext`maxGrowthRateValue, {3, 2}]]], 
+           Text[
+            Style[
+            "K/2", Bold], {$CellContext`maxGrowthRateP, \
+(-$CellContext`maxGrowthRateValue) 0.1}, {0, 1}]}, PlotStyle -> 
+         Directive[Thick, Magenta], ImageSize -> Large, BaseStyle -> 12]), 
+      "Specifications" :> {{{$CellContext`r$$, 0.5, 
+          Style["Intrinsic Rate (r):", Bold]}, 0.01, 2, 0.01, Appearance -> 
+         "Labeled"}, {{K$$, 1000, 
+          Style["Carrying Capacity (K):", Bold]}, 100, 5000, 100, Appearance -> 
+         "Labeled"}}, "Options" :> {ControlPlacement -> Top}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      623.0999999999999, {226.53807788237296`, 232.27001168636903`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>((
+      Print["Interactive Logistic Growth Rate vs. Population Size Model"]; 
+      Print["Adjust r and K to see how they affect the growth rate curve."]; 
+      Null); Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.956139372776478*^9, 3.9561394402437134`*^9},
+ CellLabel->"Out[9]=",ExpressionUUID->"1fe0e6a4-12a2-f74d-83d3-ef1e17499837"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Interactive Logistic Growth Rate vs. Population Size \
+Model\"\>"], "Print",
+ CellChangeTimes->{3.9561393727784824`*^9},
+ CellLabel->"",ExpressionUUID->"abaceb65-9133-e94d-b8af-75f0c7776792"],
+
+Cell[BoxData["\<\"Adjust r and K to see how they affect the growth rate \
+curve.\"\>"], "Print",
+ CellChangeTimes->{3.9561393727784824`*^9},
+ CellLabel->"",ExpressionUUID->"eb33dee9-f5b0-e94a-92c4-056163fc5e58"]
+}, Open  ]],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FilterRules", "rep", 
+   "\"\\!\\(\\*RowBox[{\\\"1048.9712065878782`\\\"}]\\) is not a valid \
+replacement rule.\"", 2, 10, 957, 16994148446694211690, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9561394232404766`*^9},
+ CellLabel->"",ExpressionUUID->"9137ad7c-768e-8245-b70f-d0e0c6200e8d"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FilterRules", "rep", 
+   "\"\\!\\(\\*RowBox[{\\\"FilterRules\\\", \\\"[\\\", \
+RowBox[{RowBox[{\\\"{\\\", \
+RowBox[{RowBox[{\\\"\\\\\\\"AxisPadding\\\\\\\"\\\", \\\"\[Rule]\\\", \
+RowBox[{\\\"Scaled\\\", \\\"[\\\", \\\"0.02`\\\", \\\"]\\\"}]}], \\\",\\\", \
+RowBox[{\\\"\\\\\\\"DefaultBoundaryStyle\\\\\\\"\\\", \\\"\[Rule]\\\", \
+\\\"Automatic\\\"}], \\\",\\\", \
+RowBox[{\\\"\\\\\\\"DefaultGraphicsInteraction\\\\\\\"\\\", \\\"\[Rule]\\\", \
+RowBox[{\\\"{\\\", RowBox[{RowBox[{\\\"\\\\\\\"Version\\\\\\\"\\\", \\\"\
+\[Rule]\\\", \\\"1.2`\\\"}], \\\",\\\", \
+RowBox[{\\\"\\\\\\\"TrackMousePosition\\\\\\\"\\\", \\\"\[Rule]\\\", RowBox[{\
+\\\"{\\\", RowBox[{\\\"True\\\", \\\",\\\", \\\"False\\\"}], \\\"}\\\"}]}], \
+\\\",\\\", RowBox[{\\\"\\\\\\\"Effects\\\\\\\"\\\", \\\"\[Rule]\\\", RowBox[{\
+\\\"{\\\", RowBox[{RowBox[{\\\"\\\\\\\"Highlight\\\\\\\"\\\", \
+\\\"\[Rule]\\\", RowBox[{\\\"{\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \
+\\\"1\\\", \\\"\[RightSkeleton]\\\"}], \\\"}\\\"}]}], \\\",\\\", RowBox[{\\\"\
+\\\\\\\"HighlightPoint\\\\\\\"\\\", \\\"\[Rule]\\\", RowBox[{\\\"{\\\", \
+RowBox[{\\\"\[LeftSkeleton]\\\", \\\"1\\\", \\\"\[RightSkeleton]\\\"}], \\\"}\
+\\\"}]}], \\\",\\\", RowBox[{\\\"\\\\\\\"Droplines\\\\\\\"\\\", \\\"\[Rule]\\\
+\", RowBox[{\\\"{\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"2\\\", \\\"\
+\[RightSkeleton]\\\"}], \\\"}\\\"}]}]}], \\\"}\\\"}]}]}], \\\"}\\\"}]}], \
+\\\",\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\"7\\\", \\\"\[RightSkeleton]\\\
+\"}], \\\",\\\", RowBox[{\\\"{\\\", RowBox[{\\\"1048.9712065878782`\\\", \
+\\\",\\\", RowBox[{\\\"-\\\", \\\"17.010671211638545`\\\"}]}], \\\"}\\\"}], \
+\\\",\\\", RowBox[{\\\"\\\\\\\"DomainMappingFunctions\\\\\\\"\\\", \
+\\\"\[Rule]\\\", \\\"None\\\"}], \\\",\\\", \
+RowBox[{\\\"\\\\\\\"MessagesHead\\\\\\\"\\\", \\\"\[Rule]\\\", \
+\\\"Plot\\\"}]}], \\\"}\\\"}], \\\",\\\", RowBox[{\\\"\[LeftSkeleton]\\\", \\\
+\"1\\\", \\\"\[RightSkeleton]\\\"}]}], \\\"]\\\"}]\\) is not a valid \
+replacement rule.\"", 2, 10, 958, 16994148446694211690, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.956139423255848*^9},
+ CellLabel->"",ExpressionUUID->"e2638b9a-0a30-144b-9172-4d46a4b1113c"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "FilterRules", "argrx", 
+   "\"\\!\\(\\*RowBox[{\\\"FilterRules\\\"}]\\) called with \\!\\(\\*RowBox[{\
+\\\"3\\\"}]\\) arguments; \\!\\(\\*RowBox[{\\\"2\\\"}]\\) arguments are \
+expected.\"", 2, 10, 959, 16994148446694211690, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9561394232895355`*^9},
+ CellLabel->"",ExpressionUUID->"de0d4229-a734-6b42-b8a5-d7bd0bd3380c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", "Plotting", " ",
+     "Population", " ", "Size", " ", 
+    RowBox[{"vs", ".", "Time"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"Logistic", " ", "Growth"}], ")"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Highlighting", " ", 
+     RowBox[{"K", "/", "2"}]}], ",", "K", ",", 
+    RowBox[{
+     RowBox[{"and", " ", "behavior", " ", "for", " ", "P0"}], ">", "K"}]}], 
+   "*)"}], 
+  RowBox[{
+   RowBox[{"Manipulate", "[", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Define", " ", "the", " ", "logistic", " ", "differential", " ", 
+      "equation"}], "*)"}], 
+    RowBox[{
+     RowBox[{
+      RowBox[{"ode", "=", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"P", "'"}], "[", "t", "]"}], "==", 
+        RowBox[{"r", " ", 
+         RowBox[{"P", "[", "t", "]"}], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{
+            RowBox[{"P", "[", "t", "]"}], "/", "K"}]}], ")"}]}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+       "Solve", " ", "the", " ", "differential", " ", "equation", " ", 
+        "numerically"}], "*)"}], 
+      RowBox[{"solution", "=", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"P0", "==", "0"}], ",", 
+         RowBox[{"Function", "[", 
+          RowBox[{"t", ",", "0"}], "]"}], ",", 
+         RowBox[{"(*", 
+          RowBox[{
+           RowBox[{
+           "If", " ", "initial", " ", "population", " ", "is", " ", "0"}], ",", 
+           RowBox[{"it", " ", "stays", " ", "0"}]}], "*)"}], 
+         RowBox[{"If", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"Chop", "[", 
+             RowBox[{"P0", "-", "K"}], "]"}], "==", "0"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+            "Use", " ", "Chop", " ", "to", " ", "handle", " ", "potential", " ",
+              "floating", " ", "point", " ", "inaccuracies", " ", "if", " ", 
+             "P0", " ", "is", " ", "very", " ", "close", " ", "to", " ", 
+             "K"}], "*)"}], 
+           RowBox[{"Function", "[", 
+            RowBox[{"t", ",", "K"}], "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+             RowBox[{
+             "If", " ", "initial", " ", "population", " ", "is", " ", "at", " ",
+               "carrying", " ", "capacity"}], ",", 
+             RowBox[{"it", " ", "stays", " ", "there"}]}], "*)"}], 
+           RowBox[{"NDSolveValue", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"ode", ",", 
+               RowBox[{
+                RowBox[{"P", "[", "0", "]"}], "==", "P0"}]}], "}"}], ",", "P",
+              ",", 
+             RowBox[{"{", 
+              RowBox[{"t", ",", "0", ",", "tMax"}], "}"}]}], "]"}]}], "]"}]}],
+         "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{
+         "Determine", " ", "plot", " ", "range", " ", "for", " ", "y"}], "-", 
+         RowBox[{
+         "axis", " ", "dynamically", " ", "to", " ", "accommodate", " ", 
+          "P0"}]}], ">", "K"}], "*)"}], 
+      RowBox[{"dynamicYMax", "=", 
+       RowBox[{"Max", "[", 
+        RowBox[{
+         RowBox[{"K", "*", "1.2"}], ",", 
+         RowBox[{"P0", "*", "1.1"}], ",", "10"}], "]"}]}], ";", 
+      RowBox[{"(*", 
+       RowBox[{
+       "Ensure", " ", "a", " ", "minimum", " ", "range", " ", "even", " ", 
+        "for", " ", "small", " ", 
+        RowBox[{"K", "/", "P0"}]}], "*)"}], 
+      RowBox[{"(*", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Find", " ", "the", " ", "time", " ", "when", " ", "P", 
+          RowBox[{"(", "t", ")"}]}], "=", 
+         RowBox[{"K", "/", "2"}]}], ",", 
+        RowBox[{
+         RowBox[{"if", " ", "P0"}], "<", 
+         RowBox[{
+          RowBox[{"K", "/", "2"}], " ", "and", " ", "solution", " ", 
+          "reaches", " ", 
+          RowBox[{"K", "/", "2"}]}]}]}], "*)"}], 
+      RowBox[{"tAtKOver2", "=", 
+       RowBox[{"Quiet", "@", 
+        RowBox[{"Check", "[", 
+         RowBox[{
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"P0", "<", 
+             RowBox[{"K", "/", "2"}]}], ",", 
+            RowBox[{"t", "/.", " ", 
+             RowBox[{"FindRoot", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"solution", "[", "t", "]"}], "==", 
+                RowBox[{"K", "/", "2"}]}], ",", 
+               RowBox[{"{", 
+                RowBox[{"t", ",", 
+                 RowBox[{"tMax", "/", "4"}], ",", "0", ",", "tMax"}], "}"}], ",", 
+               RowBox[{"AccuracyGoal", "->", "3"}], ",", 
+               RowBox[{"PrecisionGoal", "->", "3"}]}], "]"}]}], ",", "Null"}],
+            " ", 
+           RowBox[{"(*", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"Don", "'"}], "t", " ", "search", " ", "if", " ", 
+              "P0"}], ">=", 
+             RowBox[{
+              RowBox[{"K", "/", "2"}], " ", "or", " ", "if", " ", 
+              RowBox[{"it", "'"}], "s", " ", "hard", " ", "to", " ", 
+              "find"}]}], "*)"}], "]"}], ",", "Null"}], "]"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"(*", 
+       RowBox[{"Plot", " ", "the", " ", "solution", " ", "P", 
+        RowBox[{"(", "t", ")"}], " ", 
+        RowBox[{"vs", ".", "t"}]}], "*)"}], 
+      RowBox[{"Plot", "[", 
+       RowBox[{
+        RowBox[{"solution", "[", "t", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"t", ",", "0", ",", "tMax"}], "}"}], ",", 
+        RowBox[{"PlotRange", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{"0", ",", "tMax"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "dynamicYMax"}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"AxesLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<Time (t)\>\"", ",", "\"\<Population P(t)\>\""}], 
+          "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           
+           RowBox[{"\"\<Logistic Population Growth: P(t) vs. Time\\n\>\"", 
+            "<>", "\"\<r = \>\"", "<>", 
+            RowBox[{"ToString", "[", 
+             RowBox[{"NumberForm", "[", 
+              RowBox[{"r", ",", 
+               RowBox[{"{", 
+                RowBox[{"2", ",", "2"}], "}"}]}], "]"}], "]"}], 
+            "<>", "\"\<, K = \>\"", "<>", 
+            RowBox[{"ToString", "[", "K", "]"}], "<>", "\"\<, P(0) = \>\"", "<>", 
+            RowBox[{"ToString", "[", "P0", "]"}]}], ",", "Bold", ",", "14"}], 
+          "]"}]}], ",", 
+        RowBox[{"GridLines", "->", 
+         RowBox[{"{", 
+          RowBox[{"Automatic", ",", 
+           RowBox[{"{", 
+            RowBox[{"K", ",", 
+             RowBox[{"K", "/", "2"}]}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"(*", 
+         RowBox[{"Grid", " ", "lines", " ", "at", " ", "K", " ", "and", " ", 
+          RowBox[{"K", "/", "2"}]}], "*)"}], 
+        RowBox[{"GridLinesStyle", "->", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Gray", ",", "Dashed"}], "]"}]}], ",", 
+        RowBox[{"Epilog", "->", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"PointSize", "[", "Medium", "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+            "Text", " ", "annotation", " ", "for", " ", "Carrying", " ", 
+             "Capacity", " ", 
+             RowBox[{"(", "K", ")"}]}], "*)"}], 
+           RowBox[{"Text", "[", 
+            RowBox[{
+             RowBox[{"Style", "[", 
+              RowBox[{"\"\<K (Carrying Capacity)\>\"", ",", "Medium", ",", 
+               RowBox[{"Darker", "[", "Red", "]"}]}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"tMax", "*", "0.85"}], ",", 
+               RowBox[{"K", "+", 
+                RowBox[{"dynamicYMax", "*", "0.03"}]}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "0"}], "}"}]}], "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{"Text", " ", "annotation", " ", "for", " ", 
+             RowBox[{"K", "/", "2"}]}], "*)"}], 
+           RowBox[{"Text", "[", 
+            RowBox[{
+             RowBox[{"Style", "[", 
+              RowBox[{"\"\<K/2 (Max Growth Rate Level)\>\"", ",", "Medium", ",", 
+               RowBox[{"Darker", "[", "Orange", "]"}]}], "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"tMax", "*", "0.85"}], ",", 
+               RowBox[{
+                RowBox[{"K", "/", "2"}], "+", 
+                RowBox[{"dynamicYMax", "*", "0.03"}]}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "0"}], "}"}]}], "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+             RowBox[{
+              RowBox[{
+              "Point", " ", "and", " ", "label", " ", "for", " ", "when", " ",
+                "P", 
+               RowBox[{"(", "t", ")"}]}], "=", 
+              RowBox[{"K", "/", "2"}]}], ",", 
+             RowBox[{
+              RowBox[{"if", " ", "found", " ", "and", " ", "P0"}], "<", 
+              RowBox[{"K", "/", "2"}]}]}], "*)"}], 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"NumericQ", "[", "tAtKOver2", "]"}], "&&", 
+              RowBox[{"P0", "<", 
+               RowBox[{"K", "/", "2"}]}], "&&", 
+              RowBox[{
+               RowBox[{"solution", "[", "tAtKOver2", "]"}], "<=", "K"}]}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Ensure", " ", "point", " ", "is", " ", "valid", " ", "and", " ",
+                "within", " ", "K"}], "*)"}], 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"Darker", "[", "Orange", "]"}], ",", 
+               RowBox[{"Point", "[", 
+                RowBox[{"{", 
+                 RowBox[{"tAtKOver2", ",", 
+                  RowBox[{"K", "/", "2"}]}], "}"}], "]"}], ",", 
+               RowBox[{"Text", "[", 
+                RowBox[{
+                 RowBox[{"Style", "[", 
+                  RowBox[{
+                   RowBox[{"\"\<P(t)=K/2 at t \[TildeTilde] \>\"", "<>", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"NumberForm", "[", 
+                    RowBox[{"tAtKOver2", ",", 
+                    RowBox[{"{", 
+                    RowBox[{"3", ",", "1"}], "}"}]}], "]"}], "]"}]}], ",", 
+                   "Small"}], "]"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{"tAtKOver2", ",", 
+                   RowBox[{
+                    RowBox[{"K", "/", "2"}], "-", 
+                    RowBox[{"dynamicYMax", "*", "0.05"}]}]}], "}"}]}], 
+                "]"}]}], "}"}]}], "]"}], ",", 
+           RowBox[{"(*", 
+            RowBox[{
+            "Highlight", " ", "initial", " ", "population", " ", "if", " ", 
+             "above", " ", "K"}], "*)"}], 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"P0", ">", "K"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"PointSize", "[", "Large", "]"}], ",", "Blue", ",", 
+               RowBox[{"Point", "[", 
+                RowBox[{"{", 
+                 RowBox[{"0", ",", "P0"}], "}"}], "]"}], ",", 
+               RowBox[{"Text", "[", 
+                RowBox[{
+                 RowBox[{"Style", "[", 
+                  RowBox[{"\"\<P(0) > K\>\"", ",", "Blue", ",", "Small"}], 
+                  "]"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"0.02", "*", "tMax"}], ",", 
+                   RowBox[{"P0", "-", 
+                    RowBox[{"dynamicYMax", "*", "0.05"}]}]}], "}"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "]"}]}], "}"}]}], 
+            "]"}]}], "}"}]}], ",", 
+        RowBox[{"PlotStyle", "->", 
+         RowBox[{"Directive", "[", 
+          RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+        RowBox[{"ImageSize", "->", "Large"}], ",", 
+        RowBox[{"BaseStyle", "->", "12"}]}], "]"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"--", 
+         RowBox[{"-", "Controls"}]}], " ", "for", " ", 
+        RowBox[{"Manipulate", "--"}]}], "-"}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"r", ",", "0.5", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Intrinsic Rate (r):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "0.01", ",", "2", ",", "0.01", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"K", ",", "1000", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Carrying Capacity (K):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "100", ",", "5000", ",", "100", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"P0", ",", "50", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Initial Population P(0):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "0", ",", "5500", ",", "10", ",", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Allow", " ", "P0", " ", "to", " ", "go", " ", "above", " ", "K"}], 
+        "*)"}], 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"tMax", ",", "50", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Time Horizon (tMax):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "10", ",", "200", ",", "5", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+     RowBox[{"ControlPlacement", "->", "Top"}], ",", 
+     RowBox[{"Initialization", ":>", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+        "Print", 
+         "[", "\"\<Interactive Logistic Growth Model (Population vs. \
+Time)\>\"", "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+        "Print", 
+         "[", "\"\<Observe how population approaches K, and the significance \
+of K/2.\>\"", "]"}], ";"}], ")"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9561399257279835`*^9, 3.9561399257279835`*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"f40b745b-6020-9546-8722-1e7840928d97"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{K$$ = 1800, $CellContext`P0$$ = 12, $CellContext`r$$ = 
+    0.5, $CellContext`tMax$$ = 30, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`r$$], 0.5, 
+       Style["Intrinsic Rate (r):", Bold]}, 0.01, 2, 0.01, ControlType -> 
+      Manipulator}, {{
+       Hold[K$$], 1000, 
+       Style["Carrying Capacity (K):", Bold]}, 100, 5000, 100, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`P0$$], 50, 
+       Style["Initial Population P(0):", Bold]}, 0, 5500, 10, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`tMax$$], 50, 
+       Style["Time Horizon (tMax):", Bold]}, 10, 200, 5, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    576., {183.31371887309786`, 189.04565267709393`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {
+       K$$ = 1000, $CellContext`P0$$ = 50, $CellContext`r$$ = 
+        0.5, $CellContext`tMax$$ = 50}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, 
+      "Body" :> ($CellContext`ode = 
+        Derivative[
+          1][$CellContext`P][$CellContext`t] == $CellContext`r$$ \
+$CellContext`P[$CellContext`t] (1 - $CellContext`P[$CellContext`t]/
+           K$$); $CellContext`solution = If[$CellContext`P0$$ == 0, 
+          Function[$CellContext`t, 0], 
+          If[Chop[$CellContext`P0$$ - K$$] == 0, 
+           Function[$CellContext`t$, K$$], 
+           
+           NDSolveValue[{$CellContext`ode, $CellContext`P[
+              0] == $CellContext`P0$$}, $CellContext`P, {$CellContext`t, 
+             0, $CellContext`tMax$$}]]]; $CellContext`dynamicYMax = 
+        Max[K$$ 1.2, $CellContext`P0$$ 1.1, 10]; $CellContext`tAtKOver2 = 
+        Quiet[
+          Check[
+           If[$CellContext`P0$$ < K$$/2, 
+            ReplaceAll[$CellContext`t, 
+             
+             FindRoot[$CellContext`solution[$CellContext`t] == 
+              K$$/2, {$CellContext`t, $CellContext`tMax$$/4, 
+               0, $CellContext`tMax$$}, AccuracyGoal -> 3, PrecisionGoal -> 
+              3]], Null], Null]]; Plot[
+         $CellContext`solution[$CellContext`t], {$CellContext`t, 
+          0, $CellContext`tMax$$}, 
+         PlotRange -> {{0, $CellContext`tMax$$}, {
+           0, $CellContext`dynamicYMax}}, 
+         AxesLabel -> {"Time (t)", "Population P(t)"}, PlotLabel -> 
+         Style["Logistic Population Growth: P(t) vs. Time\n" <> "r = " <> 
+           ToString[
+             NumberForm[$CellContext`r$$, {2, 2}]] <> ", K = " <> 
+           ToString[K$$] <> ", P(0) = " <> ToString[$CellContext`P0$$], Bold, 
+           14], GridLines -> {Automatic, {K$$, K$$/2}}, GridLinesStyle -> 
+         Directive[Gray, Dashed], Epilog -> {
+           PointSize[Medium], 
+           Text[
+            Style["K (Carrying Capacity)", Medium, 
+             Darker[Red]], {$CellContext`tMax$$ 0.85, 
+             K$$ + $CellContext`dynamicYMax 0.03}, {-1, 0}], 
+           Text[
+            Style["K/2 (Max Growth Rate Level)", Medium, 
+             Darker[Orange]], {$CellContext`tMax$$ 0.85, 
+             K$$/2 + $CellContext`dynamicYMax 0.03}, {-1, 0}], 
+           If[
+            And[
+             NumericQ[$CellContext`tAtKOver2], $CellContext`P0$$ < 
+             K$$/2, $CellContext`solution[$CellContext`tAtKOver2] <= K$$], {
+             Darker[Orange], 
+             Point[{$CellContext`tAtKOver2, K$$/2}], 
+             Text[
+              Style["P(t)=K/2 at t \[TildeTilde] " <> ToString[
+                 NumberForm[$CellContext`tAtKOver2, {3, 1}]], 
+               Small], {$CellContext`tAtKOver2, 
+               K$$/2 - $CellContext`dynamicYMax 0.05}]}], 
+           If[$CellContext`P0$$ > K$$, {
+             PointSize[Large], Blue, 
+             Point[{0, $CellContext`P0$$}], 
+             Text[
+              Style["P(0) > K", Blue, Small], {
+              0.02 $CellContext`tMax$$, $CellContext`P0$$ - \
+$CellContext`dynamicYMax 0.05}, {-1, 1}]}]}, PlotStyle -> 
+         Directive[Thick, Blue], ImageSize -> Large, BaseStyle -> 12]), 
+      "Specifications" :> {{{$CellContext`r$$, 0.5, 
+          Style["Intrinsic Rate (r):", Bold]}, 0.01, 2, 0.01, Appearance -> 
+         "Labeled"}, {{K$$, 1000, 
+          Style["Carrying Capacity (K):", Bold]}, 100, 5000, 100, Appearance -> 
+         "Labeled"}, {{$CellContext`P0$$, 50, 
+          Style["Initial Population P(0):", Bold]}, 0, 5500, 10, Appearance -> 
+         "Labeled"}, {{$CellContext`tMax$$, 50, 
+          Style["Time Horizon (tMax):", Bold]}, 10, 200, 5, Appearance -> 
+         "Labeled"}}, "Options" :> {ControlPlacement -> Top}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      623.0999999999999, {267.16955871684786`, 272.90149252084393`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>((
+      Print["Interactive Logistic Growth Model (Population vs. Time)"]; 
+      Print["Observe how population approaches K, and the significance of \
+K/2."]; Null); Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9561399314424076`*^9, 3.956140094060051*^9},
+ CellLabel->"Out[10]=",ExpressionUUID->"1af5022e-9232-a94e-87d9-c607568c5b8e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Interactive Logistic Growth Model (Population vs. \
+Time)\"\>"], "Print",
+ CellChangeTimes->{3.956139931444414*^9},
+ CellLabel->"",ExpressionUUID->"cc3d4bec-f1ec-c04a-90f3-668e55723127"],
+
+Cell[BoxData["\<\"Observe how population approaches K, and the significance \
+of K/2.\"\>"], "Print",
+ CellChangeTimes->{3.956139931444414*^9},
+ CellLabel->"",ExpressionUUID->"d8a0e12b-4b62-0446-8ae0-28618c841589"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{741, 625.5},
+WindowMargins->{{Automatic, 239.25}, {18, Automatic}},
+FrontEndVersion->"14.2 for Microsoft Windows (64-bit) (March 14, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"f5bdf7b5-485a-154e-b0fa-83a41ca7f267"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 8570, 217, 656, "Input",ExpressionUUID->"779b9c34-8ba1-8745-a2b2-06c4f4ec0baa"],
+Cell[9149, 241, 4522, 87, 537, "Output",ExpressionUUID->"728e5f4d-b660-9c46-ac09-7f06287c1012"],
+Cell[CellGroupData[{
+Cell[13696, 332, 182, 2, 22, "Print",ExpressionUUID->"d7d6e813-c9ee-cf41-a411-6367caeb7b91"],
+Cell[13881, 336, 241, 3, 22, "Print",ExpressionUUID->"47b6bb75-3f5a-f54f-859b-6c6bf1c8cd61"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14171, 345, 8932, 220, 675, "Input",ExpressionUUID->"9d3a828f-9c13-544c-a71d-d4ee46eb0696"],
+Cell[23106, 567, 4645, 96, 475, "Output",ExpressionUUID->"1fe0e6a4-12a2-f74d-83d3-ef1e17499837"],
+Cell[CellGroupData[{
+Cell[27776, 667, 209, 3, 22, "Print",ExpressionUUID->"abaceb65-9133-e94d-b8af-75f0c7776792"],
+Cell[27988, 672, 211, 3, 22, "Print",ExpressionUUID->"eb33dee9-f5b0-e94a-92c4-056163fc5e58"]
+}, Open  ]],
+Cell[28214, 678, 361, 8, 26, "Message",ExpressionUUID->"9137ad7c-768e-8245-b70f-d0e0c6200e8d"],
+Cell[28578, 688, 2216, 35, 81, "Message",ExpressionUUID->"e2638b9a-0a30-144b-9172-4d46a4b1113c"],
+Cell[30797, 725, 435, 9, 26, "Message",ExpressionUUID->"de0d4229-a734-6b42-b8a5-d7bd0bd3380c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31269, 739, 14321, 359, 998, "Input",ExpressionUUID->"f40b745b-6020-9546-8722-1e7840928d97"],
+Cell[45593, 1100, 6090, 122, 576, "Output",ExpressionUUID->"1af5022e-9232-a94e-87d9-c607568c5b8e"],
+Cell[CellGroupData[{
+Cell[51708, 1226, 204, 3, 22, "Print",ExpressionUUID->"cc3d4bec-f1ec-c04a-90f3-668e55723127"],
+Cell[51915, 1231, 214, 3, 22, "Print",ExpressionUUID->"d8a0e12b-4b62-0446-8ae0-28618c841589"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

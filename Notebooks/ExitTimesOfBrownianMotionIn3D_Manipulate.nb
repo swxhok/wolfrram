@@ -1,0 +1,277 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 14.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     11496,        268]
+NotebookOptionsPosition[     10851,        246]
+NotebookOutlinePosition[     11521,        269]
+CellTagsIndexPosition[     11478,        266]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`a$$ = 1, $CellContext`n$$ = 
+    1, $CellContext`rr$$ = 0, $CellContext`t$$ = 1, $CellContext`\[Theta]$$ = 
+    Rational[1, 3] Pi, $CellContext`\[Rho]$$ = 0.3, $CellContext`\[Phi]$$ = 
+    Rational[1, 6] Pi, Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{
+      Hold[
+       Style["initial point coordinates", Bold]], 
+      Manipulate`Dump`ThisIsNotAControl}, {{
+       Hold[$CellContext`\[Rho]$$], 0.3, "\[Rho]"}, 0, 1.5, 0.005}, {{
+       Hold[$CellContext`\[Theta]$$], Rational[1, 3] Pi, "\[Theta]"}, 0, 2 Pi,
+       0.005}, {{
+       Hold[$CellContext`\[Phi]$$], Rational[1, 6] Pi, "\[Phi]"}, -1.57, 1.57,
+       0.005}, {{
+       Hold[$CellContext`t$$], 1, "duration of\nmotion"}, 0.001, 5, 0.005}, {{
+      
+       Hold[$CellContext`a$$], 1, "radius"}, 0.5, 1.5, 0.005}, {{
+       Hold[$CellContext`n$$], 1, "number of\npaths"}, 1, 20, 1}, {{
+       Hold[$CellContext`rr$$], 0, ""}, 
+      Dynamic[
+      Button["randomize", $CellContext`rr$$ = RandomInteger[2^64 - 1]]& ]}}, 
+    Typeset`size$$ = {400., {165., 172.}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = 
+    False, $CellContext`\[Rho]$23767$$ = 0, $CellContext`\[Theta]$23768$$ = 
+    0, $CellContext`\[Phi]$23769$$ = 0, $CellContext`t$23770$$ = 
+    0, $CellContext`a$23771$$ = 0, $CellContext`n$23772$$ = 0}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`a$$ = 1, $CellContext`n$$ = 
+        1, $CellContext`rr$$ = 0, $CellContext`t$$ = 
+        1, $CellContext`\[Theta]$$ = Rational[1, 3] Pi, $CellContext`\[Rho]$$ = 
+        0.3, $CellContext`\[Phi]$$ = Rational[1, 6] Pi}, 
+      "ControllerVariables" :> {
+        Hold[$CellContext`\[Rho]$$, $CellContext`\[Rho]$23767$$, 0], 
+        Hold[$CellContext`\[Theta]$$, $CellContext`\[Theta]$23768$$, 0], 
+        Hold[$CellContext`\[Phi]$$, $CellContext`\[Phi]$23769$$, 0], 
+        Hold[$CellContext`t$$, $CellContext`t$23770$$, 0], 
+        Hold[$CellContext`a$$, $CellContext`a$23771$$, 0], 
+        Hold[$CellContext`n$$, $CellContext`n$23772$$, 0]}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$}, "Body" :> 
+      BlockRandom[
+       RandomSeed[$CellContext`rr$$]; \
+$CellContext`BrownianExitTimes[{$CellContext`\[Rho]$$ 
+           Cos[$CellContext`\[Phi]$$] 
+           Cos[$CellContext`\[Theta]$$], $CellContext`\[Rho]$$ 
+           Cos[$CellContext`\[Phi]$$] 
+           Sin[$CellContext`\[Theta]$$], $CellContext`\[Rho]$$ 
+           Sin[$CellContext`\[Phi]$$]}, $CellContext`t$$, $CellContext`a$$, \
+$CellContext`n$$, PlotRange -> 1.5, ImageSize -> {400, 300}, ImagePadding -> 
+          10]], "Specifications" :> {
+        Style[
+        "initial point coordinates", 
+         Bold], {{$CellContext`\[Rho]$$, 0.3, "\[Rho]"}, 0, 1.5, 0.005, 
+         Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`\[Theta]$$, Rational[1, 3] Pi, "\[Theta]"}, 0, 
+         2 Pi, 0.005, Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`\[Phi]$$, Rational[1, 6] Pi, "\[Phi]"}, -1.57, 
+         1.57, 0.005, Appearance -> "Labeled", ImageSize -> Tiny}, 
+        Delimiter, {{$CellContext`t$$, 1, "duration of\nmotion"}, 0.001, 5, 
+         0.005, Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`a$$, 1, "radius"}, 0.5, 1.5, 0.005, Appearance -> 
+         "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`n$$, 1, "number of\npaths"}, 1, 20, 1, 
+         Appearance -> "Labeled", ImageSize -> 
+         Tiny}, {{$CellContext`rr$$, 0, ""}, 
+         Dynamic[
+         Button["randomize", $CellContext`rr$$ = 
+           RandomInteger[2^64 - 1]]& ]}}, 
+      "Options" :> {
+       ControlPlacement -> Left, AutorunSequencing -> {1, 2, 3, 4, 5, 6}}, 
+      "DefaultOptions" :> {ControllerLinking -> True}],
+     ImageSizeCache->{612., {195.6875, 201.3125}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>({$CellContext`BrownianExitTimes[
+         Pattern[$CellContext`v, 
+          Blank[List]], 
+         Pattern[$CellContext`t, 
+          Blank[]], 
+         Pattern[$CellContext`r, 
+          Blank[]], 
+         Pattern[$CellContext`m, 
+          Blank[]], 
+         Pattern[$CellContext`opts, 
+          BlankNullSequence[]]] := 
+       Module[{$CellContext`x, $CellContext`x1, $CellContext`y, \
+$CellContext`colors = Table[
+            ColorData[
+            1, $CellContext`i], {$CellContext`i, 
+             1, $CellContext`m}], $CellContext`seeds = 
+          RandomInteger[{
+            0, 10^10}, {$CellContext`m}]}, {$CellContext`x, $CellContext`y} = 
+          Reap[
+            Table[{
+              Part[$CellContext`colors, $CellContext`i], 
+              Line[SeedRandom[
+                 
+                 Part[$CellContext`seeds, $CellContext`i]]; \
+$CellContext`Brownian3D[$CellContext`v, $CellContext`t, $CellContext`r]]}, \
+{$CellContext`i, $CellContext`m}]]; $CellContext`x1 = Show[{
+             $CellContext`ball[$CellContext`r], 
+             Graphics3D[{
+               Take[$CellContext`x, 
+                Clip[$CellContext`m, {1, 10}]]}], 
+             Graphics3D[
+              Point[$CellContext`v]]}, $CellContext`opts, PlotRange -> 1]; 
+         Text[
+           Column[{$CellContext`x1, 
+             If[Norm[$CellContext`v] <= $CellContext`r, 
+              Column[{
+                Row[{"expected exit time: ", 
+                  N[(1/3) ($CellContext`r^2 - Norm[$CellContext`v]^2)]}], 
+                Row[{"average sample exit time: ", 
+                  If[Flatten[$CellContext`y] == {}, 0, 
+                   Mean[
+                    Flatten[$CellContext`y]]]}]}], 
+              Column[{
+                Row[{""}], 
+                Row[{""}]}]]}]]], Condition[
+         $CellContext`Brownian3D[
+          Pattern[$CellContext`w, 
+           Blank[]], 
+          Pattern[$CellContext`s, 
+           Blank[]], 
+          Pattern[$CellContext`r, 
+           Blank[]], 
+          Optional[
+           Pattern[$CellContext`dt, 
+            Blank[]], 0.001]], 
+         Dot[$CellContext`w, $CellContext`w] > $CellContext`r^2] := 
+       Module[{$CellContext`n = 
+          IntegerPart[$CellContext`s/$CellContext`dt], $CellContext`g}, \
+$CellContext`g = NestWhileList[# + RandomReal[
+              NormalDistribution[0, 
+               Sqrt[$CellContext`dt]], 3]& , $CellContext`w, 
+            Dot[#, #] >= $CellContext`r^2& , 1, $CellContext`n]; If[Norm[
+             Last[$CellContext`g]] < $CellContext`r, 
+           ReplacePart[$CellContext`g, -1 -> Part[
+              $CellContext`FindEndPoint[
+               Take[$CellContext`g, -2], $CellContext`r], 
+              2]], $CellContext`g]], Condition[
+         $CellContext`Brownian3D[
+          Pattern[$CellContext`w, 
+           Blank[]], 
+          Pattern[$CellContext`s, 
+           Blank[]], 
+          Pattern[$CellContext`r, 
+           Blank[]], 
+          Optional[
+           Pattern[$CellContext`dt, 
+            Blank[]], 0.001]], 
+         Dot[$CellContext`w, $CellContext`w] == $CellContext`r^2] := \
+{$CellContext`w/Sqrt[
+          Dot[$CellContext`w, $CellContext`w]]}, Condition[
+         $CellContext`Brownian3D[
+          Pattern[$CellContext`w, 
+           Blank[]], 
+          Pattern[$CellContext`s, 
+           Blank[]], 
+          Pattern[$CellContext`r, 
+           Blank[]], 
+          Optional[
+           Pattern[$CellContext`dt, 
+            Blank[]], 0.001]], 
+         Dot[$CellContext`w, $CellContext`w] < $CellContext`r^2] := 
+       Module[{$CellContext`n = 
+          IntegerPart[$CellContext`s/$CellContext`dt], $CellContext`g, \
+$CellContext`v}, $CellContext`g = NestWhileList[# + RandomReal[
+              NormalDistribution[0, 
+               Sqrt[$CellContext`dt]], 3]& , $CellContext`w, 
+            Dot[#, #] <= $CellContext`r^2& , 1, $CellContext`n]; If[Norm[
+             
+             Last[$CellContext`g]] > $CellContext`r, $CellContext`v = \
+$CellContext`FindEndPoint[
+              Take[$CellContext`g, -2], $CellContext`r]; 
+           Sow[(Length[$CellContext`g] - 1 + 
+              Part[$CellContext`v, 1]) $CellContext`dt]; 
+           ReplacePart[$CellContext`g, -1 -> 
+             Part[$CellContext`v, 
+               2]], $CellContext`g]], $CellContext`FindEndPoint[{
+          Pattern[$CellContext`p, 
+           Blank[]], 
+          Pattern[$CellContext`q, 
+           Blank[]]}, 
+         Pattern[$CellContext`r, 
+          Blank[]]] := Module[{$CellContext`s}, 
+         ReplaceAll[{$CellContext`s, $CellContext`s $CellContext`p + (
+             1 - $CellContext`s) $CellContext`q}, 
+          ToRules[
+           Reduce[
+            And[
+            Dot[$CellContext`s $CellContext`p + (
+                 1 - $CellContext`s) $CellContext`q, $CellContext`s \
+$CellContext`p + (1 - $CellContext`s) $CellContext`q] == $CellContext`r^2, 
+             0 <= $CellContext`s <= 1], $CellContext`s]]]], $CellContext`ball[
+        
+         Pattern[$CellContext`r, 
+          Blank[]]] := 
+       ParametricPlot3D[$CellContext`r {
+          Cos[$CellContext`u] Sin[$CellContext`v], Sin[$CellContext`v] 
+           Sin[$CellContext`u], 
+           Cos[$CellContext`v]}, {$CellContext`u, 0, 2 Pi}, {$CellContext`v, 
+          0, Pi}, ColorFunction -> (Opacity[0.1, Red]& ), Mesh -> False, Axes -> 
+         False, Boxed -> True, PerformanceGoal -> $CellContext`Quality], 
+       Attributes[PlotRange] = {ReadProtected}}; Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ ShowCellBracket->False,
+ CellMargins->{{1, 1}, {1, 1}},
+ TaggingRules->{},
+ ShowCellLabel->False,
+ TextAlignment->Left,
+ CellID->447845492,ExpressionUUID->"9f28ead5-5a51-46ef-877c-b26c57b72162"]
+},
+ScreenStyleEnvironment->"Working",
+ShowCellBracket->False,
+FrontEndVersion->"14.0 for Linux x86 (64-bit) (December 12, 2023)",
+StyleDefinitions->Notebook[{
+   Cell[
+    StyleData[StyleDefinitions -> "Default.nb"]], 
+   Cell[
+    StyleData["Text"], CellMargins -> {{1, 1}, {7, 8}}, FontSize -> 14]}, 
+  Visible -> False, FrontEndVersion -> 
+  "14.0 for Linux x86 (64-bit) (December 12, 2023)", StyleDefinitions -> 
+  "PrivateStylesheetFormatting.nb"],
+ExpressionUUID->"c97dba0e-802d-4602-826b-96fa1cbad419"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 10289, 224, 70, "Output",ExpressionUUID->"9f28ead5-5a51-46ef-877c-b26c57b72162",
+ CellID->447845492]
+}
+]
+*)
+
+(* End of internal cache information *)

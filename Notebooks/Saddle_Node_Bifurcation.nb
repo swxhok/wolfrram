@@ -1,0 +1,3754 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    167482,       3746]
+NotebookOptionsPosition[    165047,       3696]
+NotebookOutlinePosition[    165454,       3712]
+CellTagsIndexPosition[    165411,       3709]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", 
+     "Demonstrating", " ", "a", " ", "Saddle"}], "-", 
+    RowBox[{"Node", " ", "Bifurcation"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Equation", ":", 
+     RowBox[{"x", "'"}]}], "=", 
+    RowBox[{"r", "+", 
+     RowBox[{"x", "^", "2"}]}]}], "*)"}], 
+  RowBox[{
+   RowBox[{"Manipulate", "[", 
+    RowBox[{
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "fixedPoints", ",", "stablePoints", ",", "unstablePoints", ",", 
+         "plotLabel", ",", "flowArrows"}], "}"}], ",", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Dynamically", " ", "determine", " ", "the", " ", "fixed", " ", 
+         "points", " ", "and", " ", "their", " ", "stability", " ", "based", " ",
+          "on", " ", "r"}], "*)"}], 
+       RowBox[{
+        RowBox[{"fixedPoints", "=", 
+         RowBox[{"Quiet", "@", 
+          RowBox[{"Solve", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"r", "+", 
+              RowBox[{"x", "^", "2"}]}], "==", "0"}], ",", "x", ",", 
+            "Reals"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"stablePoints", "=", 
+         RowBox[{"Select", "[", 
+          RowBox[{"fixedPoints", ",", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"2", "*", 
+               RowBox[{"(", 
+                RowBox[{"x", "/.", " ", "#"}], ")"}]}], ")"}], "<", "0"}], 
+            "&"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"unstablePoints", "=", 
+         RowBox[{"Select", "[", 
+          RowBox[{"fixedPoints", ",", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"2", "*", 
+               RowBox[{"(", 
+                RowBox[{"x", "/.", " ", "#"}], ")"}]}], ")"}], ">", "0"}], 
+            "&"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Dynamically", " ", "generate", " ", "a", " ", "descriptive", " ", 
+          "plot", " ", "title"}], "*)"}], 
+        RowBox[{"plotLabel", "=", 
+         RowBox[{"Switch", "[", 
+          RowBox[{
+           RowBox[{"Sign", "[", "r", "]"}], ",", 
+           RowBox[{"-", "1"}], ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r < 0: Two Fixed Points Exist (1 Stable, 1 Unstable)\
+\>\"", ",", "Bold", ",", "14"}], "]"}], ",", "0", ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r = 0: One Half-Stable Fixed Point (Bifurcation \
+Point)\>\"", ",", "Bold", ",", "14"}], "]"}], ",", "1", ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r > 0: No Fixed Points Exist\>\"", ",", "Bold", ",", 
+             "14"}], "]"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{"Plot", " ", 
+          RowBox[{"x", "'"}], " ", 
+          RowBox[{"vs", ".", "x"}]}], "*)"}], 
+        RowBox[{"Plot", "[", 
+         RowBox[{
+          RowBox[{"r", "+", 
+           RowBox[{"x", "^", "2"}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", 
+            RowBox[{"-", "2.5"}], ",", "2.5"}], "}"}], ",", 
+          RowBox[{"AxesLabel", "->", 
+           RowBox[{"{", 
+            RowBox[{"\"\<x\>\"", ",", "\"\<x' (dx/dt)\>\""}], "}"}]}], ",", 
+          RowBox[{"PlotLabel", "->", "plotLabel"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+          RowBox[{"GridLines", "->", "Automatic"}], ",", 
+          RowBox[{"ImageSize", "->", "Large"}], ",", 
+          RowBox[{"BaseStyle", "->", "12"}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "2.5"}], ",", "2.5"}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1.2"}], ",", "2.5"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"Epilog", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"PointSize", "[", "Large", "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Draw", " ", "stable", " ", "points", " ", "in", " ", "green"}],
+               "*)"}], 
+             RowBox[{"Darker", "[", "Green", "]"}], ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Tooltip", "[", 
+                RowBox[{
+                 RowBox[{"Point", "[", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"x", "/.", " ", "#"}], ",", "0"}], "}"}], "]"}], 
+                 ",", "\"\<Stable Fixed Point\>\""}], "]"}], "&"}], "/@", 
+              "stablePoints"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Draw", " ", "unstable", " ", "points", " ", "in", " ", "red"}],
+               "*)"}], "Red", ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Tooltip", "[", 
+                RowBox[{
+                 RowBox[{"Point", "[", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"x", "/.", " ", "#"}], ",", "0"}], "}"}], "]"}], 
+                 ",", "\"\<Unstable Fixed Point\>\""}], "]"}], "&"}], "/@", 
+              "unstablePoints"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Draw", " ", "the", " ", "half"}], "-", 
+                RowBox[{"stable", " ", "point", " ", "at", " ", "r"}]}], "=", 
+               RowBox[{"0", " ", "in", " ", "black"}]}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{"r", "==", "0"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"Black", ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"0", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Half-Stable Fixed Point\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"{", "}"}]}], "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"--", 
+                 RowBox[{"-", "Arrows"}]}], " ", "on", " ", "the", " ", "x"}],
+                "-", 
+               RowBox[{"axis", " ", "to", " ", "indicate", " ", "flow", " ", 
+                RowBox[{
+                 RowBox[{"(", 
+                  RowBox[{"1", "D", " ", "vector", " ", "field"}], ")"}], 
+                 "--"}]}], "-"}], "*)"}], 
+             RowBox[{"Arrowheads", "[", "Medium", "]"}], ",", 
+             RowBox[{"Darker", "[", "Orange", "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Define", " ", "flow", " ", "based", " ", "on", " ", "sign", " ",
+                "of", " ", "r"}], "*)"}], 
+             RowBox[{"Which", "[", 
+              RowBox[{
+               RowBox[{"r", "<", "0"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{"Two", " ", "fixed", " ", "points"}], ",", 
+                 RowBox[{"three", " ", "flow", " ", "regions"}]}], "*)"}], 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.2"}], ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"-", 
+                    RowBox[{"Sqrt", "[", 
+                    RowBox[{"-", "r"}], "]"}]}], "-", "0.1"}], ",", "0"}], 
+                    "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' > 0 (flow right)\>\""}], "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"Sqrt", "[", 
+                    RowBox[{"-", "r"}], "]"}], "-", "0.1"}], ",", "0"}], 
+                    "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"-", 
+                    RowBox[{"Sqrt", "[", 
+                    RowBox[{"-", "r"}], "]"}]}], "+", "0.1"}], ",", "0"}], 
+                    "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"Sqrt", "[", 
+                    RowBox[{"-", "r"}], "]"}], "+", "0.1"}], ",", "0"}], 
+                    "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"2.2", ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' > 0 (flow right)\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"r", "==", "0"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{"One", " ", "fixed", " ", "point"}], ",", 
+                 RowBox[{"two", " ", "flow", " ", "regions"}]}], "*)"}], 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.2"}], ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "0.1"}], ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' > 0 (flow right)\>\""}], "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"0.1", ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"2.2", ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' > 0 (flow right)\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"r", ">", "0"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{"No", " ", "fixed", " ", "points"}], ",", 
+                 RowBox[{"one", " ", "flow", " ", "region"}]}], "*)"}], 
+               RowBox[{"Tooltip", "[", 
+                RowBox[{
+                 RowBox[{"Arrow", "[", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.2"}], ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"2.2", ",", "0"}], "}"}]}], "}"}], "]"}], 
+                 ",", "\"\<x' > 0 (flow always right)\>\""}], "]"}]}], 
+              "]"}]}], "}"}]}]}], "]"}]}]}], "]"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"--", 
+         RowBox[{"-", "Manipulate"}]}], " ", 
+        RowBox[{"Control", "--"}]}], "-"}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"r", ",", 
+         RowBox[{"-", "1"}], ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Control Parameter (r):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", 
+       RowBox[{"-", "1"}], ",", "1", ",", "0.01", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+       RowBox[{"ImageSize", "->", "Small"}]}], "}"}], ",", 
+     RowBox[{"ControlPlacement", "->", "Top"}], ",", 
+     RowBox[{"Initialization", ":>", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+        "Print", 
+         "[", "\"\<Drag the slider for 'r' to see the bifurcation.\>\"", 
+         "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+        "Print", "[", "\"\<Observe what happens as 'r' crosses zero.\>\"", 
+         "]"}], ";"}], ")"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9593386557087307`*^9, 3.9593386557087307`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"5932d74b-9490-e847-a794-1bafdbfbb4a0"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`r$$ = 0., Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`r$$], -1, 
+       Style["Control Parameter (r):", Bold]}, -1, 1, 0.01, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    576., {188.61149594516, 194.34342974915606`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`r$$ = -1}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`fixedPoints$, $CellContext`stablePoints$, \
+$CellContext`unstablePoints$, $CellContext`plotLabel$, \
+$CellContext`flowArrows$}, $CellContext`fixedPoints$ = Quiet[
+           
+           Solve[$CellContext`r$$ + $CellContext`x^2 == 0, $CellContext`x, 
+            Reals]]; $CellContext`stablePoints$ = 
+         Select[$CellContext`fixedPoints$, 2 ReplaceAll[$CellContext`x, #] < 
+           0& ]; $CellContext`unstablePoints$ = 
+         Select[$CellContext`fixedPoints$, 2 ReplaceAll[$CellContext`x, #] > 
+           0& ]; $CellContext`plotLabel$ = Switch[
+           Sign[$CellContext`r$$], -1, 
+           Style[
+           "r < 0: Two Fixed Points Exist (1 Stable, 1 Unstable)", Bold, 14], 
+           0, 
+           Style[
+           "r = 0: One Half-Stable Fixed Point (Bifurcation Point)", Bold, 
+            14], 1, 
+           Style["r > 0: No Fixed Points Exist", Bold, 14]]; 
+        Plot[$CellContext`r$$ + $CellContext`x^2, {$CellContext`x, -2.5, 2.5},
+           AxesLabel -> {"x", "x' (dx/dt)"}, 
+          PlotLabel -> $CellContext`plotLabel$, PlotStyle -> 
+          Directive[Thick, Blue], GridLines -> Automatic, ImageSize -> Large, 
+          BaseStyle -> 12, PlotRange -> {{-2.5, 2.5}, {-1.2, 2.5}}, Epilog -> {
+            PointSize[Large], 
+            Darker[Green], 
+            Map[Tooltip[
+              Point[{
+                ReplaceAll[$CellContext`x, #], 0}], 
+              "Stable Fixed Point"]& , $CellContext`stablePoints$], Red, 
+            Map[Tooltip[
+              Point[{
+                ReplaceAll[$CellContext`x, #], 0}], 
+              "Unstable Fixed Point"]& , $CellContext`unstablePoints$], 
+            If[$CellContext`r$$ == 0, {Black, 
+              Tooltip[
+               Point[{0, 0}], "Half-Stable Fixed Point"]}, {}], 
+            Arrowheads[Medium], 
+            Darker[Orange], 
+            Which[$CellContext`r$$ < 0, {
+              Tooltip[
+               Arrow[{{-2.2, 0}, {-Sqrt[-$CellContext`r$$] - 0.1, 0}}], 
+               "x' > 0 (flow right)"], 
+              Tooltip[
+               
+               Arrow[{{
+                 Sqrt[-$CellContext`r$$] - 0.1, 0}, {-Sqrt[-$CellContext`r$$] + 
+                  0.1, 0}}], "x' < 0 (flow left)"], 
+              Tooltip[
+               Arrow[{{Sqrt[-$CellContext`r$$] + 0.1, 0}, {2.2, 0}}], 
+               "x' > 0 (flow right)"]}, $CellContext`r$$ == 0, {
+              Tooltip[
+               Arrow[{{-2.2, 0}, {-0.1, 0}}], "x' > 0 (flow right)"], 
+              Tooltip[
+               Arrow[{{0.1, 0}, {2.2, 0}}], 
+               "x' > 0 (flow right)"]}, $CellContext`r$$ > 0, 
+             Tooltip[
+              Arrow[{{-2.2, 0}, {2.2, 0}}], "x' > 0 (flow always right)"]]}]],
+       "Specifications" :> {{{$CellContext`r$$, -1, 
+          Style["Control Parameter (r):", Bold]}, -1, 1, 0.01, Appearance -> 
+         "Labeled", ImageSize -> Small}}, 
+      "Options" :> {ControlPlacement -> Top}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      623.0999999999999, {229.71071466436814`, 235.4426484683642}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>((
+      Print["Drag the slider for 'r' to see the bifurcation."]; 
+      Print["Observe what happens as 'r' crosses zero."]; Null); 
+     Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{{3.959338663707962*^9, 3.959338692088297*^9}, {
+  3.95985648729196*^9, 3.959856489895401*^9}},
+ CellLabel->"Out[1]=",ExpressionUUID->"6fec0764-69e9-6449-b5e9-4c39a6d0c5df"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Drag the slider for 'r' to see the bifurcation.\"\>"], \
+"Print",
+ CellChangeTimes->{3.9593386637159576`*^9},
+ CellLabel->"",ExpressionUUID->"cba5edc8-a6be-e447-bc33-b1c8a498614f"],
+
+Cell[BoxData["\<\"Observe what happens as 'r' crosses zero.\"\>"], "Print",
+ CellChangeTimes->{3.9593386637159576`*^9},
+ CellLabel->"",ExpressionUUID->"b362d575-bf97-8a4e-b360-33d970c5135f"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", "the", " ", 
+     "Bifurcation", " ", "Diagram", " ", "of", " ", 
+     RowBox[{"x", "'"}]}], "=", 
+    RowBox[{"r", "+", 
+     RowBox[{"x", "^", "2"}]}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "This", " ", "plots", " ", "the", " ", "location", " ", "of", " ", "fixed",
+     " ", "points", " ", 
+    RowBox[{"(", "x", ")"}], " ", "against", " ", "the", " ", "parameter", " ", 
+    RowBox[{"(", "r", ")"}]}], "*)"}], 
+  RowBox[{
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{"x", "^", "2"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"This", " ", "is", " ", "the", " ", "curve", " ", "r"}], "=", 
+        RowBox[{"-", 
+         RowBox[{"x", "^", "2"}]}]}], ",", 
+       RowBox[{
+       "which", " ", "defines", " ", "where", " ", "the", " ", "fixed", " ", 
+        "points", " ", "exist"}]}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "2.5"}], ",", "2.5"}], "}"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{"The", " ", "range", " ", "for", " ", "the", " ", "x"}], "-", 
+       RowBox[{"axis", " ", 
+        RowBox[{"(", 
+         RowBox[{
+         "the", " ", "location", " ", "of", " ", "the", " ", "fixed", " ", 
+          "points"}], ")"}]}]}], "*)"}], 
+     RowBox[{"(*", 
+      RowBox[{"Styling", " ", "and", " ", "Annotation", " ", "Options"}], 
+      "*)"}], 
+     RowBox[{"AxesLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{"\"\<x (Fixed Point Location)\>\"", 
+        ",", "\"\<r (Control Parameter)\>\""}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "->", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<Bifurcation Diagram for x' = r + x^2\>\"", ",", "Bold", ",",
+         "14"}], "]"}]}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+     RowBox[{"GridLines", "->", 
+      RowBox[{"{", 
+       RowBox[{"Automatic", ",", 
+        RowBox[{"{", "0", "}"}]}], "}"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{"Add", " ", "grid", " ", "lines"}], ",", 
+       RowBox[{
+        RowBox[{
+        "with", " ", "a", " ", "specific", " ", "one", " ", "at", " ", "r"}], 
+        "=", "0"}]}], "*)"}], 
+     RowBox[{"GridLinesStyle", "->", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Gray", ",", "Dashed"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "Large"}], ",", 
+     RowBox[{"BaseStyle", "->", "12"}], ",", 
+     RowBox[{"Epilog", "->", 
+      RowBox[{"{", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Add", " ", "text", " ", "annotations", " ", "to", " ", "explain", " ",
+          "the", " ", "regions", " ", "and", " ", "branches"}], "*)"}], 
+       RowBox[{"(*", 
+        RowBox[{
+         RowBox[{"Region", " ", "where", " ", "r"}], ">", 
+         RowBox[{"0", " ", 
+          RowBox[{"(", 
+           RowBox[{"no", " ", "fixed", " ", "points"}], ")"}]}]}], "*)"}], 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"\"\<r > 0 : No Real Fixed Points\>\"", ",", 
+            RowBox[{"Darker", "[", "Red", "]"}], ",", "11"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0.5"}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Region", " ", "where", " ", "r"}], "<", 
+          RowBox[{"0", " ", 
+           RowBox[{"(", 
+            RowBox[{"two", " ", "fixed", " ", "points"}], ")"}]}]}], "*)"}], 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"\"\<r < 0 : Two Real Fixed Points\>\"", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "11"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", 
+            RowBox[{"-", "2"}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Label", " ", "the", " ", "stable", " ", "and", " ", "unstable", " ",
+           "branches", " ", "of", " ", "the", " ", "parabola"}], "*)"}], 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"\"\<Stable Branch\\n(x = -Sqrt[-r])\>\"", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "11"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", "1.5"}], ",", 
+            RowBox[{"-", "2.8"}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"Arrow", "[", 
+         RowBox[{"Scaled", "[", 
+          RowBox[{"{", 
+           RowBox[{"0.55", ",", "0.35"}], "}"}], "]"}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Arrow", " ", "pointing", " ", "to", " ", "the", " ", "stable", " ", 
+          "branch"}], "*)"}], 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           
+           RowBox[{"\"\<Unstable Branch\\n(x = +Sqrt[-r])\>\"", ",", "Red", ",",
+             "11"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"1.5", ",", 
+            RowBox[{"-", "2.8"}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"Arrow", "[", 
+         RowBox[{"Scaled", "[", 
+          RowBox[{"{", 
+           RowBox[{"0.45", ",", "0.35"}], "}"}], "]"}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Arrow", " ", "pointing", " ", "to", " ", "the", " ", "unstable", " ",
+           "branch"}], "*)"}], 
+        RowBox[{"(*", 
+         RowBox[{
+         "Highlight", " ", "the", " ", "bifurcation", " ", "point", " ", "at",
+           " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"r", "=", "0"}], ",", 
+            RowBox[{"x", "=", "0"}]}], ")"}]}], "*)"}], 
+        RowBox[{"PointSize", "[", "Large", "]"}], ",", "Black", ",", 
+        RowBox[{"Tooltip", "[", 
+         RowBox[{
+          RowBox[{"Point", "[", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0"}], "}"}], "]"}], 
+          ",", "\"\<Bifurcation Point at r=0, x=0\>\""}], "]"}]}], "}"}]}]}], 
+    "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9598561198440056`*^9, 3.9598561198440056`*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"5b1a081a-662b-d541-89c7-2977ce920a15"],
+
+Cell[BoxData[
+ GraphicsBox[
+  InterpretationBox[{
+    TagBox[{{{}, {}, 
+       TagBox[
+        {RGBColor[0, 0, 1], Thickness[Large], Opacity[1.], 
+         LineBox[CompressedData["
+1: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
+gxI076UwofvAGWiX7OdwdSUo+P0VRXsrF8iKdzgtklCKBi7EXO8IdIW5FccU
+d/VyFHZYdmyH+SXYfHCO4s2tRNfo8zaDYn1AcWOz5By+ColxaDGZqfoCo4ZL
+t4pPFWKXSZdl2/aFvE0XJluj/9B8ml0ptYU/LGq5BhIZv6AMTW+bY8Zv4LMn
+kVggi6HCGa2HXLah8CHr79dKGwyJbzY+NRgOhQDypZG61H84hNtrXz0Mbp+F
+P/2Ha1DhTb3qWPFw2O4FeYrpGvTl+t+Q6YORoCBaU6wTU4e22rTzNnZjQIbc
+F01srkMhutkObC9iQcJtwVVktw69tHjL+3QjFgSbOZRpTUjI+cIv7h9rcXDE
+wrYHztajquQjdVkUibCQyL0mRmxANekeI3NnPsC08rmBxOUG9MtkaXjm2QcY
+n7taTc/fiBotBdp9qz7AoLy9z5R/I/JT/e6bqJkCDeQmtve6TUjYwvv6xX85
+l8zoJHNoshmxsyQIaaylQ3xJEKcbRwviV9O9cv7qR4i+m7I3o9aCRptadev/
+5Wjwp7Z6Un4Lup986HIVygCXK/wG7i6tyPcTyZkjKhP03Dud5hm+ohfCFPLJ
+97KByunosDlnJ1p70XdgVbIQ7j7I7v4s3YnUGQ8YH39UCMXXUTOjTidiuWrB
+mp1SCKbHrctL/TrRUkGVfz9LEdQ2VYdSr3WieaPK3PCNIvDmNldJb+9CC9w0
+Y4FdJUBdU5z/07sH0YiNzLt9rQCjHNWPcsk96EE+IUif+TOURg0nBFX1IOG+
+Xp83Nz6D+SOaQKmVHsTCE+V3eOgz1B+5a+Z9n4z4Xj8kOS1Wgp8lJZ7/fC+6
+Umh4pkmwGg4y6rw2XexDul0EjQpbDG6fvovJ0vWjbZccQ6UoDLIvm+/Tn+pH
++wHjD7f+w0DrhYtHyZ1+xD9e5vSLrgaipz68oK7vR/UuK09+Z9aAYM3Ks4yE
+AeQqV11ru1ALKk4RpnPXvqGUneQD/DH14D3Wp2yfNoKmYz4sv3Zohe+V6k9c
+qkfQQMG41nJKKyhEYNGevSPIsdSq07ezFZZVsmffHPyOMr0JFwXF2uB+jse7
+tMff0WGF40TF+TZQcDo1RJYaRc00cUaYTTtsHzhfyW06hnaZEE3Yv3++MMFP
+x3P1B4oTOpiYyUeG1iN+00wU46jKba+Jn0CGqSBfz5RD42iF02W7/D4ZeNx9
+cklC4+i93I75yUQyBBh50TIYj6P1zXOWh/C98IDXE4tpHUfxwXYs0mx9wJz8
+XKIo/SfCDvAzkHgHwC7VnHnCYPKf/8dBi8+H4f6jeF7/1zPIup1iy4A0DoG6
+TuelEudR7VzlRGj3NFCzRU293FlESRHN2O29X9Df6rvsw7SCGr4VBNOdW4Wb
+bqay8XWr6P1bTmRPuQE2DPMn2++uISRdWkgzuQ3HcxqiaebW0Y9HfhqFuL/g
+9ln5BlPCJjqlI27ea02JPc2wKZcV30abYscFGbpxGCOVnKnY5A4S0asCcjwN
+pvJEP+psxC5KMGnSF/ehw/CVvHYqp/6iZEshTWFzRizcPiBMon8f5edPikXl
+M2F6ftqiSeUUhLfTT2LvP2fBzhr63Ez3oCTk6tCR+48dwfqm6FIjblIRngt5
+jd+kOoq1m04qsR7HEYa39EsOfmPHflBnbkWdxBGyTz9esR1nx9YyrAo4BXEE
+1e3aqv45doxzfp6HTxRHmPaRW8r7w46ZO6xuil/AEXouSo/a8HJgO977eZq3
+cARNWfchaRMOTPAjJ1fgOxyBpHRV5dcsB3ZedaiTMQJHuNESOu+7yoFpzCb6
+h0bjCEXrPLwn/nBgz0RPrMck/eOT3uG7w4jHqssEOzNycIRa/abiETE8ptcg
+5UdqxBEuc5csSzjiMQurdcVrrThCcSeH+rg7HnOhr/jd2o4jLAsRJaJ88ViS
+loJJT+8/vpqOpP1oPDbTR1Ac/4kjXImi2Z+qxGM7LlS/LaZxBD4Tl5L0Wjx2
+iJuUNTuHI3R0CP82a8VjksaqHCsrOEJ41C226WE8pkJJ1+64/m8/Cx3r2ZN4
+7HZai8/WFo4QNhVo+nQRjz1SCb7gvvtPn7fvXblNPPZ/fQjh//uQ/wFWLw/Y
+
+          "]]},
+        Annotation[#, "Charting`Private`Tag#1"]& ]}, {}},
+     {"WolframDynamicHighlight", <|
+      "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
+    StyleBox[
+     DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+       Slot["HighlightElements"], 
+       Slot["LayoutOptions"], 
+       Slot["Meta"], 
+       Charting`HighlightActionFunction["DynamicHighlight", {{{{}, {}, 
+           Annotation[{
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              Thickness[Large], 
+              RGBColor[0, 0, 1]], 
+             Line[CompressedData["
+1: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
+gxI076UwofvAGWiX7OdwdSUo+P0VRXsrF8iKdzgtklCKBi7EXO8IdIW5FccU
+d/VyFHZYdmyH+SXYfHCO4s2tRNfo8zaDYn1AcWOz5By+ColxaDGZqfoCo4ZL
+t4pPFWKXSZdl2/aFvE0XJluj/9B8ml0ptYU/LGq5BhIZv6AMTW+bY8Zv4LMn
+kVggi6HCGa2HXLah8CHr79dKGwyJbzY+NRgOhQDypZG61H84hNtrXz0Mbp+F
+P/2Ha1DhTb3qWPFw2O4FeYrpGvTl+t+Q6YORoCBaU6wTU4e22rTzNnZjQIbc
+F01srkMhutkObC9iQcJtwVVktw69tHjL+3QjFgSbOZRpTUjI+cIv7h9rcXDE
+wrYHztajquQjdVkUibCQyL0mRmxANekeI3NnPsC08rmBxOUG9MtkaXjm2QcY
+n7taTc/fiBotBdp9qz7AoLy9z5R/I/JT/e6bqJkCDeQmtve6TUjYwvv6xX85
+l8zoJHNoshmxsyQIaaylQ3xJEKcbRwviV9O9cv7qR4i+m7I3o9aCRptadev/
+5Wjwp7Z6Un4Lup986HIVygCXK/wG7i6tyPcTyZkjKhP03Dud5hm+ohfCFPLJ
+97KByunosDlnJ1p70XdgVbIQ7j7I7v4s3YnUGQ8YH39UCMXXUTOjTidiuWrB
+mp1SCKbHrctL/TrRUkGVfz9LEdQ2VYdSr3WieaPK3PCNIvDmNldJb+9CC9w0
+Y4FdJUBdU5z/07sH0YiNzLt9rQCjHNWPcsk96EE+IUif+TOURg0nBFX1IOG+
+Xp83Nz6D+SOaQKmVHsTCE+V3eOgz1B+5a+Z9n4z4Xj8kOS1Wgp8lJZ7/fC+6
+Umh4pkmwGg4y6rw2XexDul0EjQpbDG6fvovJ0vWjbZccQ6UoDLIvm+/Tn+pH
++wHjD7f+w0DrhYtHyZ1+xD9e5vSLrgaipz68oK7vR/UuK09+Z9aAYM3Ks4yE
+AeQqV11ru1ALKk4RpnPXvqGUneQD/DH14D3Wp2yfNoKmYz4sv3Zohe+V6k9c
+qkfQQMG41nJKKyhEYNGevSPIsdSq07ezFZZVsmffHPyOMr0JFwXF2uB+jse7
+tMff0WGF40TF+TZQcDo1RJYaRc00cUaYTTtsHzhfyW06hnaZEE3Yv3++MMFP
+x3P1B4oTOpiYyUeG1iN+00wU46jKba+Jn0CGqSBfz5RD42iF02W7/D4ZeNx9
+cklC4+i93I75yUQyBBh50TIYj6P1zXOWh/C98IDXE4tpHUfxwXYs0mx9wJz8
+XKIo/SfCDvAzkHgHwC7VnHnCYPKf/8dBi8+H4f6jeF7/1zPIup1iy4A0DoG6
+TuelEudR7VzlRGj3NFCzRU293FlESRHN2O29X9Df6rvsw7SCGr4VBNOdW4Wb
+bqay8XWr6P1bTmRPuQE2DPMn2++uISRdWkgzuQ3HcxqiaebW0Y9HfhqFuL/g
+9ln5BlPCJjqlI27ea02JPc2wKZcV30abYscFGbpxGCOVnKnY5A4S0asCcjwN
+pvJEP+psxC5KMGnSF/ehw/CVvHYqp/6iZEshTWFzRizcPiBMon8f5edPikXl
+M2F6ftqiSeUUhLfTT2LvP2fBzhr63Ez3oCTk6tCR+48dwfqm6FIjblIRngt5
+jd+kOoq1m04qsR7HEYa39EsOfmPHflBnbkWdxBGyTz9esR1nx9YyrAo4BXEE
+1e3aqv45doxzfp6HTxRHmPaRW8r7w46ZO6xuil/AEXouSo/a8HJgO977eZq3
+cARNWfchaRMOTPAjJ1fgOxyBpHRV5dcsB3ZedaiTMQJHuNESOu+7yoFpzCb6
+h0bjCEXrPLwn/nBgz0RPrMck/eOT3uG7w4jHqssEOzNycIRa/abiETE8ptcg
+5UdqxBEuc5csSzjiMQurdcVrrThCcSeH+rg7HnOhr/jd2o4jLAsRJaJ88ViS
+loJJT+8/vpqOpP1oPDbTR1Ac/4kjXImi2Z+qxGM7LlS/LaZxBD4Tl5L0Wjx2
+iJuUNTuHI3R0CP82a8VjksaqHCsrOEJ41C226WE8pkJJ1+64/m8/Cx3r2ZN4
+7HZai8/WFo4QNhVo+nQRjz1SCb7gvvtPn7fvXblNPPZ/fQjh//uQ/wFWLw/Y
+
+              "]]}, "Charting`Private`Tag#1"]}}, {}}, <|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, 
+           "PlotRange" -> {{-2.5, 2.5}, {-6.249999489795929, 0.}}, 
+           "Frame" -> {{False, False}, {False, False}}, 
+           "AxesOrigin" -> {0, 0}, "ImageSize" -> {576, 576/GoldenRatio}, 
+           "Axes" -> {True, True}, "LabelStyle" -> {FontSize -> 12}, 
+           "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              Thickness[Large], 
+              RGBColor[0, 0, 1]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           Plot, "GroupHighlight" -> False|>|>]]& )[<|
+       "HighlightElements" -> <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+        "LayoutOptions" -> <|
+         "PanelPlotLayout" -> <||>, 
+          "PlotRange" -> {{-2.5, 2.5}, {-6.249999489795929, 0.}}, 
+          "Frame" -> {{False, False}, {False, False}}, "AxesOrigin" -> {0, 0},
+           "ImageSize" -> {576, 576/GoldenRatio}, "Axes" -> {True, True}, 
+          "LabelStyle" -> {FontSize -> 12}, "AspectRatio" -> GoldenRatio^(-1),
+           "DefaultStyle" -> {
+            Directive[
+             Opacity[1.], 
+             AbsoluteThickness[2], 
+             Thickness[Large], 
+             RGBColor[0, 0, 1]]}, 
+          "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), 
+            "ScalingFunctions" -> {{Identity, Identity}, {
+              Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>,
+         "Meta" -> <|
+         "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+          Plot, "GroupHighlight" -> False|>|>],
+      ImageSizeCache->{{4.503599627370496*^15, -4.503599627370496*^15}, {
+       4.503599627370496*^15, -4.503599627370496*^15}}],
+     Selectable->False]},
+   Annotation[{{{{}, {}, 
+       Annotation[{
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          Thickness[Large], 
+          RGBColor[0, 0, 1]], 
+         Line[CompressedData["
+1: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
+gxI076UwofvAGWiX7OdwdSUo+P0VRXsrF8iKdzgtklCKBi7EXO8IdIW5FccU
+d/VyFHZYdmyH+SXYfHCO4s2tRNfo8zaDYn1AcWOz5By+ColxaDGZqfoCo4ZL
+t4pPFWKXSZdl2/aFvE0XJluj/9B8ml0ptYU/LGq5BhIZv6AMTW+bY8Zv4LMn
+kVggi6HCGa2HXLah8CHr79dKGwyJbzY+NRgOhQDypZG61H84hNtrXz0Mbp+F
+P/2Ha1DhTb3qWPFw2O4FeYrpGvTl+t+Q6YORoCBaU6wTU4e22rTzNnZjQIbc
+F01srkMhutkObC9iQcJtwVVktw69tHjL+3QjFgSbOZRpTUjI+cIv7h9rcXDE
+wrYHztajquQjdVkUibCQyL0mRmxANekeI3NnPsC08rmBxOUG9MtkaXjm2QcY
+n7taTc/fiBotBdp9qz7AoLy9z5R/I/JT/e6bqJkCDeQmtve6TUjYwvv6xX85
+l8zoJHNoshmxsyQIaaylQ3xJEKcbRwviV9O9cv7qR4i+m7I3o9aCRptadev/
+5Wjwp7Z6Un4Lup986HIVygCXK/wG7i6tyPcTyZkjKhP03Dud5hm+ohfCFPLJ
+97KByunosDlnJ1p70XdgVbIQ7j7I7v4s3YnUGQ8YH39UCMXXUTOjTidiuWrB
+mp1SCKbHrctL/TrRUkGVfz9LEdQ2VYdSr3WieaPK3PCNIvDmNldJb+9CC9w0
+Y4FdJUBdU5z/07sH0YiNzLt9rQCjHNWPcsk96EE+IUif+TOURg0nBFX1IOG+
+Xp83Nz6D+SOaQKmVHsTCE+V3eOgz1B+5a+Z9n4z4Xj8kOS1Wgp8lJZ7/fC+6
+Umh4pkmwGg4y6rw2XexDul0EjQpbDG6fvovJ0vWjbZccQ6UoDLIvm+/Tn+pH
++wHjD7f+w0DrhYtHyZ1+xD9e5vSLrgaipz68oK7vR/UuK09+Z9aAYM3Ks4yE
+AeQqV11ru1ALKk4RpnPXvqGUneQD/DH14D3Wp2yfNoKmYz4sv3Zohe+V6k9c
+qkfQQMG41nJKKyhEYNGevSPIsdSq07ezFZZVsmffHPyOMr0JFwXF2uB+jse7
+tMff0WGF40TF+TZQcDo1RJYaRc00cUaYTTtsHzhfyW06hnaZEE3Yv3++MMFP
+x3P1B4oTOpiYyUeG1iN+00wU46jKba+Jn0CGqSBfz5RD42iF02W7/D4ZeNx9
+cklC4+i93I75yUQyBBh50TIYj6P1zXOWh/C98IDXE4tpHUfxwXYs0mx9wJz8
+XKIo/SfCDvAzkHgHwC7VnHnCYPKf/8dBi8+H4f6jeF7/1zPIup1iy4A0DoG6
+TuelEudR7VzlRGj3NFCzRU293FlESRHN2O29X9Df6rvsw7SCGr4VBNOdW4Wb
+bqay8XWr6P1bTmRPuQE2DPMn2++uISRdWkgzuQ3HcxqiaebW0Y9HfhqFuL/g
+9ln5BlPCJjqlI27ea02JPc2wKZcV30abYscFGbpxGCOVnKnY5A4S0asCcjwN
+pvJEP+psxC5KMGnSF/ehw/CVvHYqp/6iZEshTWFzRizcPiBMon8f5edPikXl
+M2F6ftqiSeUUhLfTT2LvP2fBzhr63Ez3oCTk6tCR+48dwfqm6FIjblIRngt5
+jd+kOoq1m04qsR7HEYa39EsOfmPHflBnbkWdxBGyTz9esR1nx9YyrAo4BXEE
+1e3aqv45doxzfp6HTxRHmPaRW8r7w46ZO6xuil/AEXouSo/a8HJgO977eZq3
+cARNWfchaRMOTPAjJ1fgOxyBpHRV5dcsB3ZedaiTMQJHuNESOu+7yoFpzCb6
+h0bjCEXrPLwn/nBgz0RPrMck/eOT3uG7w4jHqssEOzNycIRa/abiETE8ptcg
+5UdqxBEuc5csSzjiMQurdcVrrThCcSeH+rg7HnOhr/jd2o4jLAsRJaJ88ViS
+loJJT+8/vpqOpP1oPDbTR1Ac/4kjXImi2Z+qxGM7LlS/LaZxBD4Tl5L0Wjx2
+iJuUNTuHI3R0CP82a8VjksaqHCsrOEJ41C226WE8pkJJ1+64/m8/Cx3r2ZN4
+7HZai8/WFo4QNhVo+nQRjz1SCb7gvvtPn7fvXblNPPZ/fQjh//uQ/wFWLw/Y
+
+          "]]}, "Charting`Private`Tag#1"]}}, {}}, <|
+    "HighlightElements" -> <|
+      "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+     "LayoutOptions" -> <|
+      "PanelPlotLayout" -> <||>, 
+       "PlotRange" -> {{-2.5, 2.5}, {-6.249999489795929, 0.}}, 
+       "Frame" -> {{False, False}, {False, False}}, "AxesOrigin" -> {0, 0}, 
+       "ImageSize" -> {576, 576/GoldenRatio}, "Axes" -> {True, True}, 
+       "LabelStyle" -> {FontSize -> 12}, "AspectRatio" -> GoldenRatio^(-1), 
+       "DefaultStyle" -> {
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          Thickness[Large], 
+          RGBColor[0, 0, 1]]}, 
+       "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+           (Identity[#]& )[
+            Part[#, 1]], 
+           (Identity[#]& )[
+            Part[#, 2]]}& ), 
+         "ScalingFunctions" -> {{Identity, Identity}, {Identity, Identity}}|>,
+        "Primitives" -> {}, "GCFlag" -> False|>, 
+     "Meta" -> <|
+      "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+       Plot, "GroupHighlight" -> False|>|>, "DynamicHighlight"]],
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{
+    FormBox[
+     TagBox["\"x (Fixed Point Location)\"", HoldForm], TraditionalForm], 
+    FormBox[
+     TagBox["\"r (Control Parameter)\"", HoldForm], TraditionalForm]},
+  AxesOrigin->{0, 0},
+  BaseStyle->12,
+  DisplayFunction->Identity,
+  Epilog->{
+    InsetBox[
+     FormBox[
+      StyleBox["\"r > 0 : No Real Fixed Points\"", 
+       RGBColor[
+        Rational[2, 3], 0, 0], 11, StripOnInput -> False], TraditionalForm], {
+     0, 0.5}, 
+     NCache[
+      ImageScaled[{
+        Rational[1, 2], 
+        Rational[1, 2]}], 
+      ImageScaled[{0.5, 0.5}]]], 
+    InsetBox[
+     FormBox[
+      StyleBox["\"r < 0 : Two Real Fixed Points\"", 
+       RGBColor[0, 
+        Rational[2, 3], 0], 11, StripOnInput -> False], TraditionalForm], {
+     0, -2}, 
+     NCache[
+      ImageScaled[{
+        Rational[1, 2], 
+        Rational[1, 2]}], 
+      ImageScaled[{0.5, 0.5}]]], 
+    InsetBox[
+     FormBox[
+      StyleBox["\"Stable Branch\\n(x = -Sqrt[-r])\"", 
+       RGBColor[0, 
+        Rational[2, 3], 0], 11, StripOnInput -> False], 
+      TraditionalForm], {-1.5, -2.8}, 
+     NCache[
+      ImageScaled[{
+        Rational[1, 2], 
+        Rational[1, 2]}], 
+      ImageScaled[{0.5, 0.5}]]], 
+    ArrowBox[
+     Scaled[{0.55, 0.35}]], 
+    InsetBox[
+     FormBox[
+      StyleBox["\"Unstable Branch\\n(x = +Sqrt[-r])\"", 
+       RGBColor[1, 0, 0], 11, StripOnInput -> False], TraditionalForm], {
+     1.5, -2.8}, 
+     NCache[
+      ImageScaled[{
+        Rational[1, 2], 
+        Rational[1, 2]}], 
+      ImageScaled[{0.5, 0.5}]]], 
+    ArrowBox[
+     Scaled[{0.45, 0.35}]], 
+    PointSize[Large], 
+    GrayLevel[0], 
+    TagBox[
+     TooltipBox[
+      PointBox[{0, 0}], "\"Bifurcation Point at r=0, x=0\"", TooltipStyle -> 
+      "TextStyling"], 
+     Annotation[#, "Bifurcation Point at r=0, x=0", "Tooltip"]& ]},
+  Frame->{{False, False}, {False, False}},
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{Automatic, {0}},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5], 
+    Dashing[{Small, Small}]],
+  ImagePadding->All,
+  ImageSize->Large,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotLabel->FormBox[
+    StyleBox[
+    "\"Bifurcation Diagram for x' = r + x^2\"", Bold, 14, StripOnInput -> 
+     False], TraditionalForm],
+  PlotRange->{{-2.5, 2.5}, {-6.249999489795929, 0.}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{3.9598561251262875`*^9},
+ CellLabel->"Out[2]=",ExpressionUUID->"4ebd6112-3488-8d4d-976d-0bfeedf6234f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", "the", " ", 
+     "Bifurcation", " ", "Diagram", " ", "of", " ", 
+     RowBox[{"x", "'"}]}], "=", 
+    RowBox[{"r", "+", 
+     RowBox[{"x", "^", "2"}]}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "This", " ", "plots", " ", "the", " ", "location", " ", "of", " ", "fixed",
+     " ", "points", " ", 
+    RowBox[{"(", "x", ")"}], " ", "against", " ", "the", " ", "parameter", " ", 
+    RowBox[{"(", "r", ")"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "Axes", " ", "are", " ", "inverted", " ", "to", " ", "the", " ", 
+    "conventional", " ", "format", " ", "for", " ", "bifurcation", " ", 
+    "diagrams"}], "*)"}], 
+  RowBox[{
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"-", "r"}], "]"}], ",", 
+       RowBox[{"-", 
+        RowBox[{"Sqrt", "[", 
+         RowBox[{"-", "r"}], "]"}]}]}], "}"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{"The", " ", "two", " ", "branches", " ", "for", " ", 
+       RowBox[{"x", ":", 
+        RowBox[{"unstable", " ", 
+         RowBox[{"(", "top", ")"}], " ", "and", " ", "stable", " ", 
+         RowBox[{"(", "bottom", ")"}]}]}]}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{"r", ",", 
+       RowBox[{"-", "2"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"The", " ", "range", " ", "for", " ", "the", " ", "r"}], "-", 
+        RowBox[{"axis", " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"control", " ", "parameter"}], ")"}], ".", "Functions"}], " ",
+          "are", " ", "only", " ", "plotted", " ", "for", " ", "r"}]}], "<=", 
+       "0"}], "*)"}], 
+     RowBox[{"(*", 
+      RowBox[{"Styling", " ", "and", " ", "Annotation", " ", "Options"}], 
+      "*)"}], 
+     RowBox[{"AxesLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{"\"\<r (Control Parameter)\>\"", 
+        ",", "\"\<x (Fixed Point Location)\>\""}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "->", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<Bifurcation Diagram for x' = r + x^2\>\"", ",", "Bold", ",",
+         "14"}], "]"}]}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Directive", "[", 
+         RowBox[{"Red", ",", "Thick", ",", "Dashed"}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Style", " ", "for", " ", "the", " ", "unstable", " ", 
+           RowBox[{"branch", ":", "Red"}]}], ",", "Dashed"}], "*)"}], 
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Darker", "[", "Green", "]"}], ",", "Thick"}], "]"}]}], " ", 
+       RowBox[{"(*", 
+        RowBox[{
+         RowBox[{"Style", " ", "for", " ", "the", " ", "stable", " ", 
+          RowBox[{"branch", ":", "Green"}]}], ",", "Solid"}], "*)"}], "}"}]}],
+      ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"LineLegend", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Directive", "[", 
+           RowBox[{"Red", ",", "Dashed"}], "]"}], ",", 
+          RowBox[{"Directive", "[", 
+           RowBox[{
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "Thick"}], "]"}]}], 
+         "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<Unstable Branch (x = +Sqrt[-r])\>\"", 
+          ",", "\"\<Stable Branch (x = -Sqrt[-r])\>\""}], "}"}]}], "]"}]}], ",", 
+     RowBox[{"GridLines", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", "0", "}"}], ",", "Automatic"}], "}"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{"Add", " ", "grid", " ", "lines"}], ",", 
+       RowBox[{
+        RowBox[{
+        "with", " ", "a", " ", "specific", " ", "one", " ", "at", " ", "r"}], 
+        "=", "0"}]}], "*)"}], 
+     RowBox[{"GridLinesStyle", "->", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Gray", ",", "Dashed"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "Large"}], ",", 
+     RowBox[{"BaseStyle", "->", "12"}], ",", 
+     RowBox[{"PlotRange", "->", "All"}], ",", 
+     RowBox[{"Epilog", "->", 
+      RowBox[{"{", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Add", " ", "text", " ", "annotations", " ", "to", " ", "explain", " ",
+          "the", " ", "regions"}], "*)"}], 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"\"\<r > 0\\nNo Real\\nFixed Points\>\"", ",", 
+            RowBox[{"Darker", "[", "Red", "]"}], ",", "11", ",", 
+            RowBox[{"TextAlignment", "->", "Center"}]}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"0.5", ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"\"\<r < 0\\nTwo Real\\nFixed Points\>\"", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "11", ",", 
+            RowBox[{"TextAlignment", "->", "Center"}]}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", "1"}], ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Highlight", " ", "the", " ", "bifurcation", " ", "point", " ", "at",
+           " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"r", "=", "0"}], ",", 
+            RowBox[{"x", "=", "0"}]}], ")"}]}], "*)"}], 
+        RowBox[{"PointSize", "[", "Large", "]"}], ",", "Black", ",", 
+        RowBox[{"Tooltip", "[", 
+         RowBox[{
+          RowBox[{"Point", "[", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0"}], "}"}], "]"}], 
+          ",", "\"\<Saddle-Node Bifurcation Point at (r=0, x=0)\>\""}], 
+         "]"}]}], "}"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9598562309498444`*^9, 3.9598562309508533`*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"56cfc658-a3d9-1940-a901-de89b2651a6b"],
+
+Cell[BoxData[
+ TemplateBox[{
+   GraphicsBox[
+    InterpretationBox[{
+      TagBox[{{{}, {}, 
+         TagBox[{
+           RGBColor[1, 0, 0], 
+           Thickness[Large], 
+           Opacity[1.], 
+           Dashing[{Small, Small}], 
+           LineBox[CompressedData["
+1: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
+Fw==
+            "]]}, Annotation[#, "Charting`Private`Tag#1"]& ], 
+         TagBox[{
+           RGBColor[0, 
+            NCache[
+             Rational[2, 3], 0.6666666666666666], 0], 
+           Thickness[Large], 
+           Opacity[1.], 
+           LineBox[CompressedData["
+1:eJwVkXs4FIgCRwdLTdfm0ZotN8k7rViSV3FjKZYWMyybyG2Z5FqRx5dbS7FF
+JfL85C3kNZ5hG9LPY6qRmR0hDEMRkucYY0K2ud0/zne+8/dRO3eR7C9JIBAC
+vvB//1p7b1ksFkOVXuubXyjCN5+UtY9uiZH48ttjDgUiME6UnolcF4NsSZUS
+5omgPU7vXuCLobCz3N0hR4Q52XfF3AkxgtO8tq9miBASeMTzUZcYB0N8i23u
+iBCtNdJOjRejOzknsy9ChOwcjVT2TjGoVaSSxh9FKHiTcNGV+BnvbrpnfbOw
+BlIvxVlX6W8U5fpq/5C6BqYLxbZHawuz9xy6uszWYK+rFa6h/gnWyZyRT6+F
+sKg585BjsInbNnIpKpeF2LxN3WWku4Fl84WKMHkh1j6WZPjorENie4Vidvkq
+/q3goPzG5CP8fm+e77RbRW4suEpGInxE9zXHYQHsC3NyCq3WoNN7q5JzUQCD
+n2iX1pyF2BP12Yu0TYBpSvIfhFOriF4Iv9CYugJZmeGss14CCLJvplE0ViAh
+v/o+3H0FwXXFVc5lfBhW2ji5ufHRUtSvs6rLR9nEsr9c9xLSCp7Vyvy6jIR9
+4vLJ9gUs/RTEc3NfglMjl+89OgezHpWUMZdFVG941tixZ6GlzTOR1lvAH2et
+MzuYM1g0fN98iTAPq31rsdMzU4g6ZKjO4H1AeuKp6QjeJA44fqyzTpkFmxLq
+VCN8i9yakVVVx/dYj9xqXdMbhxFh8ZLixjSSS8++PK86gnSZA/sfhU5h4cYv
+k7oegwjL9f9dcnYSsc9ypxmWfagmtFhfVZoAMdHvivxFFqYER8O+PjiO3MVQ
+EtH1Syc+zP+n8jj0nWPqJQ6zUL92haK2Yxxkxez3AlEPyPfUNHbNjSE3i0N5
+Hd0D2VPUwaSKMeiXWuhlJ73E0A7OEld7DOSn8mMaNUzcOVlr66rMQzb/iZXp
+IgNWhL2VtLdcaOdpFj1kMfBAbpgcy+KiwSFRikRjoC1JRc/+MRcvH3gxhYEM
+kAykR4qTudh023RtmO1C2LjbTKYlF150U/9DU524a5zceTJzGHtjG+5ojLYj
+L0Vm+a75EMr1lZdSW9pRF8Hm7NIYgvHodRfJ7HY4Otk8i5MdgpOxq9KEZzs2
+r12d2/9mEOusN5aW1UBuvdET+7hB0DNO+x0uaUPGBq1354vXsNBxqVdNpYOv
+fKRon8UAgucfR1Lc6Ri1aQ7/Sn0AxbVqx+J307EtsONHNnEAsmarz5fyH8NM
+Pt5dhtuPcftMXlvVnzh2mdVIjOzH9UDetjPPmlBKC4iaq+hDs74dOzmhCbuD
+0sFM7sOcoDq1y7EJIayYbbERfSBfiVH5rq8RvcTCvXHH+6CZqH54c/wRhuf+
+M0gbeAVmdYBP1no9HJlrA+vCXmyFvtJgtdYjv3kqwnC4F4YmFh/E0fVoURvM
+NGvtRfbTf4Sfl67HCR8D25prvQji1NwyUaxDwueJmt3EXuyb/HChwoMGlzLn
+nUUqfyE+sFUoP16FF0FZGh08NviCxJjLflUgUOiKlBw2OqW+zzgZWgkb+4So
+NhIbVK3I9unb5fCdexxmLsNCdYDkt+pPS1DR8turmK5uGJsH05ZOlOB0U+XJ
+r6O60UIcsW7lFINFIj14eqgbzyvrg9wmHqCuW87lt3Qm3i74dt78qgh+thyI
+3V+A2sbyoNwtRCT7B5VGqRdYvGu2qEoqhAeDL2FV9xxC7/3fX3LOx6ZN5nd5
+0s+hMxk9OpiRDesz10yHChgwjvtZJqTsPsTbQz/ctmHguKa+IZGeha37rtK3
+3nXhNHXs5lFeJrq1/t7/WbULSXNHjQrV0xCzR/rg2ZgO5NzZ5W1unIonlppB
+UgodKNebj++zS8EKl0ruKWhH7JhxK7EvCXJkyvr988CH6RWFfp94eNuVZPzl
+2QrJA0XnpWNvQMv9LWSPtWBvoEubaWkc0rmhcjRFOkxoYsVA5nU41mTfHxj5
+EwU871dmQzGw9R/c0k9tRp/vk6t5KldRpatkVXOkCTLTygck/S4jbb1hwbTj
+EcwvRPVTK8PB88wqkzVoQNDiUHQPPwQ+e/xyqiPr8K93QW6+wYE4NMPO1VSq
+xsN53SrdT+fQE9UYYFZajj2zbKkZOQ8ICjiFSUe+fFlJPrdCPo7/7lAI2hjJ
+RKJuIcGaKQMneYkb2oQr+B8ebKoX
+            "]]}, Annotation[#, "Charting`Private`Tag#2"]& ]}, {}}, {
+       "WolframDynamicHighlight", <|
+        "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
+      StyleBox[
+       DynamicBox[
+        (Charting`HighlightActionBox["DynamicHighlight", {}, 
+         Slot["HighlightElements"], 
+         Slot["LayoutOptions"], 
+         Slot["Meta"], 
+         Charting`HighlightActionFunction["DynamicHighlight", {{{{}, {}, 
+             Annotation[{
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[1, 0, 0], 
+                Thickness[Large], 
+                Dashing[{Small, Small}]], 
+               Line[CompressedData["
+1:eJwVx3s4FIgagPHBUtOxubRmy0lyTyuW5FZ8sRRLixkOJ5HTMsmxIpcnp5Zi
+i0rk+shdyG1cwzakz2UqMrM0hGEoQu7GmJmQbc7uH+/ze161C5fJ/pIEAiHg
+r/7259oHq2KxGFXptb75hSL45rOy9vFtMSa+/vaEQ4EIGKdKz0VuiJFsSZUS
+5IlAe4Les8QTo8LucneHHBEsyH4o5kyKMTjNa+d6hghCAo95PukS4+EQ32Kb
+eyKI1hptp8aLsSc5J5MdIYLsHI1U1m4xUqtIJY0/iqDgXcJlV+IX/HDbPeub
+JSGQ+inOukp/YlGur/YPqULodqHY9mpt49wDh64uMyHY62qFa6h/RuvkvtHP
+bwVgUXPucZ/BFt61kUtRuSqArbvUPUa6m7hqvlQRJi8A4aeSDB+dDZTYWaGY
+Xb4O/1FwUH5n8gn9fm1e7LRbh9xY5CgZifAT9txwHOGDfWFOTqGVEHX671T2
+XeaDwU+0K0JnAe6L+uJF2sGHGUryb4Qz6xi9FH6pMXUNZGVGss578ZGffTuN
+orEGEvLrH8Pd1zC4rrjKuYwHhpU2Tm5uPGwpGtBZ1+VB2eSqv1zPCqYVvKiV
++XkVEg6Iy6fal3DlpyCum/sKODVyeN5jC2jWq5Iy7rIM1ZueNXasOdTS5ppI
+6y3Bb+etMzu6Z3HZ8GPzFcIiWB0Qxs7MTmPUEUN1Bnce0hPPzERwp/CQ46c6
+65Q5YFFCnWoE7zG3ZnRd1fEjbERutwr1JtCIsHxFcXMGkkvPv76oOorpMocO
+PgmdhqVb/57S9RjCsFz/XyXnpiD2Re4Mw5KN1YQW6+tKk0BM9Lsmf5mJ0/zj
+YV8fnoDc5VAS0fWvT3yc/0/lCdB3jqmXOMrEeuE1itquCSArZn/ki3qR/EBN
+Y8/COORm9VHeRvei7BnqUFLFOOiXWuhlJ73G4V19KxztcSA/lx/XqOnGe6dr
+bV2VuZDNe2ZlusxAK8L+Stp7DmjnaRY9ZjLwkdwIOZbJgQaHRCkSjYFtSSp6
+9k858PqRV7cgkIEkA+nR4mQObLltuTbMdWHYhNtspiUHvOim/kemO/G+cXLn
+6cwR2B/bcE9jrB3zUmRW75sPQ7m+8kpqSzvWRbD69mgMg/HYTRfJ7HZ0dLJ5
+ESc7DE7GrkqTnu24deP6wsF3Q7DBfGdpWY2YW2/0zD5uCOgZZ/2OlrRhxiat
+f/ert2Ch41KvmkpHnvKxogMWgxC8+DSS4k7HMZvm8K/UB6G4Vu1E/F467gjs
++JFFHARZs/WXK/lP0Uw+3l2GMwAT9pnctqrf8cRVZiMxcgBuBnJ3nHvRhKW0
+gKiFCjY069uxkhOacG9QOnYns2GBX53a5diEIcyYHbERbCBfi1H5jt2I/cTC
+/XEn2aCZqH50a+IJjiz8d4g2+Aa6qwN8sjbq0bFbOLgh6Ift0DcazNZ6zG+e
+jjAc6QdDE4t5cXQ9tqgNZZq19kP283+EX5Sux1M+BrY1N/ohqK/mjoliHSZ8
+mazZS+yHA1Pzlyo8aOhS5ry7SOUPiA9sFchPVOGroCyNDi4LePzEmKt+VUig
+0BUpOSzolPo+43RoJdrYJ0S1kVhA1Ypsn7lbjr4LT8PMZZhQHSD5rfrzEqxo
++eVNTFcPGJsH01ZOleDZpsrTX0f1QAtx1Lq1rxiZJNKj50d64GVlfZDb5COs
+65Fz+SW9G94v+Xbe/qoI/Wz7UOz+CqhtTA/K/UKMZP2g0ij1Cpbvmy2rkgrR
+g8GTsKp7CQLvg99fcc7HLZvM7/KkX4LOVPTYUEY2Wp+7YTpcwADjuH/JhJQ9
+RPHO0Pm7Ngw4qalvSKRn4fZDV+k7H7rgLHX89nFuJvZo/Xnwi2oXJC0cNypU
+T8OYfdKHz8d0QM69Pd7mxqn4zFIzSEqhA8r1FuPZdim4xqGSewvaIXbcuJXI
+TkI5MmXj4UWE+Zk1hQGfePS2K8n4w7MVJA8VXZSOvYVa7u9R9kQL7A90aTMt
+jcN0TqgcTZEOJjSxYmD3TXSsyX44OPo7FHC935gNx6Ct/9C2fmozsH2fXc9T
+uY5VukpWNceaQGZG+ZCk31VM22hYMu14AuaXogaoleHI9cwqkzVogKDl4ehe
+Xgj67PPLqY6sA/gQ5OYbHIhHZlm5mkrV8HhRt0r38wXsjWoMMCsth31zLKlZ
+OQ/kF/QVJh0rBuZa8oU18kn83y6FoM3RTEjULSRYd8ugk7zELW3CNfg/gJR2
+Fw==
+                "]]}, "Charting`Private`Tag#1"], 
+             Annotation[{
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[0, 
+                 Rational[2, 3], 0], 
+                Thickness[Large]], 
+               Line[CompressedData["
+1:eJwVkXs4FIgCRwdLTdfm0ZotN8k7rViSV3FjKZYWMyybyG2Z5FqRx5dbS7FF
+JfL85C3kNZ5hG9LPY6qRmR0hDEMRkucYY0K2ud0/zne+8/dRO3eR7C9JIBAC
+vvB//1p7b1ksFkOVXuubXyjCN5+UtY9uiZH48ttjDgUiME6UnolcF4NsSZUS
+5omgPU7vXuCLobCz3N0hR4Q52XfF3AkxgtO8tq9miBASeMTzUZcYB0N8i23u
+iBCtNdJOjRejOzknsy9ChOwcjVT2TjGoVaSSxh9FKHiTcNGV+BnvbrpnfbOw
+BlIvxVlX6W8U5fpq/5C6BqYLxbZHawuz9xy6uszWYK+rFa6h/gnWyZyRT6+F
+sKg585BjsInbNnIpKpeF2LxN3WWku4Fl84WKMHkh1j6WZPjorENie4Vidvkq
+/q3goPzG5CP8fm+e77RbRW4suEpGInxE9zXHYQHsC3NyCq3WoNN7q5JzUQCD
+n2iX1pyF2BP12Yu0TYBpSvIfhFOriF4Iv9CYugJZmeGss14CCLJvplE0ViAh
+v/o+3H0FwXXFVc5lfBhW2ji5ufHRUtSvs6rLR9nEsr9c9xLSCp7Vyvy6jIR9
+4vLJ9gUs/RTEc3NfglMjl+89OgezHpWUMZdFVG941tixZ6GlzTOR1lvAH2et
+MzuYM1g0fN98iTAPq31rsdMzU4g6ZKjO4H1AeuKp6QjeJA44fqyzTpkFmxLq
+VCN8i9yakVVVx/dYj9xqXdMbhxFh8ZLixjSSS8++PK86gnSZA/sfhU5h4cYv
+k7oegwjL9f9dcnYSsc9ypxmWfagmtFhfVZoAMdHvivxFFqYER8O+PjiO3MVQ
+EtH1Syc+zP+n8jj0nWPqJQ6zUL92haK2Yxxkxez3AlEPyPfUNHbNjSE3i0N5
+Hd0D2VPUwaSKMeiXWuhlJ73E0A7OEld7DOSn8mMaNUzcOVlr66rMQzb/iZXp
+IgNWhL2VtLdcaOdpFj1kMfBAbpgcy+KiwSFRikRjoC1JRc/+MRcvH3gxhYEM
+kAykR4qTudh023RtmO1C2LjbTKYlF150U/9DU524a5zceTJzGHtjG+5ojLYj
+L0Vm+a75EMr1lZdSW9pRF8Hm7NIYgvHodRfJ7HY4Otk8i5MdgpOxq9KEZzs2
+r12d2/9mEOusN5aW1UBuvdET+7hB0DNO+x0uaUPGBq1354vXsNBxqVdNpYOv
+fKRon8UAgucfR1Lc6Ri1aQ7/Sn0AxbVqx+J307EtsONHNnEAsmarz5fyH8NM
+Pt5dhtuPcftMXlvVnzh2mdVIjOzH9UDetjPPmlBKC4iaq+hDs74dOzmhCbuD
+0sFM7sOcoDq1y7EJIayYbbERfSBfiVH5rq8RvcTCvXHH+6CZqH54c/wRhuf+
+M0gbeAVmdYBP1no9HJlrA+vCXmyFvtJgtdYjv3kqwnC4F4YmFh/E0fVoURvM
+NGvtRfbTf4Sfl67HCR8D25prvQji1NwyUaxDwueJmt3EXuyb/HChwoMGlzLn
+nUUqfyE+sFUoP16FF0FZGh08NviCxJjLflUgUOiKlBw2OqW+zzgZWgkb+4So
+NhIbVK3I9unb5fCdexxmLsNCdYDkt+pPS1DR8turmK5uGJsH05ZOlOB0U+XJ
+r6O60UIcsW7lFINFIj14eqgbzyvrg9wmHqCuW87lt3Qm3i74dt78qgh+thyI
+3V+A2sbyoNwtRCT7B5VGqRdYvGu2qEoqhAeDL2FV9xxC7/3fX3LOx6ZN5nd5
+0s+hMxk9OpiRDesz10yHChgwjvtZJqTsPsTbQz/ctmHguKa+IZGeha37rtK3
+3nXhNHXs5lFeJrq1/t7/WbULSXNHjQrV0xCzR/rg2ZgO5NzZ5W1unIonlppB
+UgodKNebj++zS8EKl0ruKWhH7JhxK7EvCXJkyvr988CH6RWFfp94eNuVZPzl
+2QrJA0XnpWNvQMv9LWSPtWBvoEubaWkc0rmhcjRFOkxoYsVA5nU41mTfHxj5
+EwU871dmQzGw9R/c0k9tRp/vk6t5KldRpatkVXOkCTLTygck/S4jbb1hwbTj
+EcwvRPVTK8PB88wqkzVoQNDiUHQPPwQ+e/xyqiPr8K93QW6+wYE4NMPO1VSq
+xsN53SrdT+fQE9UYYFZajj2zbKkZOQ8ICjiFSUe+fFlJPrdCPo7/7lAI2hjJ
+RKJuIcGaKQMneYkb2oQr+B8ebKoX
+                "]]}, "Charting`Private`Tag#2"]}}, {}}, <|
+          "HighlightElements" -> <|
+            "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+           "LayoutOptions" -> <|
+            "PanelPlotLayout" -> <||>, "PlotRange" -> {All, All}, 
+             "Frame" -> {{False, False}, {False, False}}, 
+             "AxesOrigin" -> {0, 0}, "ImageSize" -> {576, 576/GoldenRatio}, 
+             "Axes" -> {True, True}, "LabelStyle" -> {FontSize -> 12}, 
+             "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[0, 
+                 Rational[2, 3], 0], 
+                Thickness[Large]], 
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[1, 0, 0], 
+                Thickness[Large], 
+                Dashing[{Small, Small}]]}, 
+             "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                 (Identity[#]& )[
+                  Part[#, 1]], 
+                 (Identity[#]& )[
+                  Part[#, 2]]}& ), 
+               "ScalingFunctions" -> {{Identity, Identity}, {
+                 Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+             False|>, 
+           "Meta" -> <|
+            "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, 
+             "Function" -> Plot, "GroupHighlight" -> False|>|>]]& )[<|
+         "HighlightElements" -> <|
+           "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+          "LayoutOptions" -> <|
+           "PanelPlotLayout" -> <||>, "PlotRange" -> {All, All}, 
+            "Frame" -> {{False, False}, {False, False}}, 
+            "AxesOrigin" -> {0, 0}, "ImageSize" -> {576, 576/GoldenRatio}, 
+            "Axes" -> {True, True}, "LabelStyle" -> {FontSize -> 12}, 
+            "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+              Directive[
+               Opacity[1.], 
+               AbsoluteThickness[2], 
+               RGBColor[0, 
+                Rational[2, 3], 0], 
+               Thickness[Large]], 
+              Directive[
+               Opacity[1.], 
+               AbsoluteThickness[2], 
+               RGBColor[1, 0, 0], 
+               Thickness[Large], 
+               Dashing[{Small, Small}]]}, 
+            "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                (Identity[#]& )[
+                 Part[#, 1]], 
+                (Identity[#]& )[
+                 Part[#, 2]]}& ), 
+              "ScalingFunctions" -> {{Identity, Identity}, {
+                Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+            False|>, 
+          "Meta" -> <|
+           "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+            Plot, "GroupHighlight" -> False|>|>], 
+        ImageSizeCache -> {{4.503599627370496*^15, -4.503599627370496*^15}, {
+         4.503599627370496*^15, -4.503599627370496*^15}}], Selectable -> 
+       False]}, 
+     Annotation[{{{{}, {}, 
+         Annotation[{
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0, 0], 
+            Thickness[Large], 
+            Dashing[{Small, Small}]], 
+           Line[CompressedData["
+1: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
+Fw==
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[0, 
+             Rational[2, 3], 0], 
+            Thickness[Large]], 
+           Line[CompressedData["
+1:eJwVkXs4FIgCRwdLTdfm0ZotN8k7rViSV3FjKZYWMyybyG2Z5FqRx5dbS7FF
+JfL85C3kNZ5hG9LPY6qRmR0hDEMRkucYY0K2ud0/zne+8/dRO3eR7C9JIBAC
+vvB//1p7b1ksFkOVXuubXyjCN5+UtY9uiZH48ttjDgUiME6UnolcF4NsSZUS
+5omgPU7vXuCLobCz3N0hR4Q52XfF3AkxgtO8tq9miBASeMTzUZcYB0N8i23u
+iBCtNdJOjRejOzknsy9ChOwcjVT2TjGoVaSSxh9FKHiTcNGV+BnvbrpnfbOw
+BlIvxVlX6W8U5fpq/5C6BqYLxbZHawuz9xy6uszWYK+rFa6h/gnWyZyRT6+F
+sKg585BjsInbNnIpKpeF2LxN3WWku4Fl84WKMHkh1j6WZPjorENie4Vidvkq
+/q3goPzG5CP8fm+e77RbRW4suEpGInxE9zXHYQHsC3NyCq3WoNN7q5JzUQCD
+n2iX1pyF2BP12Yu0TYBpSvIfhFOriF4Iv9CYugJZmeGss14CCLJvplE0ViAh
+v/o+3H0FwXXFVc5lfBhW2ji5ufHRUtSvs6rLR9nEsr9c9xLSCp7Vyvy6jIR9
+4vLJ9gUs/RTEc3NfglMjl+89OgezHpWUMZdFVG941tixZ6GlzTOR1lvAH2et
+MzuYM1g0fN98iTAPq31rsdMzU4g6ZKjO4H1AeuKp6QjeJA44fqyzTpkFmxLq
+VCN8i9yakVVVx/dYj9xqXdMbhxFh8ZLixjSSS8++PK86gnSZA/sfhU5h4cYv
+k7oegwjL9f9dcnYSsc9ypxmWfagmtFhfVZoAMdHvivxFFqYER8O+PjiO3MVQ
+EtH1Syc+zP+n8jj0nWPqJQ6zUL92haK2Yxxkxez3AlEPyPfUNHbNjSE3i0N5
+Hd0D2VPUwaSKMeiXWuhlJ73E0A7OEld7DOSn8mMaNUzcOVlr66rMQzb/iZXp
+IgNWhL2VtLdcaOdpFj1kMfBAbpgcy+KiwSFRikRjoC1JRc/+MRcvH3gxhYEM
+kAykR4qTudh023RtmO1C2LjbTKYlF150U/9DU524a5zceTJzGHtjG+5ojLYj
+L0Vm+a75EMr1lZdSW9pRF8Hm7NIYgvHodRfJ7HY4Otk8i5MdgpOxq9KEZzs2
+r12d2/9mEOusN5aW1UBuvdET+7hB0DNO+x0uaUPGBq1354vXsNBxqVdNpYOv
+fKRon8UAgucfR1Lc6Ri1aQ7/Sn0AxbVqx+J307EtsONHNnEAsmarz5fyH8NM
+Pt5dhtuPcftMXlvVnzh2mdVIjOzH9UDetjPPmlBKC4iaq+hDs74dOzmhCbuD
+0sFM7sOcoDq1y7EJIayYbbERfSBfiVH5rq8RvcTCvXHH+6CZqH54c/wRhuf+
+M0gbeAVmdYBP1no9HJlrA+vCXmyFvtJgtdYjv3kqwnC4F4YmFh/E0fVoURvM
+NGvtRfbTf4Sfl67HCR8D25prvQji1NwyUaxDwueJmt3EXuyb/HChwoMGlzLn
+nUUqfyE+sFUoP16FF0FZGh08NviCxJjLflUgUOiKlBw2OqW+zzgZWgkb+4So
+NhIbVK3I9unb5fCdexxmLsNCdYDkt+pPS1DR8turmK5uGJsH05ZOlOB0U+XJ
+r6O60UIcsW7lFINFIj14eqgbzyvrg9wmHqCuW87lt3Qm3i74dt78qgh+thyI
+3V+A2sbyoNwtRCT7B5VGqRdYvGu2qEoqhAeDL2FV9xxC7/3fX3LOx6ZN5nd5
+0s+hMxk9OpiRDesz10yHChgwjvtZJqTsPsTbQz/ctmHguKa+IZGeha37rtK3
+3nXhNHXs5lFeJrq1/t7/WbULSXNHjQrV0xCzR/rg2ZgO5NzZ5W1unIonlppB
+UgodKNebj++zS8EKl0ruKWhH7JhxK7EvCXJkyvr988CH6RWFfp94eNuVZPzl
+2QrJA0XnpWNvQMv9LWSPtWBvoEubaWkc0rmhcjRFOkxoYsVA5nU41mTfHxj5
+EwU871dmQzGw9R/c0k9tRp/vk6t5KldRpatkVXOkCTLTygck/S4jbb1hwbTj
+EcwvRPVTK8PB88wqkzVoQNDiUHQPPwQ+e/xyqiPr8K93QW6+wYE4NMPO1VSq
+xsN53SrdT+fQE9UYYFZajj2zbKkZOQ8ICjiFSUe+fFlJPrdCPo7/7lAI2hjJ
+RKJuIcGaKQMneYkb2oQr+B8ebKoX
+            "]]}, "Charting`Private`Tag#2"]}}, {}}, <|
+      "HighlightElements" -> <|
+        "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+       "LayoutOptions" -> <|
+        "PanelPlotLayout" -> <||>, "PlotRange" -> {All, All}, 
+         "Frame" -> {{False, False}, {False, False}}, "AxesOrigin" -> {0, 0}, 
+         "ImageSize" -> {576, 576/GoldenRatio}, "Axes" -> {True, True}, 
+         "LabelStyle" -> {FontSize -> 12}, "AspectRatio" -> GoldenRatio^(-1), 
+         "DefaultStyle" -> {
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[0, 
+             Rational[2, 3], 0], 
+            Thickness[Large]], 
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0, 0], 
+            Thickness[Large], 
+            Dashing[{Small, Small}]]}, 
+         "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+             (Identity[#]& )[
+              Part[#, 1]], 
+             (Identity[#]& )[
+              Part[#, 2]]}& ), 
+           "ScalingFunctions" -> {{Identity, Identity}, {
+             Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+       "Meta" -> <|
+        "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+         Plot, "GroupHighlight" -> False|>|>, "DynamicHighlight"]], 
+    AspectRatio -> NCache[GoldenRatio^(-1), 0.6180339887498948], 
+    Axes -> {True, True}, AxesLabel -> {
+      FormBox[
+       TagBox["\"r (Control Parameter)\"", HoldForm], TraditionalForm], 
+      FormBox[
+       TagBox["\"x (Fixed Point Location)\"", HoldForm], TraditionalForm]}, 
+    AxesOrigin -> {0, 0}, BaseStyle -> 12, DisplayFunction -> Identity, 
+    Epilog -> {
+      InsetBox[
+       FormBox[
+        StyleBox["\"r > 0\\nNo Real\\nFixed Points\"", 
+         RGBColor[
+          Rational[2, 3], 0, 0], 11, TextAlignment -> Center, StripOnInput -> 
+         False], TraditionalForm], {0.5, 0}], 
+      InsetBox[
+       FormBox[
+        StyleBox["\"r < 0\\nTwo Real\\nFixed Points\"", 
+         RGBColor[0, 
+          Rational[2, 3], 0], 11, TextAlignment -> Center, StripOnInput -> 
+         False], TraditionalForm], {-1, 0}], 
+      PointSize[Large], 
+      GrayLevel[0], 
+      TagBox[
+       TooltipBox[
+        PointBox[{0, 0}], "\"Saddle-Node Bifurcation Point at (r=0, x=0)\"", 
+        TooltipStyle -> "TextStyling"], 
+       Annotation[#, "Saddle-Node Bifurcation Point at (r=0, x=0)", 
+        "Tooltip"]& ]}, Frame -> {{False, False}, {False, False}}, 
+    FrameLabel -> {{None, None}, {None, None}}, 
+    FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+    GridLines -> {{0}, Automatic}, GridLinesStyle -> Directive[
+      GrayLevel[0.5], 
+      Dashing[{Small, Small}]], ImagePadding -> All, ImageSize -> Large, 
+    Method -> {
+     "DefaultBoundaryStyle" -> Automatic, 
+      "DefaultGraphicsInteraction" -> {
+       "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+        "Effects" -> {
+         "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+          "Droplines" -> {
+           "freeformCursorMode" -> True, 
+            "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+      "DefaultMeshStyle" -> AbsolutePointSize[6], "ScalingFunctions" -> None, 
+      "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+          (Identity[#]& )[
+           Part[#, 1]], 
+          (Identity[#]& )[
+           Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+          (Identity[#]& )[
+           Part[#, 1]], 
+          (Identity[#]& )[
+           Part[#, 2]]}& )}}, PlotLabel -> FormBox[
+      StyleBox[
+      "\"Bifurcation Diagram for x' = r + x^2\"", Bold, 14, StripOnInput -> 
+       False], TraditionalForm], PlotRange -> {All, All}, PlotRangeClipping -> 
+    True, PlotRangePadding -> {{
+       Scaled[0.02], 
+       Scaled[0.02]}, {
+       Scaled[0.05], 
+       Scaled[0.05]}}, Ticks -> {Automatic, Automatic}], 
+   FormBox[
+    FormBox[
+     TemplateBox[{
+      "\"Unstable Branch (x = +Sqrt[-r])\"", 
+       "\"Stable Branch (x = -Sqrt[-r])\""}, "LineLegend", 
+      DisplayFunction -> (FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 0], 
+                    Dashing[{Small, Small}]], {
+                    LineBox[{{0, 12.5}, {40, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 0], 
+                    Dashing[{Small, Small}]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {40, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #}, {
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0, 
+                    NCache[
+                    Rational[2, 3], 0.6666666666666666], 0], 
+                    Thickness[Large]], {
+                    LineBox[{{0, 12.5}, {40, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0, 
+                    NCache[
+                    Rational[2, 3], 0.6666666666666666], 0], 
+                    Thickness[Large]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {40, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #2}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontFamily -> "Arial"}, Background -> Automatic, StripOnInput -> 
+         False], TraditionalForm]& ), 
+      InterpretationFunction :> (RowBox[{"LineLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   
+                   TemplateBox[<|"color" -> RGBColor[1, 0, 0]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Dashing", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"Small", ",", "Small"}], "}"}], "]"}]}], "]"}], 
+               ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   TemplateBox[<|"color" -> RGBColor[0, 
+                    Rational[2, 3], 0]|>, "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Thickness", "[", "Large", "]"}]}], "]"}]}], "}"}],
+            ",", 
+           RowBox[{"{", 
+             RowBox[{#, ",", #2}], "}"}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"{", "}"}]}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}]}], "]"}]& ), 
+      Editable -> True], TraditionalForm], TraditionalForm]},
+  "Legended",
+  DisplayFunction->(GridBox[{{
+      TagBox[
+       ItemBox[
+        PaneBox[
+         TagBox[#, "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+         BaselinePosition -> Baseline], DefaultBaseStyle -> "Labeled"], 
+       "SkipImageSizeLevel"], 
+      ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
+    GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+    AutoDelete -> False, GridBoxItemSize -> Automatic, 
+    BaselinePosition -> {1, 1}]& ),
+  Editable->True,
+  InterpretationFunction->(RowBox[{"Legended", "[", 
+     RowBox[{#, ",", 
+       RowBox[{"Placed", "[", 
+         RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",
+ CellChangeTimes->{3.959856236671232*^9},
+ CellLabel->"Out[3]=",ExpressionUUID->"ca19d15e-3e32-c943-ae4c-c1c5f1c09631"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", "the", " ", 
+     "Bifurcation", " ", "Diagram", " ", "of", " ", 
+     RowBox[{"x", "'"}]}], "=", 
+    RowBox[{"r", "-", 
+     RowBox[{"x", "^", "2"}]}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "This", " ", "plots", " ", "the", " ", "location", " ", "of", " ", "fixed",
+     " ", "points", " ", 
+    RowBox[{"(", "x", ")"}], " ", "against", " ", "the", " ", "parameter", " ", 
+    RowBox[{"(", "r", ")"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "Axes", " ", "are", " ", "in", " ", "the", " ", "conventional", " ", 
+    "format", " ", "for", " ", "bifurcation", " ", "diagrams"}], "*)"}], 
+  RowBox[{
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Sqrt", "[", "r", "]"}], ",", 
+       RowBox[{"-", 
+        RowBox[{"Sqrt", "[", "r", "]"}]}]}], "}"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{"The", " ", "two", " ", "branches", " ", "for", " ", 
+       RowBox[{"x", ":", 
+        RowBox[{"stable", " ", 
+         RowBox[{"(", "top", ")"}], " ", "and", " ", "unstable", " ", 
+         RowBox[{"(", "bottom", ")"}]}]}]}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{"r", ",", 
+       RowBox[{"-", "1"}], ",", "2"}], "}"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"The", " ", "range", " ", "for", " ", "the", " ", "r"}], "-", 
+        RowBox[{"axis", " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"control", " ", "parameter"}], ")"}], ".", "Functions"}], " ",
+          "are", " ", "only", " ", "plotted", " ", "for", " ", "r"}]}], ">=", 
+       "0"}], "*)"}], 
+     RowBox[{"(*", 
+      RowBox[{"Styling", " ", "and", " ", "Annotation", " ", "Options"}], 
+      "*)"}], 
+     RowBox[{"AxesLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{"\"\<r (Control Parameter)\>\"", 
+        ",", "\"\<x (Fixed Point Location)\>\""}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "->", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<Bifurcation Diagram for x' = r - x^2\>\"", ",", "Bold", ",",
+         "14"}], "]"}]}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Directive", "[", 
+         RowBox[{
+          RowBox[{"Darker", "[", "Green", "]"}], ",", "Thick"}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Style", " ", "for", " ", "the", " ", "stable", " ", 
+           RowBox[{"branch", ":", "Green"}]}], ",", "Solid"}], "*)"}], 
+        RowBox[{"Directive", "[", 
+         RowBox[{"Red", ",", "Thick", ",", "Dashed"}], "]"}]}], "  ", 
+       RowBox[{"(*", 
+        RowBox[{
+         RowBox[{"Style", " ", "for", " ", "the", " ", "unstable", " ", 
+          RowBox[{"branch", ":", "Red"}]}], ",", "Dashed"}], "*)"}], "}"}]}], 
+     ",", 
+     RowBox[{"PlotLegends", "->", 
+      RowBox[{"LineLegend", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"Directive", "[", 
+           RowBox[{
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "Thick"}], "]"}], ",", 
+          RowBox[{"Directive", "[", 
+           RowBox[{"Red", ",", "Dashed"}], "]"}]}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<Stable Branch (x = +Sqrt[r])\>\"", 
+          ",", "\"\<Unstable Branch (x = -Sqrt[r])\>\""}], "}"}]}], "]"}]}], ",", 
+     RowBox[{"GridLines", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", "0", "}"}], ",", "Automatic"}], "}"}]}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{"Add", " ", "grid", " ", "lines"}], ",", 
+       RowBox[{
+        RowBox[{
+        "with", " ", "a", " ", "specific", " ", "one", " ", "at", " ", "r"}], 
+        "=", "0"}]}], "*)"}], 
+     RowBox[{"GridLinesStyle", "->", 
+      RowBox[{"Directive", "[", 
+       RowBox[{"Gray", ",", "Dashed"}], "]"}]}], ",", 
+     RowBox[{"ImageSize", "->", "Large"}], ",", 
+     RowBox[{"BaseStyle", "->", "12"}], ",", 
+     RowBox[{"PlotRange", "->", "All"}], ",", 
+     RowBox[{"Epilog", "->", 
+      RowBox[{"{", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Add", " ", "text", " ", "annotations", " ", "to", " ", "explain", " ",
+          "the", " ", "regions"}], "*)"}], 
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"\"\<r < 0\\nNo Real\\nFixed Points\>\"", ",", 
+            RowBox[{"Darker", "[", "Red", "]"}], ",", "11", ",", 
+            RowBox[{"TextAlignment", "->", "Center"}]}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"-", "0.5"}], ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"Text", "[", 
+         RowBox[{
+          RowBox[{"Style", "[", 
+           RowBox[{"\"\<r > 0\\nTwo Real\\nFixed Points\>\"", ",", 
+            RowBox[{"Darker", "[", "Green", "]"}], ",", "11", ",", 
+            RowBox[{"TextAlignment", "->", "Center"}]}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"1", ",", "0"}], "}"}]}], "]"}], ",", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Highlight", " ", "the", " ", "bifurcation", " ", "point", " ", "at",
+           " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"r", "=", "0"}], ",", 
+            RowBox[{"x", "=", "0"}]}], ")"}]}], "*)"}], 
+        RowBox[{"PointSize", "[", "Large", "]"}], ",", "Black", ",", 
+        RowBox[{"Tooltip", "[", 
+         RowBox[{
+          RowBox[{"Point", "[", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0"}], "}"}], "]"}], 
+          ",", "\"\<Saddle-Node Bifurcation Point at (r=0, x=0)\>\""}], 
+         "]"}]}], "}"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9598566997469673`*^9, 3.9598566997469673`*^9}},
+ CellLabel->"In[4]:=",ExpressionUUID->"8b5484bf-3850-ae4c-9e22-a75f2d44311e"],
+
+Cell[BoxData[
+ TemplateBox[{
+   GraphicsBox[
+    InterpretationBox[{
+      TagBox[{{{}, {}, 
+         TagBox[{
+           RGBColor[0, 
+            NCache[
+             Rational[2, 3], 0.6666666666666666], 0], 
+           Thickness[Large], 
+           Opacity[1.], 
+           LineBox[CompressedData["
+1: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
+            "]]}, Annotation[#, "Charting`Private`Tag#1"]& ], 
+         TagBox[{
+           RGBColor[1, 0, 0], 
+           Thickness[Large], 
+           Opacity[1.], 
+           Dashing[{Small, Small}], 
+           LineBox[CompressedData["
+1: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
+kmDWVB1+r4TAvwA5elcL
+            "]]}, Annotation[#, "Charting`Private`Tag#2"]& ]}, {}}, {
+       "WolframDynamicHighlight", <|
+        "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
+      StyleBox[
+       DynamicBox[
+        (Charting`HighlightActionBox["DynamicHighlight", {}, 
+         Slot["HighlightElements"], 
+         Slot["LayoutOptions"], 
+         Slot["Meta"], 
+         Charting`HighlightActionFunction["DynamicHighlight", {{{{}, {}, 
+             Annotation[{
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[0, 
+                 Rational[2, 3], 0], 
+                Thickness[Large]], 
+               Line[CompressedData["
+1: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
+                "]]}, "Charting`Private`Tag#1"], 
+             Annotation[{
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[1, 0, 0], 
+                Thickness[Large], 
+                Dashing[{Small, Small}]], 
+               Line[CompressedData["
+1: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
+kmDWVB1+r4TAvwA5elcL
+                "]]}, "Charting`Private`Tag#2"]}}, {}}, <|
+          "HighlightElements" -> <|
+            "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+           "LayoutOptions" -> <|
+            "PanelPlotLayout" -> <||>, "PlotRange" -> {All, All}, 
+             "Frame" -> {{False, False}, {False, False}}, 
+             "AxesOrigin" -> {0, 0}, "ImageSize" -> {576, 576/GoldenRatio}, 
+             "Axes" -> {True, True}, "LabelStyle" -> {FontSize -> 12}, 
+             "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[1, 0, 0], 
+                Thickness[Large], 
+                Dashing[{Small, Small}]], 
+               Directive[
+                Opacity[1.], 
+                AbsoluteThickness[2], 
+                RGBColor[0, 
+                 Rational[2, 3], 0], 
+                Thickness[Large]]}, 
+             "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                 (Identity[#]& )[
+                  Part[#, 1]], 
+                 (Identity[#]& )[
+                  Part[#, 2]]}& ), 
+               "ScalingFunctions" -> {{Identity, Identity}, {
+                 Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+             False|>, 
+           "Meta" -> <|
+            "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, 
+             "Function" -> Plot, "GroupHighlight" -> False|>|>]]& )[<|
+         "HighlightElements" -> <|
+           "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+          "LayoutOptions" -> <|
+           "PanelPlotLayout" -> <||>, "PlotRange" -> {All, All}, 
+            "Frame" -> {{False, False}, {False, False}}, 
+            "AxesOrigin" -> {0, 0}, "ImageSize" -> {576, 576/GoldenRatio}, 
+            "Axes" -> {True, True}, "LabelStyle" -> {FontSize -> 12}, 
+            "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+              Directive[
+               Opacity[1.], 
+               AbsoluteThickness[2], 
+               RGBColor[1, 0, 0], 
+               Thickness[Large], 
+               Dashing[{Small, Small}]], 
+              Directive[
+               Opacity[1.], 
+               AbsoluteThickness[2], 
+               RGBColor[0, 
+                Rational[2, 3], 0], 
+               Thickness[Large]]}, 
+            "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                (Identity[#]& )[
+                 Part[#, 1]], 
+                (Identity[#]& )[
+                 Part[#, 2]]}& ), 
+              "ScalingFunctions" -> {{Identity, Identity}, {
+                Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+            False|>, 
+          "Meta" -> <|
+           "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+            Plot, "GroupHighlight" -> False|>|>], 
+        ImageSizeCache -> {{4.503599627370496*^15, -4.503599627370496*^15}, {
+         4.503599627370496*^15, -4.503599627370496*^15}}], Selectable -> 
+       False]}, 
+     Annotation[{{{{}, {}, 
+         Annotation[{
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[0, 
+             Rational[2, 3], 0], 
+            Thickness[Large]], 
+           Line[CompressedData["
+1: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
+            "]]}, "Charting`Private`Tag#1"], 
+         Annotation[{
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0, 0], 
+            Thickness[Large], 
+            Dashing[{Small, Small}]], 
+           Line[CompressedData["
+1:eJwVkHs4lIkegI06JNZpixxyy5aODLsSSy6/SJJLzim1k4gGK0osKcnm2F1F
+sc1muiBxarL2uGVcQvSbYbKE1mQU5ZlcxmUyYS4+rWG+7fzxPu+f7/O8m+nx
+B6PU1dTUIj7xf6/pvzZb0b0aHG6EJE91X0BZkMaeyjw3sO2w0Vzm3EQj67iJ
+uhNHYG3a6N9SJPcxLVzHDarpYL5d0tqaVIax1nRNlk0sTDpPHPpOWoFU5duT
+q18lQLdX5qmHMY+QNaLxwvHmWRjdbyx/vJWNxh129jFBKbDT3WZqorkW88pD
+7hRuSIMNrN/uTNnVo4fLUTu1rgzYDzIf57ePcblyNiK/7EcIfnE4TKDXhI3m
+P93akZUJbdsK+/qgGb/SqFZG7suGVV9/e1Tnuxa8flJ9XERnwPgVHZmlHQcl
+mwPSag7+Ai7jr7uUDzno+/a2/iXPGyAIX6KxDbioccDGx8CCCVibZPBIxsVL
+9rTK/aO3YWRB6q2W047DkvveG/l3wFMr0Nv+QzvuKv3wboyTD8vNXrNMfx4S
+//hxfVpJIRRXnan31niGcarK81VhxVAmmwoqi+7AKhHlv1rxD8CjLlebMt+J
+5/Td+/SkD8Ax7qralGcXununkmZJLNg5LjnCYXZh76+yUMfzD8GXSQ8+6/Ac
+JbHjRhHpv4Jf7Qh14FQ3bpfymC3Xy6Ehdh2znN2L/ao9vK8Ha0B+XZ5ePtGH
+jgZjx9wM2WA69zGXtpqPBV/+R+4ZzIaeUmv2Cws+0sNbLA4Ms0FhlPfUKIyP
+Mu7OjMiRWsg00ToROMDHzzO3uv8yXQ9Q/aZX2fgSA7U1G99/bIK9WVGKIroA
+bzVqBxY6NAODsy3gRKoAhVHrJv0Sm2ElOHWH1g0BnuEY6lXONEP2zFvDNVwB
+5iRTE+KFTyDZlW7dYzKAne/+/U9FeyuUGFT11r8cQPPgAz2XfucA55zTLQr1
+Nebb5rtm3eDBx1UZj0LLhtBzF5cTU8uDM4NXWK9ahlCyV+zlJ+CB4wQrBPhD
+uDvUOUB34zP4bPt69sifQzh9bSiUmf8MtCjGatG+b9BJbJheUtIBzqJTgyXT
+b3DwQQG3saoTlo9FaJUaDaOB4V1v8fMeENEDnO4FC1G4+/v+tDMvQbS3K8aN
+Ooqn2/WXdu54BdTZlMe0wTHkTEY66O17Awx/2c/2GSIMpJlEP9gohJykLYnz
+8xN4gUexyBSPwN2yPyzO7plCG5s+I//5MSh4HnjT6t40qlz7dU8JRHC+Yvnv
+h/hi3FFkl2syOgl8qVhdqDuD88OWoy6iaVhwiivXcZZgT/u/vmLz3oNPPdAv
+en1AbeWAVkuvBCbijlttCpnF6KHrQpO6WSjIin7yDW0OS/0SeMk+85BnZuO8
+fss8dh/sOG7pJ4UL315NOHZ/HtMrG4gfXGXgsUi9NKEnxchHgkNWnnK4HFJ2
+mJcrxUGN3KqLjgpQ5HfX8JRS/Lx3nWKV5QKkXFxbZBolwzSXNtWAFQHFZlvL
+ngtkmLzymWaQ8SKkUOItnuySY0n0FcGmLz5CxA9mpsJSOTI8enIMt/4Jbuy2
+K3xdBerGl3t+WgobIqR9kjgFPvVqbG0wUsKdCtW7zf0KXIkLczyiuwzmMVa2
+779cQIrmy3zrlWWw1TG5eSx7AR19Ett81VSwop5p2jW9gEvDFdP6MhXo+7jM
+ROwm0Ot0JyOAUIHk5Bdrpj0IzFWOO2UuqeAoq2jt6T0Emhttylaok6BFhnKS
+vAnc9022Vf8GEvLErLkMfwKZ/KhYhgMJPp1LJ/JpBNp2mErWXiAh7MVoc10C
+gSmHdzE9vyeB23Gc6ZBIIFd02DU1gwSqtkFQQxKBQatyc8TZJBDbDlx+fI7A
+i7uV1M4CEi6bRTc0phHY2fw6LrOFhJkB7v6GLALX+8r1WzkkiAtCsh2uEhgy
+pPtUwfvUY/1UXXeNwLnFvbqRvSSE/s6oZv9M4EaHuipPIQm0Nsv0SiaB4bw/
+jqSOkVBo3SS3vkXgb4dmVDWTJGyxpwT+7zaBrokWgZvnSPDf3tFUWkDgZYr7
+Ik1OQrRxQNeWuwT2MY4WMxZJ6KgpwvtFBBqZJ+/rVJKQOdVy17yYwIhqxhxJ
+kmDWVB1+r4TAvwA5elcL
+            "]]}, "Charting`Private`Tag#2"]}}, {}}, <|
+      "HighlightElements" -> <|
+        "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+       "LayoutOptions" -> <|
+        "PanelPlotLayout" -> <||>, "PlotRange" -> {All, All}, 
+         "Frame" -> {{False, False}, {False, False}}, "AxesOrigin" -> {0, 0}, 
+         "ImageSize" -> {576, 576/GoldenRatio}, "Axes" -> {True, True}, 
+         "LabelStyle" -> {FontSize -> 12}, "AspectRatio" -> GoldenRatio^(-1), 
+         "DefaultStyle" -> {
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[1, 0, 0], 
+            Thickness[Large], 
+            Dashing[{Small, Small}]], 
+           Directive[
+            Opacity[1.], 
+            AbsoluteThickness[2], 
+            RGBColor[0, 
+             Rational[2, 3], 0], 
+            Thickness[Large]]}, 
+         "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+             (Identity[#]& )[
+              Part[#, 1]], 
+             (Identity[#]& )[
+              Part[#, 2]]}& ), 
+           "ScalingFunctions" -> {{Identity, Identity}, {
+             Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+       "Meta" -> <|
+        "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+         Plot, "GroupHighlight" -> False|>|>, "DynamicHighlight"]], 
+    AspectRatio -> NCache[GoldenRatio^(-1), 0.6180339887498948], 
+    Axes -> {True, True}, AxesLabel -> {
+      FormBox[
+       TagBox["\"r (Control Parameter)\"", HoldForm], TraditionalForm], 
+      FormBox[
+       TagBox["\"x (Fixed Point Location)\"", HoldForm], TraditionalForm]}, 
+    AxesOrigin -> {0, 0}, BaseStyle -> 12, DisplayFunction -> Identity, 
+    Epilog -> {
+      InsetBox[
+       FormBox[
+        StyleBox["\"r < 0\\nNo Real\\nFixed Points\"", 
+         RGBColor[
+          Rational[2, 3], 0, 0], 11, TextAlignment -> Center, StripOnInput -> 
+         False], TraditionalForm], {-0.5, 0}], 
+      InsetBox[
+       FormBox[
+        StyleBox["\"r > 0\\nTwo Real\\nFixed Points\"", 
+         RGBColor[0, 
+          Rational[2, 3], 0], 11, TextAlignment -> Center, StripOnInput -> 
+         False], TraditionalForm], {1, 0}], 
+      PointSize[Large], 
+      GrayLevel[0], 
+      TagBox[
+       TooltipBox[
+        PointBox[{0, 0}], "\"Saddle-Node Bifurcation Point at (r=0, x=0)\"", 
+        TooltipStyle -> "TextStyling"], 
+       Annotation[#, "Saddle-Node Bifurcation Point at (r=0, x=0)", 
+        "Tooltip"]& ]}, Frame -> {{False, False}, {False, False}}, 
+    FrameLabel -> {{None, None}, {None, None}}, 
+    FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+    GridLines -> {{0}, Automatic}, GridLinesStyle -> Directive[
+      GrayLevel[0.5], 
+      Dashing[{Small, Small}]], ImagePadding -> All, ImageSize -> Large, 
+    Method -> {
+     "DefaultBoundaryStyle" -> Automatic, 
+      "DefaultGraphicsInteraction" -> {
+       "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+        "Effects" -> {
+         "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+          "Droplines" -> {
+           "freeformCursorMode" -> True, 
+            "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+      "DefaultMeshStyle" -> AbsolutePointSize[6], "ScalingFunctions" -> None, 
+      "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+          (Identity[#]& )[
+           Part[#, 1]], 
+          (Identity[#]& )[
+           Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+          (Identity[#]& )[
+           Part[#, 1]], 
+          (Identity[#]& )[
+           Part[#, 2]]}& )}}, PlotLabel -> FormBox[
+      StyleBox[
+      "\"Bifurcation Diagram for x' = r - x^2\"", Bold, 14, StripOnInput -> 
+       False], TraditionalForm], PlotRange -> {All, All}, PlotRangeClipping -> 
+    True, PlotRangePadding -> {{
+       Scaled[0.02], 
+       Scaled[0.02]}, {
+       Scaled[0.05], 
+       Scaled[0.05]}}, Ticks -> {Automatic, Automatic}], 
+   FormBox[
+    FormBox[
+     TemplateBox[{
+      "\"Stable Branch (x = +Sqrt[r])\"", 
+       "\"Unstable Branch (x = -Sqrt[r])\""}, "LineLegend", 
+      DisplayFunction -> (FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
+               TagBox[
+                GridBox[{{
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0, 
+                    NCache[
+                    Rational[2, 3], 0.6666666666666666], 0], 
+                    Thickness[Large]], {
+                    LineBox[{{0, 12.5}, {40, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0, 
+                    NCache[
+                    Rational[2, 3], 0.6666666666666666], 0], 
+                    Thickness[Large]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {40, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #}, {
+                   GraphicsBox[{{
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 0], 
+                    Dashing[{Small, Small}]], {
+                    LineBox[{{0, 12.5}, {40, 12.5}}]}}, {
+                    Directive[
+                    EdgeForm[
+                    Directive[
+                    Opacity[0.3], 
+                    GrayLevel[0]]], 
+                    PointSize[0.5], 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[1, 0, 0], 
+                    Dashing[{Small, Small}]], {}}}, AspectRatio -> Full, 
+                    ImageSize -> {40, 12.5}, PlotRangePadding -> None, 
+                    ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
+                    Baseline)], #2}}, 
+                 GridBoxAlignment -> {
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {
+                  "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontFamily -> "Arial"}, Background -> Automatic, StripOnInput -> 
+         False], TraditionalForm]& ), 
+      InterpretationFunction :> (RowBox[{"LineLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
+             RowBox[{
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   TemplateBox[<|"color" -> RGBColor[0, 
+                    Rational[2, 3], 0]|>, "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Thickness", "[", "Large", "]"}]}], "]"}], ",", 
+               RowBox[{"Directive", "[", 
+                 RowBox[{
+                   
+                   TemplateBox[<|"color" -> RGBColor[1, 0, 0]|>, 
+                    "RGBColorSwatchTemplate"], ",", 
+                   RowBox[{"Dashing", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"Small", ",", "Small"}], "}"}], "]"}]}], "]"}]}], 
+             "}"}], ",", 
+           RowBox[{"{", 
+             RowBox[{#, ",", #2}], "}"}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", 
+             RowBox[{"{", "}"}]}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}]}], "]"}]& ), 
+      Editable -> True], TraditionalForm], TraditionalForm]},
+  "Legended",
+  DisplayFunction->(GridBox[{{
+      TagBox[
+       ItemBox[
+        PaneBox[
+         TagBox[#, "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+         BaselinePosition -> Baseline], DefaultBaseStyle -> "Labeled"], 
+       "SkipImageSizeLevel"], 
+      ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
+    GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+    AutoDelete -> False, GridBoxItemSize -> Automatic, 
+    BaselinePosition -> {1, 1}]& ),
+  Editable->True,
+  InterpretationFunction->(RowBox[{"Legended", "[", 
+     RowBox[{#, ",", 
+       RowBox[{"Placed", "[", 
+         RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",
+ CellChangeTimes->{3.959856704532627*^9},
+ CellLabel->"Out[4]=",ExpressionUUID->"37d943bd-de9f-9844-bbd8-03287b24bb01"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", 
+     "Demonstrating", " ", "a", " ", "Saddle"}], "-", 
+    RowBox[{"Node", " ", "Bifurcation"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Equation", ":", 
+     RowBox[{"x", "'"}]}], "=", 
+    RowBox[{"r", "-", 
+     RowBox[{"x", "^", "2"}]}]}], "*)"}], 
+  RowBox[{
+   RowBox[{"Manipulate", "[", 
+    RowBox[{
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "fixedPoints", ",", "stablePoints", ",", "unstablePoints", ",", 
+         "plotLabel"}], "}"}], ",", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Dynamically", " ", "determine", " ", "the", " ", "fixed", " ", 
+         "points", " ", "and", " ", "their", " ", "stability", " ", "based", " ",
+          "on", " ", "r"}], "*)"}], 
+       RowBox[{"(*", 
+        RowBox[{
+         RowBox[{"Fixed", " ", "points", " ", "at", " ", "x"}], "=", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"+", 
+            RowBox[{"/", 
+             RowBox[{"-", 
+              RowBox[{"Sqrt", "[", "r", "]"}]}]}]}], " ", "exist", " ", 
+           "only", " ", "for", " ", "r"}], ">=", "0"}]}], "*)"}], 
+       RowBox[{
+        RowBox[{"fixedPoints", "=", 
+         RowBox[{"Quiet", "@", 
+          RowBox[{"Solve", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"r", "-", 
+              RowBox[{"x", "^", "2"}]}], "==", "0"}], ",", "x", ",", 
+            "Reals"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Stability", " ", "is", " ", "determined", " ", "by", " ", 
+           RowBox[{"f", "'"}], 
+           RowBox[{"(", "x", ")"}]}], "=", 
+          RowBox[{
+           RowBox[{"-", "2"}], "x"}]}], "*)"}], 
+        RowBox[{"stablePoints", "=", 
+         RowBox[{"Select", "[", 
+          RowBox[{"fixedPoints", ",", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"-", "2"}], "*", 
+               RowBox[{"(", 
+                RowBox[{"x", "/.", " ", "#"}], ")"}]}], ")"}], "<", "0"}], 
+            "&"}]}], "]"}]}], ";", 
+        RowBox[{"(*", 
+         RowBox[{
+         "This", " ", "will", " ", "be", " ", "the", " ", "positive", " ", 
+          "root"}], "*)"}], 
+        RowBox[{"unstablePoints", "=", 
+         RowBox[{"Select", "[", 
+          RowBox[{"fixedPoints", ",", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"-", "2"}], "*", 
+               RowBox[{"(", 
+                RowBox[{"x", "/.", " ", "#"}], ")"}]}], ")"}], ">", "0"}], 
+            "&"}]}], "]"}]}], ";", 
+        RowBox[{"(*", 
+         RowBox[{
+         "This", " ", "will", " ", "be", " ", "the", " ", "negative", " ", 
+          "root"}], "*)"}], 
+        RowBox[{"(*", 
+         RowBox[{
+         "Dynamically", " ", "generate", " ", "a", " ", "descriptive", " ", 
+          "plot", " ", "title"}], "*)"}], 
+        RowBox[{"plotLabel", "=", 
+         RowBox[{"Switch", "[", 
+          RowBox[{
+           RowBox[{"Sign", "[", "r", "]"}], ",", "1", ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r > 0: Two Fixed Points Exist (1 Stable, 1 Unstable)\
+\>\"", ",", "Bold", ",", "14"}], "]"}], ",", "0", ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r = 0: One Half-Stable Fixed Point (Bifurcation \
+Point)\>\"", ",", "Bold", ",", "14"}], "]"}], ",", 
+           RowBox[{"-", "1"}], ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r < 0: No Real Fixed Points Exist\>\"", ",", "Bold", 
+             ",", "14"}], "]"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{"Plot", " ", 
+          RowBox[{"x", "'"}], " ", 
+          RowBox[{"vs", ".", "x"}]}], "*)"}], 
+        RowBox[{"Plot", "[", 
+         RowBox[{
+          RowBox[{"r", "-", 
+           RowBox[{"x", "^", "2"}]}], ",", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", 
+            RowBox[{"-", "2.5"}], ",", "2.5"}], "}"}], ",", 
+          RowBox[{"AxesLabel", "->", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<x (Position)\>\"", 
+             ",", "\"\<x' (Rate of Change)\>\""}], "}"}]}], ",", 
+          RowBox[{"PlotLabel", "->", "plotLabel"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+          RowBox[{"GridLines", "->", "Automatic"}], ",", 
+          RowBox[{"ImageSize", "->", "Large"}], ",", 
+          RowBox[{"BaseStyle", "->", "12"}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "2.5"}], ",", "2.5"}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "3"}], ",", "1.5"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"(*", 
+           RowBox[{
+           "Set", " ", "a", " ", "fixed", " ", "plot", " ", "range", " ", 
+            "for", " ", "consistency"}], "*)"}], 
+          RowBox[{"Epilog", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"PointSize", "[", "Large", "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Draw", " ", "stable", " ", "points", " ", "in", " ", "green"}],
+               "*)"}], 
+             RowBox[{"Darker", "[", "Green", "]"}], ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Tooltip", "[", 
+                RowBox[{
+                 RowBox[{"Point", "[", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"x", "/.", " ", "#"}], ",", "0"}], "}"}], "]"}], 
+                 ",", "\"\<Stable Fixed Point\>\""}], "]"}], "&"}], "/@", 
+              "stablePoints"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Draw", " ", "unstable", " ", "points", " ", "in", " ", "red"}],
+               "*)"}], "Red", ",", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Tooltip", "[", 
+                RowBox[{
+                 RowBox[{"Point", "[", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"x", "/.", " ", "#"}], ",", "0"}], "}"}], "]"}], 
+                 ",", "\"\<Unstable Fixed Point\>\""}], "]"}], "&"}], "/@", 
+              "unstablePoints"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Draw", " ", "the", " ", "half"}], "-", 
+                RowBox[{"stable", " ", "point", " ", "at", " ", "r"}]}], "=", 
+               RowBox[{"0", " ", "in", " ", "black"}]}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{"r", "==", "0"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"Black", ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"0", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Half-Stable Fixed Point\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"{", "}"}]}], "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"--", 
+                 RowBox[{"-", "Arrows"}]}], " ", "on", " ", "the", " ", "x"}],
+                "-", 
+               RowBox[{"axis", " ", "to", " ", "indicate", " ", "flow", " ", 
+                RowBox[{
+                 RowBox[{"(", 
+                  RowBox[{"1", "D", " ", "vector", " ", "field"}], ")"}], 
+                 "--"}]}], "-"}], "*)"}], 
+             RowBox[{"Arrowheads", "[", "Medium", "]"}], ",", 
+             RowBox[{"Darker", "[", "Orange", "]"}], ",", 
+             RowBox[{"Which", "[", 
+              RowBox[{
+               RowBox[{"r", ">", "0"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{"Two", " ", "fixed", " ", "points"}], ",", 
+                 RowBox[{"three", " ", "flow", " ", "regions"}]}], "*)"}], 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"-", 
+                    RowBox[{"Sqrt", "[", "r", "]"}]}], "-", "0.1"}], ",", 
+                    "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.2"}], ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}], ",", 
+                 RowBox[{"(*", 
+                  RowBox[{"Corrected", " ", "Arrow", " ", "Direction"}], 
+                  "*)"}], 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"-", 
+                    RowBox[{"Sqrt", "[", "r", "]"}]}], "+", "0.1"}], ",", 
+                    "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"Sqrt", "[", "r", "]"}], "-", "0.1"}], ",", "0"}],
+                     "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' > 0 (flow right)\>\""}], "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"2.2", ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"Sqrt", "[", "r", "]"}], "+", "0.1"}], ",", "0"}],
+                     "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"r", "==", "0"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{"One", " ", "fixed", " ", "point"}], ",", 
+                 RowBox[{"two", " ", "flow", " ", "regions"}]}], "*)"}], 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "0.1"}], ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.2"}], ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"2.2", ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"0.1", ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"r", "<", "0"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{"No", " ", "fixed", " ", "points"}], ",", 
+                 RowBox[{"one", " ", "flow", " ", "region"}]}], "*)"}], 
+               RowBox[{"Tooltip", "[", 
+                RowBox[{
+                 RowBox[{"Arrow", "[", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"2.2", ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.2"}], ",", "0"}], "}"}]}], "}"}], "]"}], 
+                 ",", "\"\<x' < 0 (flow always left)\>\""}], "]"}]}], "]"}]}],
+             "}"}]}]}], "]"}]}]}], "]"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"--", 
+         RowBox[{"-", "Manipulate"}]}], " ", 
+        RowBox[{"Control", "--"}]}], "-"}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"r", ",", "1", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Control Parameter (r):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", 
+       RowBox[{"-", "1"}], ",", "2", ",", "0.01", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+       RowBox[{"ImageSize", "->", "Small"}]}], "}"}], ",", 
+     RowBox[{"ControlPlacement", "->", "Top"}], ",", 
+     RowBox[{"Initialization", ":>", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+        "Print", 
+         "[", "\"\<Drag the slider for 'r' to see the bifurcation.\>\"", 
+         "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+        "Print", "[", "\"\<Observe what happens as 'r' crosses zero.\>\"", 
+         "]"}], ";"}], ")"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.959857550961012*^9, 3.959857550961012*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"4f8d165a-9191-c44c-8ffd-3fc0b5000064"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`r$$ = 1, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`r$$], 1, 
+       Style["Control Parameter (r):", Bold]}, -1, 2, 0.01, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    576., {175.02070880955858`, 180.75264261355466`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`r$$ = 1}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`fixedPoints$, $CellContext`stablePoints$, \
+$CellContext`unstablePoints$, $CellContext`plotLabel$}, \
+$CellContext`fixedPoints$ = Quiet[
+           
+           Solve[$CellContext`r$$ - $CellContext`x^2 == 0, $CellContext`x, 
+            Reals]]; $CellContext`stablePoints$ = 
+         Select[$CellContext`fixedPoints$, (-2) ReplaceAll[$CellContext`x, #] < 
+           0& ]; $CellContext`unstablePoints$ = 
+         Select[$CellContext`fixedPoints$, (-2) ReplaceAll[$CellContext`x, #] > 
+           0& ]; $CellContext`plotLabel$ = Switch[
+           Sign[$CellContext`r$$], 1, 
+           Style[
+           "r > 0: Two Fixed Points Exist (1 Stable, 1 Unstable)", Bold, 14], 
+           0, 
+           Style[
+           "r = 0: One Half-Stable Fixed Point (Bifurcation Point)", Bold, 
+            14], -1, 
+           Style["r < 0: No Real Fixed Points Exist", Bold, 14]]; 
+        Plot[$CellContext`r$$ - $CellContext`x^2, {$CellContext`x, -2.5, 2.5},
+           AxesLabel -> {"x (Position)", "x' (Rate of Change)"}, 
+          PlotLabel -> $CellContext`plotLabel$, PlotStyle -> 
+          Directive[Thick, Blue], GridLines -> Automatic, ImageSize -> Large, 
+          BaseStyle -> 12, PlotRange -> {{-2.5, 2.5}, {-3, 1.5}}, Epilog -> {
+            PointSize[Large], 
+            Darker[Green], 
+            Map[Tooltip[
+              Point[{
+                ReplaceAll[$CellContext`x, #], 0}], 
+              "Stable Fixed Point"]& , $CellContext`stablePoints$], Red, 
+            Map[Tooltip[
+              Point[{
+                ReplaceAll[$CellContext`x, #], 0}], 
+              "Unstable Fixed Point"]& , $CellContext`unstablePoints$], 
+            If[$CellContext`r$$ == 0, {Black, 
+              Tooltip[
+               Point[{0, 0}], "Half-Stable Fixed Point"]}, {}], 
+            Arrowheads[Medium], 
+            Darker[Orange], 
+            Which[$CellContext`r$$ > 0, {
+              Tooltip[
+               Arrow[{{-Sqrt[$CellContext`r$$] - 0.1, 0}, {-2.2, 0}}], 
+               "x' < 0 (flow left)"], 
+              Tooltip[
+               
+               Arrow[{{-Sqrt[$CellContext`r$$] + 0.1, 0}, {
+                 Sqrt[$CellContext`r$$] - 0.1, 0}}], "x' > 0 (flow right)"], 
+              Tooltip[
+               Arrow[{{2.2, 0}, {Sqrt[$CellContext`r$$] + 0.1, 0}}], 
+               "x' < 0 (flow left)"]}, $CellContext`r$$ == 0, {
+              Tooltip[
+               Arrow[{{-0.1, 0}, {-2.2, 0}}], "x' < 0 (flow left)"], 
+              Tooltip[
+               Arrow[{{2.2, 0}, {0.1, 0}}], 
+               "x' < 0 (flow left)"]}, $CellContext`r$$ < 0, 
+             Tooltip[
+              Arrow[{{2.2, 0}, {-2.2, 0}}], "x' < 0 (flow always left)"]]}]], 
+      "Specifications" :> {{{$CellContext`r$$, 1, 
+          Style["Control Parameter (r):", Bold]}, -1, 2, 0.01, Appearance -> 
+         "Labeled", ImageSize -> Small}}, 
+      "Options" :> {ControlPlacement -> Top}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      623.0999999999999, {216.11992752876674`, 221.8518613327628}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>((
+      Print["Drag the slider for 'r' to see the bifurcation."]; 
+      Print["Observe what happens as 'r' crosses zero."]; Null); 
+     Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9598575558909283`*^9},
+ CellLabel->"Out[6]=",ExpressionUUID->"6b82fbde-4f0f-184b-93fc-e0060c999d7a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Drag the slider for 'r' to see the bifurcation.\"\>"], \
+"Print",
+ CellChangeTimes->{3.959857555895891*^9},
+ CellLabel->"",ExpressionUUID->"11e1226c-8d46-5b41-9991-754d1162c030"],
+
+Cell[BoxData["\<\"Observe what happens as 'r' crosses zero.\"\>"], "Print",
+ CellChangeTimes->{3.959857555895891*^9},
+ CellLabel->"",ExpressionUUID->"33869fd1-9d28-0f49-8716-3a751f9a9fa1"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", 
+     "Demonstrating", " ", "a", " ", "Saddle"}], "-", 
+    RowBox[{"Node", " ", "Bifurcation"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Equation", ":", 
+     RowBox[{"x", "'"}]}], "=", 
+    RowBox[{"r", "-", "x", "-", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", "x"}], "]"}]}]}], "*)"}], 
+  RowBox[{
+   RowBox[{"Manipulate", "[", 
+    RowBox[{
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "f", ",", "plotLabel", ",", "fixedPoints", ",", "stablePoint", ",", 
+         "unstablePoint", ",", "foundStable", ",", "foundUnstable"}], "}"}], ",", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Define", " ", "the", " ", "function", " ", "for", " ", "the", " ", 
+         "rate", " ", "of", " ", "change"}], "*)"}], 
+       RowBox[{
+        RowBox[{
+         RowBox[{"f", "[", "x_", "]"}], ":=", 
+         RowBox[{"r", "-", "x", "-", 
+          RowBox[{"Exp", "[", 
+           RowBox[{"-", "x"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Dynamically", " ", "determine", " ", "the", " ", "fixed", " ", 
+          "points", " ", "and", " ", "their", " ", "stability", " ", "based", 
+          " ", "on", " ", "r"}], "*)"}], 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{
+          "There", " ", "is", " ", "no", " ", "algebraic", " ", "solution"}], 
+          ",", 
+          RowBox[{
+          "so", " ", "we", " ", "must", " ", "use", " ", "numerical", " ", 
+           "root", " ", "finding"}]}], "*)"}], 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"r", ">=", "1"}], ",", 
+          RowBox[{"(*", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"For", " ", "r"}], ">", "1"}], ",", 
+            RowBox[{
+             RowBox[{"we", " ", "expect", " ", "two", " ", 
+              RowBox[{"roots", ".", "For"}], " ", "r"}], "=", "1"}], ",", 
+            RowBox[{
+             RowBox[{"one", " ", "root", " ", "at", " ", "x"}], "=", "0"}]}], 
+           "*)"}], 
+          RowBox[{"(*", 
+           RowBox[{"Find", " ", "the", " ", "unstable", " ", "root", " ", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"left", " ", "side"}], ",", 
+              RowBox[{
+               RowBox[{"where", " ", "x"}], "<", "0"}]}], ")"}]}], "*)"}], 
+          RowBox[{
+           RowBox[{"unstablePoint", "=", 
+            RowBox[{"Quiet", "@", 
+             RowBox[{"Check", "[", 
+              RowBox[{
+               RowBox[{"x", "/.", " ", 
+                RowBox[{"FindRoot", "[", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"f", "[", "x", "]"}], "==", "0"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"x", ",", 
+                    RowBox[{"-", "1"}]}], "}"}]}], "]"}]}], ",", "Null"}], 
+              "]"}]}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"(*", 
+            RowBox[{"Find", " ", "the", " ", "stable", " ", "root", " ", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"right", " ", "side"}], ",", 
+               RowBox[{
+                RowBox[{"where", " ", "x"}], ">", "0"}]}], ")"}]}], "*)"}], 
+           RowBox[{"stablePoint", "=", 
+            RowBox[{"Quiet", "@", 
+             RowBox[{"Check", "[", 
+              RowBox[{
+               RowBox[{"x", "/.", " ", 
+                RowBox[{"FindRoot", "[", 
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"f", "[", "x", "]"}], "==", "0"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"x", ",", "1"}], "}"}]}], "]"}]}], ",", "Null"}], 
+              "]"}]}]}], ";"}], ",", 
+          RowBox[{"(*", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"For", " ", "r"}], "<", "1"}], ",", 
+            RowBox[{
+            "there", " ", "are", " ", "no", " ", "real", " ", "roots"}]}], 
+           "*)"}], 
+          RowBox[{
+           RowBox[{"unstablePoint", "=", "Null"}], ";", "\[IndentingNewLine]", 
+           RowBox[{"stablePoint", "=", "Null"}], ";"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Check", " ", "if", " ", "points", " ", "were", " ", "successfully", 
+          " ", "found"}], "*)"}], 
+        RowBox[{"foundStable", "=", 
+         RowBox[{"NumericQ", "[", "stablePoint", "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"foundUnstable", "=", 
+         RowBox[{"NumericQ", "[", "unstablePoint", "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Dynamically", " ", "generate", " ", "a", " ", "descriptive", " ", 
+          "plot", " ", "title"}], "*)"}], 
+        RowBox[{"plotLabel", "=", 
+         RowBox[{"If", "[", 
+          RowBox[{
+           RowBox[{"r", ">", "1"}], ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r > 1: Two Fixed Points Exist (1 Stable, 1 Unstable)\
+\>\"", ",", "Bold", ",", "14"}], "]"}], ",", 
+           RowBox[{"If", "[", 
+            RowBox[{
+             RowBox[{"r", "==", "1"}], ",", 
+             RowBox[{"Style", "[", 
+              
+              RowBox[{"\"\<r = 1: One Half-Stable Fixed Point (Bifurcation \
+Point)\>\"", ",", "Bold", ",", "14"}], "]"}], ",", 
+             RowBox[{"Style", "[", 
+              
+              RowBox[{"\"\<r < 1: No Real Fixed Points Exist\>\"", ",", 
+               "Bold", ",", "14"}], "]"}]}], "]"}]}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{"Plot", " ", 
+          RowBox[{"x", "'"}], " ", 
+          RowBox[{"vs", ".", "x"}]}], "*)"}], 
+        RowBox[{"Plot", "[", 
+         RowBox[{
+          RowBox[{"f", "[", "x", "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", 
+            RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+          RowBox[{"AxesLabel", "->", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<x (Position)\>\"", 
+             ",", "\"\<x' (Rate of Change)\>\""}], "}"}]}], ",", 
+          RowBox[{"PlotLabel", "->", "plotLabel"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+          RowBox[{"GridLines", "->", "Automatic"}], ",", 
+          RowBox[{"ImageSize", "->", "Large"}], ",", 
+          RowBox[{"BaseStyle", "->", "12"}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1.5"}], ",", "1.5"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"(*", 
+           RowBox[{
+           "Set", " ", "a", " ", "fixed", " ", "plot", " ", "range", " ", 
+            "for", " ", "consistency"}], "*)"}], 
+          RowBox[{"Epilog", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"PointSize", "[", "Large", "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Draw", " ", "stable", " ", "point", " ", "in", " ", "green", " ",
+                "if", " ", "found"}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{"foundStable", ",", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Darker", "[", "Green", "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"stablePoint", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Stable Fixed Point\>\""}], "]"}]}], "}"}]}], 
+              "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Draw", " ", "unstable", " ", "point", " ", "in", " ", "red", " ",
+                "if", " ", "found"}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{"foundUnstable", ",", 
+               RowBox[{"{", 
+                RowBox[{"Red", ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"unstablePoint", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Unstable Fixed Point\>\""}], "]"}]}], "}"}]}], 
+              "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"Draw", " ", "the", " ", "half"}], "-", 
+                RowBox[{"stable", " ", "point", " ", "at", " ", "r"}]}], "=", 
+               RowBox[{"1", " ", "in", " ", "black"}]}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{"r", "==", "1"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"Black", ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"0", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Half-Stable Fixed Point\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"{", "}"}]}], "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"--", 
+                 RowBox[{"-", "Arrows"}]}], " ", "on", " ", "the", " ", "x"}],
+                "-", 
+               RowBox[{"axis", " ", "to", " ", "indicate", " ", "flow", " ", 
+                RowBox[{
+                 RowBox[{"(", 
+                  RowBox[{"1", "D", " ", "vector", " ", "field"}], ")"}], 
+                 "--"}]}], "-"}], "*)"}], 
+             RowBox[{"Arrowheads", "[", "Medium", "]"}], ",", 
+             RowBox[{"Darker", "[", "Orange", "]"}], ",", 
+             RowBox[{"Which", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"r", ">", "1"}], "&&", "foundStable", "&&", 
+                "foundUnstable"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{"Two", " ", "fixed", " ", "points"}], "*)"}], 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"unstablePoint", "-", "0.1"}], ",", "0"}], "}"}], 
+                    ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.8"}], ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"unstablePoint", "+", "0.1"}], ",", "0"}], "}"}], 
+                    ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"stablePoint", "-", "0.1"}], ",", "0"}], "}"}]}], 
+                    "}"}], "]"}], ",", "\"\<x' > 0 (flow right)\>\""}], "]"}],
+                  ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"stablePoint", "+", "0.1"}], ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"2.8", ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"r", "==", "1"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{
+                 RowBox[{
+                 "One", " ", "fixed", " ", "point", " ", "at", " ", "x"}], "=",
+                  "0"}], "*)"}], 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "0.1"}], ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.8"}], ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Arrow", "[", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"0.1", ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"2.8", ",", "0"}], "}"}]}], "}"}], "]"}], 
+                   ",", "\"\<x' < 0 (flow left)\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"r", "<", "1"}], ",", 
+               RowBox[{"(*", 
+                RowBox[{"No", " ", "fixed", " ", "points"}], "*)"}], 
+               RowBox[{"Tooltip", "[", 
+                RowBox[{
+                 RowBox[{"Arrow", "[", 
+                  RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"2.8", ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "2.8"}], ",", "0"}], "}"}]}], "}"}], "]"}], 
+                 ",", "\"\<x' < 0 (flow always left)\>\""}], "]"}]}], "]"}]}],
+             "}"}]}]}], "]"}]}]}], "]"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"--", 
+         RowBox[{"-", "Manipulate"}]}], " ", 
+        RowBox[{"Control", "--"}]}], "-"}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"r", ",", "2", ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Control Parameter (r):\>\"", ",", "Bold"}], "]"}]}], 
+        "}"}], ",", "0", ",", "2.5", ",", "0.01", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+       RowBox[{"ImageSize", "->", "Small"}]}], "}"}], ",", 
+     RowBox[{"ControlPlacement", "->", "Top"}], ",", 
+     RowBox[{"Initialization", ":>", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+        "Print", 
+         "[", "\"\<Drag the slider for 'r' to see the bifurcation.\>\"", 
+         "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+        "Print", "[", "\"\<The critical bifurcation occurs at r = 1.\>\"", 
+         "]"}], ";"}], ")"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9598578098058167`*^9, 3.9598578098058167`*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"23f82499-219f-ba4d-a2f6-f1b7d9ac5938"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`r$$ = 1, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`r$$], 2, 
+       Style["Control Parameter (r):", Bold]}, 0, 2.5, 0.01, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    576., {172.975483051215, 178.70741685521108`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`r$$ = 2}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`f$, $CellContext`plotLabel$, \
+$CellContext`fixedPoints$, $CellContext`stablePoint$, \
+$CellContext`unstablePoint$, $CellContext`foundStable$, \
+$CellContext`foundUnstable$}, $CellContext`f$[
+           Pattern[$CellContext`x$, 
+            Blank[]]] := $CellContext`r$$ - $CellContext`x$ - 
+          Exp[-$CellContext`x$]; 
+        If[$CellContext`r$$ >= 1, $CellContext`unstablePoint$ = Quiet[
+             Check[
+              ReplaceAll[$CellContext`x, 
+               
+               FindRoot[$CellContext`f$[$CellContext`x] == 
+                0, {$CellContext`x, -1}]], Null]]; $CellContext`stablePoint$ = 
+           Quiet[
+             Check[
+              ReplaceAll[$CellContext`x, 
+               
+               FindRoot[$CellContext`f$[$CellContext`x] == 
+                0, {$CellContext`x, 1}]], Null]]; 
+          Null, $CellContext`unstablePoint$ = Null; $CellContext`stablePoint$ = 
+           Null; Null]; $CellContext`foundStable$ = 
+         NumericQ[$CellContext`stablePoint$]; $CellContext`foundUnstable$ = 
+         NumericQ[$CellContext`unstablePoint$]; $CellContext`plotLabel$ = 
+         If[$CellContext`r$$ > 1, 
+           Style[
+           "r > 1: Two Fixed Points Exist (1 Stable, 1 Unstable)", Bold, 14], 
+           If[$CellContext`r$$ == 1, 
+            Style[
+            "r = 1: One Half-Stable Fixed Point (Bifurcation Point)", Bold, 
+             14], 
+            Style["r < 1: No Real Fixed Points Exist", Bold, 14]]]; Plot[
+          $CellContext`f$[$CellContext`x], {$CellContext`x, -3, 3}, 
+          AxesLabel -> {"x (Position)", "x' (Rate of Change)"}, 
+          PlotLabel -> $CellContext`plotLabel$, PlotStyle -> 
+          Directive[Thick, Blue], GridLines -> Automatic, ImageSize -> Large, 
+          BaseStyle -> 12, PlotRange -> {{-3, 3}, {-1.5, 1.5}}, Epilog -> {
+            PointSize[Large], 
+            If[$CellContext`foundStable$, {
+              Darker[Green], 
+              Tooltip[
+               Point[{$CellContext`stablePoint$, 0}], "Stable Fixed Point"]}], 
+            If[$CellContext`foundUnstable$, {Red, 
+              Tooltip[
+               Point[{$CellContext`unstablePoint$, 0}], 
+               "Unstable Fixed Point"]}], 
+            If[$CellContext`r$$ == 1, {Black, 
+              Tooltip[
+               Point[{0, 0}], "Half-Stable Fixed Point"]}, {}], 
+            Arrowheads[Medium], 
+            Darker[Orange], 
+            Which[
+             
+             And[$CellContext`r$$ > 
+              1, $CellContext`foundStable$, $CellContext`foundUnstable$], {
+              Tooltip[
+               Arrow[{{$CellContext`unstablePoint$ - 0.1, 0}, {-2.8, 0}}], 
+               "x' < 0 (flow left)"], 
+              Tooltip[
+               
+               Arrow[{{$CellContext`unstablePoint$ + 0.1, 
+                  0}, {$CellContext`stablePoint$ - 0.1, 0}}], 
+               "x' > 0 (flow right)"], 
+              Tooltip[
+               Arrow[{{$CellContext`stablePoint$ + 0.1, 0}, {2.8, 0}}], 
+               "x' < 0 (flow left)"]}, $CellContext`r$$ == 1, {
+              Tooltip[
+               Arrow[{{-0.1, 0}, {-2.8, 0}}], "x' < 0 (flow left)"], 
+              Tooltip[
+               Arrow[{{0.1, 0}, {2.8, 0}}], 
+               "x' < 0 (flow left)"]}, $CellContext`r$$ < 1, 
+             Tooltip[
+              Arrow[{{2.8, 0}, {-2.8, 0}}], "x' < 0 (flow always left)"]]}]], 
+      "Specifications" :> {{{$CellContext`r$$, 2, 
+          Style["Control Parameter (r):", Bold]}, 0, 2.5, 0.01, Appearance -> 
+         "Labeled", ImageSize -> Small}}, 
+      "Options" :> {ControlPlacement -> Top}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      623.0999999999999, {214.07470177042316`, 219.80663557441923`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>((
+      Print["Drag the slider for 'r' to see the bifurcation."]; 
+      Print["The critical bifurcation occurs at r = 1."]; Null); 
+     Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{{3.9598578153256836`*^9, 3.959857831269022*^9}},
+ CellLabel->"Out[7]=",ExpressionUUID->"ec1fcb34-26e9-fb4f-8f62-277cf52d14e7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Drag the slider for 'r' to see the bifurcation.\"\>"], \
+"Print",
+ CellChangeTimes->{3.959857815333233*^9},
+ CellLabel->"",ExpressionUUID->"0a03005f-a823-9e49-be19-83bc8ccc4e6f"],
+
+Cell[BoxData["\<\"The critical bifurcation occurs at r = 1.\"\>"], "Print",
+ CellChangeTimes->{3.959857815333233*^9},
+ CellLabel->"",ExpressionUUID->"a63cdfa3-4f19-5144-b39c-0a7e43196843"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+  "The", " ", "notebook", " ", "you", " ", "provided", " ", "is", " ", 
+   "focused", " ", "on", " ", "demonstrating", " ", "and", " ", "visualizing",
+    " ", "different", " ", "types", " ", "of", " ", "bifurcations"}], ",", 
+  RowBox[{
+   RowBox[{"particularly", " ", "saddle"}], "-", 
+   RowBox[{"node", " ", "bifurcations"}]}], ",", 
+  RowBox[{
+   RowBox[{"using", " ", "interactive", " ", "and", " ", "static", " ", 
+    RowBox[{"plots", ".", 
+     RowBox[{"Here", "'"}]}], "s", " ", "a", " ", "breakdown", " ", "of", " ",
+     "the", " ", 
+    RowBox[{"content", ":", 
+     RowBox[{
+      RowBox[{"1.", "**", "Saddle"}], "-", 
+      RowBox[{"Node", " ", "Bifurcation", " ", 
+       RowBox[{"Demonstration", "**"}]}]}], ":", "\[IndentingNewLine]", 
+     RowBox[{"*", " ", 
+      RowBox[{"**", "Equation", "**"}]}], ":", 
+     RowBox[{"$$x", "'"}]}]}], "=", 
+   RowBox[{"r", "+", 
+    RowBox[{
+     RowBox[{"x", "^", "2"}], "$$"}]}]}]}], "\n", 
+ RowBox[{"   ", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"*", " ", 
+     RowBox[{"**", "Manipulate", "**"}]}], ":", 
+    RowBox[{
+    "This", " ", "interactive", " ", "plot", " ", "demonstrates", " ", "how", 
+     " ", "the", " ", 
+     RowBox[{"system", "'"}], "s", " ", "dynamics", " ", "change", " ", "as", 
+     " ", "the", " ", "parameter", " ", "$$r$$", " ", 
+     RowBox[{"varies", ".", "It"}], " ", "shows", " ", "the", " ", "fixed", " ",
+      "points"}]}], ",", 
+   RowBox[{"their", " ", "stability"}], ",", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"and", " ", "the", " ", "flow", " ", "of", " ", "the", " ", 
+      RowBox[{"system", "."}], "\[IndentingNewLine]", "*", " ", 
+      RowBox[{"**", "Key"}], " ", 
+      RowBox[{"Features", "**"}]}], ":", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+      "*", "Dynamically", " ", "determines", " ", "and", " ", "displays", " ",
+        "the", " ", "stable", " ", "and", " ", "unstable", " ", "fixed", " ", 
+       "points", " ", "based", " ", "on", " ", "the", " ", "value", " ", "of",
+        " ", 
+       RowBox[{"$$r$$", "."}], "\[IndentingNewLine]", "*", "Provides", " ", 
+       "a", " ", "descriptive", " ", "plot", " ", "label", " ", "explaining", 
+       " ", "the", " ", "nature", " ", "of", " ", "fixed", " ", "points", " ",
+        "for", " ", "different", " ", "$$r$$", " ", 
+       RowBox[{"values", "."}], "\[IndentingNewLine]", "*", "Uses", " ", 
+       "arrows", " ", "to", " ", "indicate", " ", "the", " ", "flow", " ", 
+       "direction", " ", "on", " ", "the", " ", "x"}], "-", 
+      RowBox[{
+       RowBox[{"axis", ".", 
+        RowBox[{"2.", "**", "Bifurcation"}]}], " ", 
+       RowBox[{"Diagrams", "**"}]}]}], ":", "\[IndentingNewLine]", 
+     RowBox[{"*", "Plot", " ", "for", " ", 
+      RowBox[{"$$x", "'"}]}]}], "=", 
+    RowBox[{"r", "+", 
+     RowBox[{
+      RowBox[{"x", "^", "2"}], 
+      RowBox[{"$$", ":", "\[IndentingNewLine]", 
+       RowBox[{
+       "*", "Visualizes", " ", "the", " ", "location", " ", "of", " ", 
+        "fixed", " ", "points", " ", "against", " ", "the", " ", "parameter", 
+        " ", 
+        RowBox[{"$$r$$", "."}], "\[IndentingNewLine]", "*", "Annotates", " ", 
+        "regions", " ", "where", " ", "there", " ", "are", " ", "no", " ", 
+        "fixed", " ", "points", " ", "or", " ", "two", " ", "fixed", " ", 
+        "points"}]}]}]}]}], ",", 
+   RowBox[{
+    RowBox[{"depicting", " ", "stable", " ", "and", " ", "unstable", " ", 
+     RowBox[{"branches", "."}], "\[IndentingNewLine]", "*", " ", 
+     RowBox[{"**", "Plot"}], " ", "with", " ", "Inverted", " ", 
+     RowBox[{"Axes", "**"}]}], " ", ":", "\[IndentingNewLine]", 
+    RowBox[{
+    "*", "Displays", " ", "the", " ", "bifurcation", " ", "diagram", " ", 
+     "with", " ", "the", " ", "conventional", " ", "axes", " ", "format", " ",
+      "for", " ", "bifurcation", " ", "diagrams"}]}], ",", 
+   RowBox[{
+    RowBox[{
+    "showing", " ", "stable", " ", "and", " ", "unstable", " ", "branches", " ",
+      "for", " ", 
+     RowBox[{"$$x", "'"}]}], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"r", "+", 
+       RowBox[{
+        RowBox[{"x", "^", "2"}], 
+        RowBox[{"$$", ".", 
+         RowBox[{"3.", "**", "Alternative"}]}], " ", 
+        RowBox[{"System", "**"}]}]}], ":", "\[IndentingNewLine]", 
+      RowBox[{"*", " ", 
+       RowBox[{"**", "Equation", "**"}]}], ":", 
+      RowBox[{"$$x", "'"}]}], "=", 
+     RowBox[{"r", "-", 
+      RowBox[{
+       RowBox[{"x", "^", "2"}], "$$"}]}]}]}]}]}], "\n", 
+ RowBox[{"   ", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"*", "Plot", " ", "for", " ", 
+     RowBox[{"$$x", "'"}]}], "=", 
+    RowBox[{"r", "-", 
+     RowBox[{
+      RowBox[{"x", "^", "2"}], 
+      RowBox[{"$$", ":", "\[IndentingNewLine]", 
+       RowBox[{
+       "*", "Similar", " ", "to", " ", "the", " ", "previous", " ", 
+        "bifurcation", " ", "diagrams", " ", "but", " ", "for", " ", "a", " ",
+         "modified", " ", "equation"}]}]}]}]}], ",", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"showing", " ", "stable", " ", "and", " ", "unstable", " ", 
+       RowBox[{"branches", ".", 
+        RowBox[{"4.", "**", "Non"}]}]}], "-", 
+      RowBox[{"Polynomial", " ", 
+       RowBox[{"System", "**"}]}]}], ":", "\[IndentingNewLine]", 
+     RowBox[{"*", " ", 
+      RowBox[{"**", "Equation", "**"}]}], ":", 
+     RowBox[{"$$x", "'"}]}], "=", 
+    RowBox[{"r", "-", "x", "-", " ", 
+     RowBox[{
+      RowBox[{"\\", "exp"}], 
+      RowBox[{"(", 
+       RowBox[{"-", "x"}], ")"}], "$$"}]}]}]}]}], "\n", 
+ RowBox[{"   ", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"*", " ", 
+      RowBox[{"**", "Manipulate", "**"}]}], ":", 
+     RowBox[{
+     "Demonstrates", " ", "the", " ", "bifurcation", " ", "behavior", " ", 
+      "of", " ", "this", " ", "more", " ", "complex", " ", 
+      RowBox[{"system", "."}], "\[IndentingNewLine]", "*", " ", 
+      RowBox[{"**", "Key"}], " ", 
+      RowBox[{"Features", "**"}]}], ":", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"*", "Uses", " ", "numerical", " ", "root"}], "-", 
+      RowBox[{
+      "finding", " ", "to", " ", "determine", " ", "fixed", " ", "points", " ",
+        "as", " ", "there", " ", "is", " ", "no", " ", "algebraic", " ", 
+       RowBox[{"solution", "."}], "\[IndentingNewLine]", "*", "Highlights", " ",
+        "the", " ", "critical", " ", "bifurcation", " ", "at", " ", 
+       "$$r"}]}]}], "=", 
+    RowBox[{"1", 
+     RowBox[{"$$", ".", "Throughout"}], " ", "the", " ", "notebook"}]}], ",", 
+   RowBox[{"the", " ", "use", " ", "of", " ", 
+    RowBox[{"interactive", "[", "Manipulate", "]"}], 
+    RowBox[{"(", 
+     RowBox[{"paclet", ":", 
+      RowBox[{"ref", "/", "Manipulate"}]}], ")"}], " ", "functions", " ", 
+    "allows", " ", "users", " ", "to", " ", "explore", " ", "how", " ", "the",
+     " ", "behavior", " ", "of", " ", "these", " ", "systems", " ", "changes",
+     " ", "dynamically", " ", "with", " ", "the", " ", "parameter", " ", 
+    RowBox[{"$$r$$", ".", "The"}], " ", "static", " ", "plots", " ", 
+    "provide", " ", "clear", " ", "bifurcation", " ", "diagrams", " ", 
+    "showing", " ", "the", " ", "regions", " ", "of", " ", "stability", " ", 
+    "and", " ", 
+    RowBox[{"instability", ".", "This"}], " ", "notebook", " ", "is", " ", 
+    "an", " ", "educational", " ", "tool", " ", "for", " ", "understanding", " ",
+     "bifurcations", " ", "in", " ", "dynamical", " ", 
+    RowBox[{"systems", "."}]}]}]}]}], "Input",
+ CellChangeTimes->{{3.9605384467173176`*^9, 
+  3.9605384467173176`*^9}},ExpressionUUID->"94121bcc-1a1a-fd45-a46e-\
+36d71b564f82"]
+},
+WindowSize->{799.5, 624.75},
+WindowMargins->{{Automatic, 33}, {26.25, Automatic}},
+FrontEndVersion->"14.2 for Microsoft Windows (64-bit) (March 14, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"99251f2f-7ae0-224a-9a5c-e0aa0dafdb8e"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 12543, 309, 713, "Input",ExpressionUUID->"5932d74b-9490-e847-a794-1bafdbfbb4a0"],
+Cell[13122, 333, 4945, 101, 482, "Output",ExpressionUUID->"6fec0764-69e9-6449-b5e9-4c39a6d0c5df"],
+Cell[CellGroupData[{
+Cell[18092, 438, 198, 3, 22, "Print",ExpressionUUID->"cba5edc8-a6be-e447-bc33-b1c8a498614f"],
+Cell[18293, 443, 190, 2, 22, "Print",ExpressionUUID->"b362d575-bf97-8a4e-b360-33d970c5135f"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18532, 451, 6478, 168, 446, "Input",ExpressionUUID->"5b1a081a-662b-d541-89c7-2977ce920a15"],
+Cell[25013, 621, 25541, 504, 325, "Output",ExpressionUUID->"4ebd6112-3488-8d4d-976d-0bfeedf6234f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[50591, 1130, 5865, 150, 408, "Input",ExpressionUUID->"56cfc658-a3d9-1940-a901-de89b2651a6b"],
+Cell[56459, 1282, 28064, 572, 331, "Output",ExpressionUUID->"ca19d15e-3e32-c943-ae4c-c1c5f1c09631"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[84560, 1859, 5783, 146, 427, "Input",ExpressionUUID->"8b5484bf-3850-ae4c-9e22-a75f2d44311e"],
+Cell[90346, 2007, 27436, 559, 300, "Output",ExpressionUUID->"37d943bd-de9f-9844-bbd8-03287b24bb01"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[117819, 2571, 13459, 336, 789, "Input",ExpressionUUID->"4f8d165a-9191-c44c-8ffd-3fc0b5000064"],
+Cell[131281, 2909, 4851, 99, 454, "Output",ExpressionUUID->"6b82fbde-4f0f-184b-93fc-e0060c999d7a"],
+Cell[CellGroupData[{
+Cell[136157, 3012, 196, 3, 22, "Print",ExpressionUUID->"11e1226c-8d46-5b41-9991-754d1162c030"],
+Cell[136356, 3017, 188, 2, 22, "Print",ExpressionUUID->"33869fd1-9d28-0f49-8716-3a751f9a9fa1"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[136593, 3025, 14900, 365, 884, "Input",ExpressionUUID->"23f82499-219f-ba4d-a2f6-f1b7d9ac5938"],
+Cell[151496, 3392, 5569, 115, 450, "Output",ExpressionUUID->"ec1fcb34-26e9-fb4f-8f62-277cf52d14e7"],
+Cell[CellGroupData[{
+Cell[157090, 3511, 196, 3, 22, "Print",ExpressionUUID->"0a03005f-a823-9e49-be19-83bc8ccc4e6f"],
+Cell[157289, 3516, 188, 2, 22, "Print",ExpressionUUID->"a63cdfa3-4f19-5144-b39c-0a7e43196843"]
+}, Open  ]]
+}, Open  ]],
+Cell[157504, 3522, 7539, 172, 656, "Input",ExpressionUUID->"94121bcc-1a1a-fd45-a46e-36d71b564f82"]
+}
+]
+*)
+

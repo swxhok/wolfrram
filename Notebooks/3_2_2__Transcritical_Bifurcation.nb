@@ -1,0 +1,666 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     27709,        658]
+NotebookOptionsPosition[     26895,        636]
+NotebookOutlinePosition[     27299,        652]
+CellTagsIndexPosition[     27256,        649]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Wolfram", " ", "Mathematica", " ", "Code", " ", "for", " ", 
+    "Demonstrating", " ", "a", " ", "Transcritical", " ", "Bifurcation"}], 
+   "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Equation", ":", 
+     RowBox[{"x", "'"}]}], "=", 
+    RowBox[{
+     RowBox[{"r", "*", 
+      RowBox[{"Log", "[", "x", "]"}]}], "+", "x", "-", "1"}]}], "*)"}], 
+  RowBox[{
+   RowBox[{"Manipulate", "[", 
+    RowBox[{
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "f", ",", "fprime", ",", "plotLabel", ",", "fpOne", ",", "fpOther", ",",
+          "stabilityOne", ",", "stabilityOther", ",", "foundOther"}], "}"}], ",", 
+       RowBox[{"(*", 
+        RowBox[{
+        "Define", " ", "the", " ", "function", " ", "for", " ", "the", " ", 
+         "rate", " ", "of", " ", "change", " ", "and", " ", "its", " ", 
+         "derivative"}], "*)"}], 
+       RowBox[{
+        RowBox[{
+         RowBox[{"f", "[", "x_", "]"}], ":=", 
+         RowBox[{
+          RowBox[{"r", "*", 
+           RowBox[{"Log", "[", "x", "]"}]}], "+", "x", "-", "1"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"fprime", "[", "x_", "]"}], ":=", 
+         RowBox[{
+          RowBox[{"r", "/", "x"}], "+", "1"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{
+          "One", " ", "fixed", " ", "point", " ", "is", " ", "always", " ", 
+           "at", " ", "x"}], "=", "1"}], "*)"}], 
+        RowBox[{"fpOne", "=", "1"}], ";", "\[IndentingNewLine]", 
+        RowBox[{"stabilityOne", "=", 
+         RowBox[{"Sign", "[", 
+          RowBox[{"fprime", "[", "fpOne", "]"}], "]"}]}], ";", 
+        RowBox[{"(*", 
+         RowBox[{"This", " ", "is", " ", 
+          RowBox[{"Sign", "[", 
+           RowBox[{"r", "+", "1"}], "]"}]}], "*)"}], 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{
+          "Find", " ", "the", " ", "other", " ", "fixed", " ", "point", " ", 
+           RowBox[{"numerically", ".", "It"}], " ", "collides", " ", "with", " ",
+            "x"}], "=", 
+          RowBox[{
+           RowBox[{"1", " ", "at", " ", "r"}], "=", 
+           RowBox[{"-", "1"}]}]}], "*)"}], 
+        RowBox[{"(*", 
+         RowBox[{
+         "We", " ", "use", " ", "Quiet", " ", "and", " ", "Check", " ", "to", 
+          " ", "handle", " ", "cases", " ", "where", " ", "FindRoot", " ", 
+          RowBox[{"doesn", "'"}], "t", " ", "find", " ", "a", " ", 
+          "solution"}], "*)"}], 
+        RowBox[{"fpOther", "=", 
+         RowBox[{"Quiet", "@", 
+          RowBox[{"Check", "[", 
+           RowBox[{
+            RowBox[{"x", "/.", " ", 
+             RowBox[{"FindRoot", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"f", "[", "x", "]"}], "==", "0"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"x", ",", "0.1", ",", "0.001", ",", "5"}], "}"}]}], 
+              "]"}]}], ",", "Null"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"foundOther", "=", 
+         RowBox[{
+          RowBox[{"NumericQ", "[", "fpOther", "]"}], "&&", 
+          RowBox[{
+           RowBox[{"Chop", "[", 
+            RowBox[{"fpOther", "-", "fpOne"}], "]"}], "!=", "0"}]}]}], ";", 
+        RowBox[{"(*", 
+         RowBox[{"Ensure", " ", 
+          RowBox[{"it", "'"}], "s", " ", "a", " ", "distinct", " ", "point"}],
+          "*)"}], 
+        RowBox[{"If", "[", 
+         RowBox[{"foundOther", ",", 
+          RowBox[{"stabilityOther", "=", 
+           RowBox[{"Sign", "[", 
+            RowBox[{"fprime", "[", "fpOther", "]"}], "]"}]}], ",", 
+          RowBox[{
+           RowBox[{"stabilityOther", "=", "Null"}], ";"}]}], "]"}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+         "Dynamically", " ", "generate", " ", "a", " ", "descriptive", " ", 
+          "plot", " ", "title"}], "*)"}], 
+        RowBox[{"plotLabel", "=", 
+         RowBox[{"Switch", "[", 
+          RowBox[{
+           RowBox[{"Sign", "[", 
+            RowBox[{"r", "+", "1"}], "]"}], ",", "1", ",", 
+           RowBox[{"Style", "[", 
+            RowBox[{
+             RowBox[{"\"\<r > -1: Stable point at x=\>\"", "<>", 
+              RowBox[{"ToString", "[", 
+               RowBox[{"NumberForm", "[", 
+                RowBox[{"fpOther", ",", 
+                 RowBox[{"{", 
+                  RowBox[{"1", ",", "2"}], "}"}]}], "]"}], "]"}], 
+              "<>", "\"\<, Unstable at x=1\>\""}], ",", "Bold", ",", "14"}], 
+            "]"}], ",", "0", ",", 
+           RowBox[{"Style", "[", 
+            
+            RowBox[{"\"\<r = -1: One Half-Stable Fixed Point (Bifurcation \
+Point)\>\"", ",", "Bold", ",", "14"}], "]"}], ",", 
+           RowBox[{"-", "1"}], ",", 
+           RowBox[{"Style", "[", 
+            RowBox[{
+             RowBox[{"\"\<r < -1: Stable point at x=1, Unstable at x=\>\"", "<>", 
+              RowBox[{"ToString", "[", 
+               RowBox[{"NumberForm", "[", 
+                RowBox[{"fpOther", ",", 
+                 RowBox[{"{", 
+                  RowBox[{"1", ",", "2"}], "}"}]}], "]"}], "]"}]}], ",", 
+             "Bold", ",", "14"}], "]"}]}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{"Plot", " ", 
+          RowBox[{"x", "'"}], " ", 
+          RowBox[{"vs", ".", "x"}]}], "*)"}], 
+        RowBox[{"Plot", "[", 
+         RowBox[{
+          RowBox[{"f", "[", "x", "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"x", ",", "0.01", ",", "3"}], "}"}], ",", 
+          RowBox[{"(*", 
+           RowBox[{
+            RowBox[{"x", " ", "must", " ", "be"}], ">", 
+            RowBox[{"0", " ", "for", " ", 
+             RowBox[{"Log", "[", "x", "]"}]}]}], "*)"}], 
+          RowBox[{"AxesLabel", "->", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<x (Position)\>\"", 
+             ",", "\"\<x' (Rate of Change)\>\""}], "}"}]}], ",", 
+          RowBox[{"PlotLabel", "->", "plotLabel"}], ",", 
+          RowBox[{"PlotStyle", "->", 
+           RowBox[{"Directive", "[", 
+            RowBox[{"Thick", ",", "Blue"}], "]"}]}], ",", 
+          RowBox[{"GridLines", "->", "Automatic"}], ",", 
+          RowBox[{"ImageSize", "->", "Large"}], ",", 
+          RowBox[{"BaseStyle", "->", "12"}], ",", 
+          RowBox[{"PlotRange", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "0.1"}], ",", "3"}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}]}], "}"}]}], ",", 
+          RowBox[{"Epilog", "->", 
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"PointSize", "[", "Large", "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{
+                "Draw", " ", "fixed", " ", "point", " ", "at", " ", "x"}], "=",
+                 "1"}], ",", 
+               RowBox[{
+               "color", " ", "based", " ", "on", " ", "its", " ", 
+                "stability"}]}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{"stabilityOne", ">", "0"}], ",", 
+               RowBox[{"{", 
+                RowBox[{"Red", ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"fpOne", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Unstable Fixed Point\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"Darker", "[", "Green", "]"}], ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"fpOne", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Stable Fixed Point\>\""}], "]"}]}], "}"}]}], 
+              "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+               "Draw", " ", "the", " ", "other", " ", "fixed", " ", "point", " ",
+                 "if", " ", "it", " ", "exists"}], ",", 
+               RowBox[{
+               "color", " ", "based", " ", "on", " ", "its", " ", 
+                "stability"}]}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{"foundOther", ",", 
+               RowBox[{"If", "[", 
+                RowBox[{
+                 RowBox[{"stabilityOther", ">", "0"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{"Red", ",", 
+                   RowBox[{"Tooltip", "[", 
+                    RowBox[{
+                    RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"fpOther", ",", "0"}], "}"}], "]"}], 
+                    ",", "\"\<Unstable Fixed Point\>\""}], "]"}]}], "}"}], ",", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"Darker", "[", "Green", "]"}], ",", 
+                   RowBox[{"Tooltip", "[", 
+                    RowBox[{
+                    RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"fpOther", ",", "0"}], "}"}], "]"}], 
+                    ",", "\"\<Stable Fixed Point\>\""}], "]"}]}], "}"}]}], 
+                "]"}]}], "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Draw", " ", "bifurcation", " ", "point", " ", "in", " ", 
+               "black"}], "*)"}], 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{"r", "==", 
+                RowBox[{"-", "1"}]}], ",", 
+               RowBox[{"{", 
+                RowBox[{"Black", ",", 
+                 RowBox[{"Tooltip", "[", 
+                  RowBox[{
+                   RowBox[{"Point", "[", 
+                    RowBox[{"{", 
+                    RowBox[{"1", ",", "0"}], "}"}], "]"}], 
+                   ",", "\"\<Bifurcation Point\>\""}], "]"}]}], "}"}], ",", 
+               RowBox[{"{", "}"}]}], "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"--", 
+                 RowBox[{"-", "Arrows"}]}], " ", "on", " ", "the", " ", "x"}],
+                "-", 
+               RowBox[{"axis", " ", "to", " ", "indicate", " ", 
+                RowBox[{"flow", "--"}]}], "-"}], "*)"}], 
+             RowBox[{"Arrowheads", "[", "Medium", "]"}], ",", 
+             RowBox[{"Darker", "[", "Orange", "]"}], ",", 
+             RowBox[{"(*", 
+              RowBox[{
+              "Simplified", " ", "flow", " ", "arrows", " ", "for", " ", 
+               "key", " ", "regions"}], "*)"}], 
+             RowBox[{"Tooltip", "[", 
+              RowBox[{
+               RowBox[{"Arrow", "[", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{"0.1", ",", "0"}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"0.4", ",", "0"}], "}"}]}], "}"}], "]"}], 
+               ",", "\"\<Flow direction\>\""}], "]"}], ",", 
+             RowBox[{"Tooltip", "[", 
+              RowBox[{
+               RowBox[{"Arrow", "[", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{"0.6", ",", "0"}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"0.9", ",", "0"}], "}"}]}], "}"}], "]"}], 
+               ",", "\"\<Flow direction\>\""}], "]"}], ",", 
+             RowBox[{"Tooltip", "[", 
+              RowBox[{
+               RowBox[{"Arrow", "[", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{"1.1", ",", "0"}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"1.5", ",", "0"}], "}"}]}], "}"}], "]"}], 
+               ",", "\"\<Flow direction\>\""}], "]"}], ",", 
+             RowBox[{"Tooltip", "[", 
+              RowBox[{
+               RowBox[{"Arrow", "[", 
+                RowBox[{"{", 
+                 RowBox[{
+                  RowBox[{"{", 
+                   RowBox[{"2", ",", "0"}], "}"}], ",", 
+                  RowBox[{"{", 
+                   RowBox[{"2.5", ",", "0"}], "}"}]}], "}"}], "]"}], 
+               ",", "\"\<Flow direction\>\""}], "]"}]}], "}"}]}]}], "]"}]}]}],
+       "]"}], ",", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"--", 
+         RowBox[{"-", "Manipulate"}]}], " ", 
+        RowBox[{"Controls", "--"}]}], "-"}], "*)"}], 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"r", ",", 
+         RowBox[{"-", "0.5"}], ",", 
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<Parameter (r):\>\"", ",", "Bold"}], "]"}]}], "}"}], ",", 
+       RowBox[{"-", "2"}], ",", "0", ",", "0.01", ",", 
+       RowBox[{"Appearance", "->", "\"\<Labeled\>\""}], ",", 
+       RowBox[{"ImageSize", "->", "Small"}]}], "}"}], ",", 
+     RowBox[{"ControlPlacement", "->", "Top"}], ",", 
+     RowBox[{"Initialization", ":>", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+        "Print", 
+         "[", "\"\<Drag the slider for 'r' to see the transcritical \
+bifurcation.\>\"", "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+        "Print", 
+         "[", "\"\<The bifurcation occurs at r = -1, where the fixed points \
+exchange stability.\>\"", "]"}], ";"}], ")"}]}]}], "]"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9602884062570324`*^9, 3.9602884062570324`*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"c8c6c35d-6384-9748-abad-04eab4d24b96"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`r$$ = -0.5, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`r$$], -0.5, 
+       Style["Parameter (r):", Bold]}, -2, 0, 0.01, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    576., {163.77825410551418`, 169.51018790951025`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = False, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`r$$ = -0.5}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`f$, $CellContext`fprime$, $CellContext`plotLabel$, \
+$CellContext`fpOne$, $CellContext`fpOther$, $CellContext`stabilityOne$, \
+$CellContext`stabilityOther$, $CellContext`foundOther$}, $CellContext`f$[
+           Pattern[$CellContext`x$, 
+            Blank[]]] := $CellContext`r$$ 
+           Log[$CellContext`x$] + $CellContext`x$ - 1; $CellContext`fprime$[
+           Pattern[$CellContext`x$, 
+            Blank[]]] := $CellContext`r$$/$CellContext`x$ + 
+          1; $CellContext`fpOne$ = 1; $CellContext`stabilityOne$ = Sign[
+           $CellContext`fprime$[$CellContext`fpOne$]]; $CellContext`fpOther$ = 
+         Quiet[
+           Check[
+            ReplaceAll[$CellContext`x, 
+             
+             FindRoot[$CellContext`f$[$CellContext`x] == 
+              0, {$CellContext`x, 0.1, 0.001, 5}]], 
+            Null]]; $CellContext`foundOther$ = And[
+           NumericQ[$CellContext`fpOther$], 
+           Chop[$CellContext`fpOther$ - $CellContext`fpOne$] != 0]; 
+        If[$CellContext`foundOther$, $CellContext`stabilityOther$ = Sign[
+            $CellContext`fprime$[$CellContext`fpOther$]], \
+$CellContext`stabilityOther$ = Null; Null]; $CellContext`plotLabel$ = Switch[
+           Sign[$CellContext`r$$ + 1], 1, 
+           Style[("r > -1: Stable point at x=" <> ToString[
+               NumberForm[$CellContext`fpOther$, {1, 2}]]) <> 
+            ", Unstable at x=1", Bold, 14], 0, 
+           Style[
+           "r = -1: One Half-Stable Fixed Point (Bifurcation Point)", Bold, 
+            14], -1, 
+           Style["r < -1: Stable point at x=1, Unstable at x=" <> ToString[
+              NumberForm[$CellContext`fpOther$, {1, 2}]], Bold, 14]]; Plot[
+          $CellContext`f$[$CellContext`x], {$CellContext`x, 0.01, 3}, 
+          AxesLabel -> {"x (Position)", "x' (Rate of Change)"}, 
+          PlotLabel -> $CellContext`plotLabel$, PlotStyle -> 
+          Directive[Thick, Blue], GridLines -> Automatic, ImageSize -> Large, 
+          BaseStyle -> 12, PlotRange -> {{-0.1, 3}, {-1, 1}}, Epilog -> {
+            PointSize[Large], 
+            If[$CellContext`stabilityOne$ > 0, {Red, 
+              Tooltip[
+               Point[{$CellContext`fpOne$, 0}], "Unstable Fixed Point"]}, {
+              Darker[Green], 
+              Tooltip[
+               Point[{$CellContext`fpOne$, 0}], "Stable Fixed Point"]}], 
+            If[$CellContext`foundOther$, 
+             If[$CellContext`stabilityOther$ > 0, {Red, 
+               Tooltip[
+                Point[{$CellContext`fpOther$, 0}], "Unstable Fixed Point"]}, {
+               Darker[Green], 
+               Tooltip[
+                Point[{$CellContext`fpOther$, 0}], "Stable Fixed Point"]}]], 
+            If[$CellContext`r$$ == -1, {Black, 
+              Tooltip[
+               Point[{1, 0}], "Bifurcation Point"]}, {}], 
+            Arrowheads[Medium], 
+            Darker[Orange], 
+            Tooltip[
+             Arrow[{{0.1, 0}, {0.4, 0}}], "Flow direction"], 
+            Tooltip[
+             Arrow[{{0.6, 0}, {0.9, 0}}], "Flow direction"], 
+            Tooltip[
+             Arrow[{{1.1, 0}, {1.5, 0}}], "Flow direction"], 
+            Tooltip[
+             Arrow[{{2, 0}, {2.5, 0}}], "Flow direction"]}]], 
+      "Specifications" :> {{{$CellContext`r$$, -0.5, 
+          Style["Parameter (r):", Bold]}, -2, 0, 0.01, Appearance -> 
+         "Labeled", ImageSize -> Small}}, 
+      "Options" :> {ControlPlacement -> Top}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      623.0999999999999, {204.87747282472233`, 210.6094066287184}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    Initialization:>((
+      Print["Drag the slider for 'r' to see the transcritical bifurcation."]; 
+      Print["The bifurcation occurs at r = -1, where the fixed points \
+exchange stability."]; Null); Typeset`initDone$$ = True),
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9602884139801064`*^9, 3.960288481383089*^9},
+ CellLabel->"Out[5]=",ExpressionUUID->"a1599693-dde4-b746-bea5-e20a1f6b912a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Drag the slider for 'r' to see the transcritical \
+bifurcation.\"\>"], "Print",
+ CellChangeTimes->{3.9602884139840755`*^9},
+ CellLabel->"",ExpressionUUID->"4e410e92-c6c5-c746-a21d-d7e0c7763884"],
+
+Cell[BoxData["\<\"The bifurcation occurs at r = -1, where the fixed points \
+exchange stability.\"\>"], "Print",
+ CellChangeTimes->{3.9602884139851093`*^9},
+ CellLabel->"",ExpressionUUID->"43c3f9c8-7ea9-c74e-ab51-2205dfa6ddab"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{
+   "This", " ", "notebook", " ", "is", " ", "designed", " ", "to", " ", 
+    "demonstrate", " ", "a", " ", "transcritical", " ", "bifurcation", " ", 
+    "using", " ", "a", " ", "mathematical", " ", 
+    RowBox[{"model", ".", "A"}], " ", "transcritical", " ", "bifurcation", " ",
+     "occurs", " ", "when", " ", "two", " ", "fixed", " ", "points", " ", 
+    "of", " ", "a", " ", "dynamical", " ", "system", " ", "exchange", " ", 
+    "their", " ", "stability", " ", "as", " ", "a", " ", "parameter", " ", 
+    "is", " ", 
+    RowBox[{"varied", ".", 
+     RowBox[{"Here", "'"}]}], "s", " ", "a", " ", "breakdown", " ", "of", " ",
+     "the", " ", "key", " ", "components", " ", "of", " ", "the", " ", 
+    RowBox[{"notebook", ":", 
+     RowBox[{
+      RowBox[{"1.", "**", "Equation"}], " ", 
+      RowBox[{"Definition", "**"}]}], ":", 
+     RowBox[{
+     "The", " ", "differential", " ", "equation", " ", "being", " ", 
+      "analyzed", " ", "is", " ", 
+      RowBox[{"$$x", "'"}]}]}]}], "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"r", "\\", "log"}], 
+     RowBox[{"(", "x", ")"}]}], "+", "x", "-", 
+    RowBox[{"1", "$$"}]}]}], ",", 
+  RowBox[{
+   RowBox[{"where", " ", "$$r$$", " ", "is", " ", "a", " ", 
+    RowBox[{"parameter", ".", "This"}], " ", "equation", " ", "represents", " ",
+     "the", " ", "rate", " ", "of", " ", "change", " ", "of", " ", "$$x$$", " ",
+     "with", " ", "respect", " ", "to", " ", 
+    RowBox[{"time", ".", 
+     RowBox[{"2.", "**", "Manipulate"}]}], " ", 
+    RowBox[{"Function", "**"}]}], ":", 
+   RowBox[{"The", " ", "notebook", " ", "uses", " ", 
+    RowBox[{"the", "[", "Manipulate", "]"}], 
+    RowBox[{"(", 
+     RowBox[{"paclet", ":", 
+      RowBox[{"ref", "/", "Manipulate"}]}], ")"}], " ", "function", " ", "to",
+     " ", "create", " ", "an", " ", "interactive", " ", 
+    RowBox[{"visualization", ".", "The"}], " ", "parameter", " ", "$$r$$", " ",
+     "can", " ", "be", " ", "adjusted", " ", "using", " ", "a", " ", 
+    "slider"}]}], ",", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "allowing", " ", "the", " ", "user", " ", "to", " ", "see", " ", "how", " ",
+      "the", " ", 
+     RowBox[{"system", "'"}], "s", " ", "behavior", " ", "changes", " ", "as",
+      " ", "$$r$$", " ", 
+     RowBox[{"varies", ".", 
+      RowBox[{"3.", "**", "Fixed"}]}], " ", 
+     RowBox[{"Points", "**"}]}], ":", "\[IndentingNewLine]", 
+    RowBox[{
+    "*", "One", " ", "fixed", " ", "point", " ", "is", " ", "always", " ", 
+     "at", " ", "$$x"}]}], "=", 
+   RowBox[{
+    RowBox[{"1", 
+     RowBox[{"$$", "."}], "\[IndentingNewLine]", "*", "Another", " ", "fixed",
+      " ", "point", " ", "is", " ", "found", " ", "numerically", " ", 
+     RowBox[{"using", "[", "FindRoot", "]"}], 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"paclet", ":", 
+        RowBox[{"ref", "/", "FindRoot"}]}], ")"}], ".", "This"}], " ", 
+     "point", " ", "collides", " ", "with", " ", "$$x"}], "=", 
+    RowBox[{
+     RowBox[{"1", "$$", " ", "at", " ", "$$r"}], "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "1"}], 
+       RowBox[{"$$", ".", 
+        RowBox[{"4.", "**", "Stability"}]}], " ", 
+       RowBox[{"Analysis", "**"}]}], ":", "\[IndentingNewLine]", 
+      RowBox[{
+      "*", "The", " ", "stability", " ", "of", " ", "the", " ", "fixed", " ", 
+       "points", " ", "is", " ", "determined", " ", "by", " ", "the", " ", 
+       "sign", " ", "of", " ", "the", " ", "derivative", " ", "of", " ", 
+       "the", " ", "function"}]}]}]}]}], ",", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"$$f", "'"}], 
+    RowBox[{"(", "x", ")"}], 
+    RowBox[{"$$", "."}], "\[IndentingNewLine]", "*", "The", " ", "stability", 
+    " ", "of", " ", "$$x"}], "=", 
+   RowBox[{
+    RowBox[{"1", "$$", " ", "depends", " ", "on", " ", 
+     RowBox[{"$$", "\\", "text"}], 
+     RowBox[{"{", "Sign", "}"}], 
+     RowBox[{"(", 
+      RowBox[{"r", "+", "1"}], ")"}], 
+     RowBox[{"$$", ".", 
+      RowBox[{"5.", "**", "Plotting", "**"}]}]}], ":", "\[IndentingNewLine]", 
+    RowBox[{"*", "The", " ", "plot", " ", "shows", " ", 
+     RowBox[{"$$x", "'"}], "$$", " ", "versus", " ", "$$x$$"}]}]}], ",", 
+  RowBox[{
+  "illustrating", " ", "the", " ", "rate", " ", "of", " ", "change", " ", 
+   "for", " ", "different", " ", "values", " ", "of", " ", 
+   RowBox[{"$$x$$", "."}], "\[IndentingNewLine]", "*", "Fixed", " ", "points",
+    " ", "are", " ", "marked", " ", "on", " ", "the", " ", "plot"}], ",", 
+  RowBox[{
+   RowBox[{
+   "with", " ", "their", " ", "stability", " ", "indicated", " ", "by", " ", 
+    "color", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"green", " ", "for", " ", "stable"}], ",", 
+       RowBox[{"red", " ", "for", " ", "unstable"}]}], ")"}], "."}], 
+    "\[IndentingNewLine]", "*", "Arrows", " ", "on", " ", "the", " ", "x"}], "-", 
+   RowBox[{
+   "axis", " ", "indicate", " ", "the", " ", "flow", " ", "direction"}]}], ",", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "showing", " ", "how", " ", "$$x$$", " ", "evolves", " ", "over", " ", 
+     RowBox[{"time", ".", 
+      RowBox[{"6.", "**", "Bifurcation"}]}], " ", 
+     RowBox[{"Point", "**"}]}], ":", 
+    RowBox[{"At", " ", "$$r"}]}], "=", 
+   RowBox[{
+    RowBox[{"-", "1"}], "$$"}]}], ",", 
+  RowBox[{
+  "the", " ", "fixed", " ", "points", " ", "exchange", " ", "stability"}], ",", 
+  RowBox[{
+   RowBox[{"marking", " ", "the", " ", "bifurcation", " ", 
+    RowBox[{"point", ".", "This"}], " ", "is", " ", "highlighted", " ", "in", 
+    " ", "the", " ", 
+    RowBox[{"plot", ".", 
+     RowBox[{"7.", "**", "Interactive"}]}], " ", 
+    RowBox[{"Exploration", "**"}]}], ":", 
+   RowBox[{
+   "The", " ", "notebook", " ", "instructs", " ", "the", " ", "user", " ", 
+    "to", " ", "drag", " ", "the", " ", "slider", " ", "for", " ", "$$r$$", " ",
+     "to", " ", "observe", " ", "the", " ", "changes", " ", "in", " ", "the", 
+    " ", "system"}]}], ",", 
+  RowBox[{
+   RowBox[{
+   "particularly", " ", "focusing", " ", "on", " ", "how", " ", "the", " ", 
+    "fixed", " ", "points", " ", "and", " ", "their", " ", "stability", " ", 
+    "change", " ", "as", " ", "$$r$$", " ", "approaches", " ", "and", " ", 
+    "moves", " ", "past", " ", "$$"}], "-", 
+   RowBox[{"1", 
+    RowBox[{"$$", ".", "Overall"}]}]}], ",", 
+  RowBox[{
+  "the", " ", "notebook", " ", "provides", " ", "an", " ", "interactive", " ",
+    "way", " ", "to", " ", "understand", " ", "how", " ", "a", " ", 
+   "transcritical", " ", "bifurcation", " ", "occurs", " ", "and", " ", "how",
+    " ", "the", " ", "stability", " ", "of", " ", "fixed", " ", "points", " ",
+    "is", " ", "affected", " ", "by", " ", "changes", " ", "in", " ", "the", " ",
+    "parameter", " ", 
+   RowBox[{"$$r$$", "."}]}]}]], "Input",
+ CellChangeTimes->{{3.960538254766676*^9, 
+  3.960538254766676*^9}},ExpressionUUID->"f90a8b1e-fc33-9241-8b77-\
+ffe63106dabd"]
+},
+WindowSize->{799.5, 624.75},
+WindowMargins->{{Automatic, 27}, {-6, Automatic}},
+FrontEndVersion->"14.2 for Microsoft Windows (64-bit) (March 14, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"8a3be1eb-e916-7041-916a-aaf33f258c8a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 13536, 332, 865, "Input",ExpressionUUID->"c8c6c35d-6384-9748-abad-04eab4d24b96"],
+Cell[14115, 356, 5432, 106, 432, "Output",ExpressionUUID->"a1599693-dde4-b746-bea5-e20a1f6b912a"],
+Cell[CellGroupData[{
+Cell[19572, 466, 212, 3, 22, "Print",ExpressionUUID->"4e410e92-c6c5-c746-a21d-d7e0c7763884"],
+Cell[19787, 471, 227, 3, 22, "Print",ExpressionUUID->"43c3f9c8-7ea9-c74e-ab51-2205dfa6ddab"]
+}, Open  ]]
+}, Open  ]],
+Cell[20041, 478, 6850, 156, 541, "Input",ExpressionUUID->"f90a8b1e-fc33-9241-8b77-ffe63106dabd"]
+}
+]
+*)
+

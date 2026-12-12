@@ -1,0 +1,64 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      1662,         56]
+NotebookOptionsPosition[      1174,         39]
+NotebookOutlinePosition[      1587,         55]
+CellTagsIndexPosition[      1544,         52]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ResourceFunction", "[", "\"\<AIAssistant\>\"", "]"}], "[", 
+  "]"}]], "Input",
+ CellChangeTimes->{3.892287993764633*^9},
+ CellLabel->"In[1]:=",ExpressionUUID->"e8d1a3dd-ee01-48b1-af55-8742d4fd2cf5"],
+
+Cell[BoxData[
+ TemplateBox[<|
+  "obj" -> NotebookObject[
+    "b5fe5a66-adc8-46e3-8f3b-eaa02442ab66", 
+     "a458d3b5-5b85-4f7f-9f4e-db5f1fc8607b"], "label" -> "\"Untitled-1\""|>,
+  "NotebookObjectUUIDsUnsaved"]], "Output",
+ CellChangeTimes->{3.892620629493394*^9},
+ CellLabel->"Out[1]=",ExpressionUUID->"7538a04f-56ec-4f80-b6e0-5033d6563911"]
+}, Open  ]]
+},
+WindowSize->{842.25, 624.},
+WindowMargins->{{Automatic, -930.75}, {15.75, Automatic}},
+FrontEndVersion->"13.2 for Microsoft Windows (64-bit) (January 30, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"0eb10490-0e6e-4352-b9c0-4290aa41c8ca"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 233, 5, 28, "Input",ExpressionUUID->"e8d1a3dd-ee01-48b1-af55-8742d4fd2cf5"],
+Cell[816, 29, 342, 7, 48, "Output",ExpressionUUID->"7538a04f-56ec-4f80-b6e0-5033d6563911"]
+}, Open  ]]
+}
+]
+*)
+

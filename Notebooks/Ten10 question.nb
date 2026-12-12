@@ -1,0 +1,1053 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     49760,       1043]
+NotebookOptionsPosition[     49110,       1025]
+NotebookOutlinePosition[     49458,       1040]
+CellTagsIndexPosition[     49415,       1037]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["", "WolframAlphaShort",ExpressionUUID->"104cbe6f-9fcb-400a-8d8b-6bfc9132e799"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ NamespaceBox["WolframAlphaQueryResults",
+  DynamicModuleBox[{Typeset`q$$ = "(((X*2/3)*2/3)*2/3)=8", Typeset`opts$$ = {
+   AppearanceElements -> {"Extrusion", "Warnings", "Assumptions", "Pods"}, 
+    Asynchronous -> All, 
+    Method -> {
+     "ExtrusionChosen" -> {
+       "Result", "Result", 1, 1, "Output", "(8 X)/27 == 8"}, 
+      "Formats" -> {"cell", "minput", "moutput", "msound", "dataformats"}, 
+      "ExtrusionOpen" -> True}}, Typeset`elements$$ = {
+   "Extrusion", "Warnings", "Assumptions", "Pods"}, Typeset`pod1$$ = 
+   XMLElement[
+   "pod", {"error" -> "false", "id" -> "Input", "numsubpods" -> "1", 
+     "position" -> "100", "scanner" -> "Identity", "title" -> "Input"}, {
+     XMLElement["subpod", {"title" -> ""}, {
+       XMLElement["minput", {}, {"((X (2/3)) (2/3)) (2/3) == 8"}], 
+       XMLElement["cell", {"compressed" -> False, "string" -> True}, {
+         Cell[
+          BoxData[
+           FormBox[
+            TagBox[
+             RowBox[{
+               RowBox[{
+                 RowBox[{"(", 
+                   TagBox[
+                    RowBox[{
+                    RowBox[{"(", 
+                    TagBox[
+                    RowBox[{"X", 
+                    StyleBox["\[Times]", 
+                    GrayLevel[0.6]], 
+                    TagBox[
+                    FractionBox["2", "3"], 
+                    PolynomialForm[#, TraditionalOrder -> False]& ]}], 
+                    PolynomialForm[#, TraditionalOrder -> False]& ], ")"}], 
+                    StyleBox["\[Times]", 
+                    GrayLevel[0.6]], 
+                    TagBox[
+                    FractionBox["2", "3"], 
+                    PolynomialForm[#, TraditionalOrder -> False]& ]}], 
+                    PolynomialForm[#, TraditionalOrder -> False]& ], ")"}], 
+                 StyleBox["\[Times]", 
+                  GrayLevel[0.6]], 
+                 TagBox[
+                  FractionBox["2", "3"], 
+                  PolynomialForm[#, TraditionalOrder -> False]& ]}], 
+               "\[LongEqual]", "8"}], 
+             PolynomialForm[#, TraditionalOrder -> False]& ], 
+            TraditionalForm]], "Output", {
+          Background -> None, 
+           GraphicsBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics"}, 
+             DefaultAxesStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsAxes"], DefaultFrameStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsFrame"], DefaultFrameTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsFrameTicks"], 
+             DefaultTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsTicks"]}, 
+           Graphics3DBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics3D"}}}, 
+          NumberPoint -> ".", CellSize -> {550, Automatic}, 
+          AutoStyleOptions -> {"HighlightFormattingErrors" -> False}, 
+          RenderingOptions -> {
+           "3DRenderingMethod" -> "BSPTreeOrDepthBuffer"}]}], 
+       XMLElement[
+       "dataformats", {}, {
+        "plaintext,minput,computabledata,formatteddata,formuladata"}]}]}], 
+   Typeset`pod2$$ = XMLElement[
+   "pod", {"error" -> "false", "id" -> "Result", "numsubpods" -> "1", 
+     "position" -> "200", "primary" -> "true", "scanner" -> "Identity", 
+     "title" -> "Result"}, {
+     XMLElement["subpod", {"title" -> "", "primary" -> "true"}, {
+       XMLElement["moutput", {}, {"(8 X)/27 == 8"}], 
+       XMLElement["cell", {"compressed" -> False, "string" -> True}, {
+         Cell[
+          BoxData[
+           FormBox[
+            RowBox[{
+              FractionBox[
+               RowBox[{"8", " ", "X"}], "27"], "\[LongEqual]", "8"}], 
+            TraditionalForm]], "Output", {
+          Background -> None, 
+           GraphicsBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics"}, 
+             DefaultAxesStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsAxes"], DefaultFrameStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsFrame"], DefaultFrameTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsFrameTicks"], 
+             DefaultTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsTicks"]}, 
+           Graphics3DBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics3D"}}}, 
+          NumberPoint -> ".", CellSize -> {550, Automatic}, 
+          AutoStyleOptions -> {"HighlightFormattingErrors" -> False}, 
+          RenderingOptions -> {
+           "3DRenderingMethod" -> "BSPTreeOrDepthBuffer"}]}], 
+       XMLElement[
+       "dataformats", {}, {
+        "plaintext,moutput,computabledata,formatteddata,formuladata"}]}]}], 
+   Typeset`pod3$$ = XMLElement[
+   "pod", {"title" -> "Plot", "scanner" -> "Reduce", "id" -> "RootPlot", 
+     "position" -> "300", "error" -> "false", "numsubpods" -> "1"}, {
+     XMLElement["subpod", {"title" -> ""}, {
+       XMLElement[
+       "minput", {}, {"Plot[{(8 X)/27, 8}, {X, -0.51275, 27.0255}]"}], 
+       XMLElement["cell", {"compressed" -> True, "string" -> False}, {
+         Cell[
+          BoxData[
+           FormBox[
+            TemplateBox[{
+              GraphicsBox[{{{{}, {}, 
+                  TagBox[{
+                    Directive[
+                    Opacity[1.], 
+                    RGBColor[0.24720000000000014`, 0.24, 0.6], 
+                    AbsoluteThickness[1]], 
+                    LineBox[CompressedData["
+1:eJwVx30wlAkAx/G1HJ2l3bxrLbv75MQt8hZaen7c7uGQZLbiSEXaXHpRtqgT
+Kip3cSNzlRmp1F4uG3F1SvN4zVItyVu2nCkl24vL5qWirvvjO5/58jZuX7WJ
+TqPRwr/0v6rCQ0E7pcOUKmz5uvDUZsrLt868wXyYGjPs1oaymimfZnUbJ/cf
+Sq9909EfFE1UT6KCFi0cooTiX2uDNI0U44+o1M4Lakru/8gwcGMDleFSKqnP
+6KPoce+2pZTfoK7IknwEIUqqEwOBWcrL1KBEXLmV2Uierg7WevqUkwrn9Wkr
+KzWkRm6TTyvtJK+WaJRB96bJ8dENWyq8HpHVl/0ZCgMdjMS0OBq4jpD6wT2b
+6Sf1kRR4MdSuTUPe3K7nG9LOQE7FeG/Qnn/JqS063Ne1LCzcvctGe1dLipxW
+PzDZawono196jEynyaaq6YZqhgXafbv+7OZ+IDMlWe2TfVaolu87lb9jjkxu
+kBjVpLJxQuIYNfMdDfl1tAPhOrbIXx5v8qRNB2nSkNzbCVzI25SxrVt14dfv
+o+Ff4eEoW3ktc1IP/N4SdaQFgULmxxK3M/ogTo8ljssWoSd5po4dMA9+TXH5
+7ZQ9hgrzR9W3v8budDEpW+SA+WtWlRWnMNBSFFUYv3Mx9F4opPYzRvDw793G
+HnQE15qsV5yfj1uVAc/Eft+ifiCs/DrBQnx2z8zlXAFCDcUTOaMscEcGTz1/
+5YzXjP6v7txcgPeXDAZiha6YmPDgfco2gayE2V8WsATFxlMDYSJTZDn2Htmv
+XYKwmcjVVpZmsBhzPio75YYk5V61Sm0G4Q50RYe74zep7zf0anO8iQlOeDfn
+jli/eOPIHAs473kqqjzngWOTEbPHxJb4GOOTEiHxREfmYFWAtRUkO7gjzFlP
+bHvtmvJ0yAp+Y3MX88544UqBprWszBo1jsVVL1YuhS6dHBlMXYhrJdQ86dRS
+3IxeZ0jzZiOk97y865I3DmdbTp1l2EAKdvGaSB/UHi8Zc+m2gRnziKp40gdZ
+nYfS+09wEHFBseKW3Bdxwwads5ttYZEi5eiuWIbSPonA2NkOKbNqd3e6EOmq
+UodwHS4ix0UnrGqESA0V5/GSuWg0DRBx1vqBI7yf/PLOl/88tYzB8Md9E6dq
+rRcP4RxkWV71h3ecdN/bkzwklWYuUEuWY2vAQ9O59zwwR2VjeQYkKowtmUEJ
+fIg20FlRlSROhy07ntvKR/djlzjvKhLT6TXwb+NjfcyPFewaEhK5QKtV8rE/
+qlY08jcJFt1u7Ya7fNSKk9LTWkjkXdfl+z3gw96p48nvahK7+ff+ejvMx8H3
+ypg3ekDETPzj2Fk+Orzjs9frA5X2DwtMP/FhIpuUdxsARlGrAjs+81E2wZu8
+Zgi0VYrk3roE6l9mFBxgAf4JjjtNDAm8eyxoYdkATqoJPaUlAaFNsyaHAxz5
++NP1TGsCOTHRCyZtgeeLn23xYhNg9R9e95AHnD3YrzpnS0DQNTRz1gGw9K0/
++bM9gV3z0+zMHIG0JK9QTwcCN8IY3+c6AQ+KFHOaxQSC272Lkp2B42/KNq4V
+ECgwUNU9cgFesReaM10I9IkTh1csAUJCitpaXQlwDn3Qb3QD5DKjjP1uBBKb
+Cp09PAC98sMCDw8C/wFGIhZO
+                    "]]}, Annotation[#, "Charting`Private`Tag$815399#1"]& ], 
+                  TagBox[{
+                    Directive[
+                    Opacity[1.], 
+                    RGBColor[0.6, 0.24, 0.4428931686004542], 
+                    AbsoluteThickness[1]], 
+                    LineBox[CompressedData["
+1:eJxTTMoPSmViYGAwAWIQfW5Ci3thxoP9DGCg4LC+LM1Cx/MEnH8r1HVtDv9B
+exh/nW5CacDaV3D+ptmvTrif/Q7nb1xjy72OndEBxmfzuJLONIMNzt+dz2Lp
+eZIbzv+WyajwdosAnO+iFXZZqEIYzj+04fuBjdxicH5daMPJr9ck4PysA6E8
+m4uk4fzunQz1voxycH5phmfbsWQFON/musUrpfWKcL7S1dm3A8WU4XzlWS9T
+3pepINQfiu0+uV8Vzi+pdLUvU1GH849MDp4QX6gB5xvbXs2TvqUJ5+9d6/jU
+1UYbzo9vvPJjTZsOnK/w5NbMZ2904fyfK9lvxFjrw/lls/mvL3A0gPMbNK92
+1HxG8MVe6naWzTSE860LHC5E+hrB+e+iPJK//EXwdcsfu6xdZAzn/46yyPUP
+NYHzQwsUnvD/QfBtXv5d1j7fFM7frDl1w4sAMzh/2+z9HBnfEHzPq4uXX1hp
+DudnOEhPDQ+0gPNF+DvOTf2K4PsvXee3d7klwj+5GbLMflZwfu6f20ZGTNZw
+fuB7lykSmxH8g8KOLrIRNgj+/29W3Ny2cL6vrEOD+CYEP21eneDtUDs4n/95
+2ct2dns43yWRSSB4LYLf/PNE1DsWBzg/5dAEXWNjBB8A37PGfA==
+                    "]]}, 
+                   Annotation[#, 
+                    "Charting`Private`Tag$815399#2"]& ]}}, {}, {}}, {
+               GridLines -> Dynamic[
+                  Map[{{#, 
+                    GrayLevel[0.7]}}& , 
+                   MousePosition[{"Graphics", Graphics}, None]]], 
+                DisplayFunction -> Identity, Ticks -> {Automatic, Automatic}, 
+                AxesOrigin -> {0, 0}, FrameTicks -> {{Automatic, {{0., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {2., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {4., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {6., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {8., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-2., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-1.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-1., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-0.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {0.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {1., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {1.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {2.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {3., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {3.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {4.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {5., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {5.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {6.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {7., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {7.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {8.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {9., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {9.5, 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {10., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}}}, {Automatic, {{0., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {10., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {20., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {30., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.01, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-10., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-8., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-6., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-4., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {-2., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {2., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {4., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {6., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {8., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {12., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {14., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {16., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {18., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {22., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {24., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {26., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {28., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {32., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {34., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {36., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {38., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}, {40., 
+                    FormBox[
+                    InterpretationBox[
+                    StyleBox[
+                    
+                    GraphicsBox[{}, ImageSize -> {0, 0}, BaselinePosition -> 
+                    Baseline], "CacheGraphics" -> False], 
+                    Spacer[{0, 0}], Selectable -> False], TraditionalForm], {
+                    0.005, 0.}, {
+                    AbsoluteThickness[0.1]}}}}}, GridLines -> {None, None}, 
+                DisplayFunction -> Identity, PlotRangePadding -> {{
+                   Scaled[0.02], 
+                   Scaled[0.02]}, {
+                   Scaled[0.05], 
+                   Scaled[0.05]}}, PlotRangeClipping -> True, ImagePadding -> 
+                All, DisplayFunction -> Identity, AspectRatio -> 
+                NCache[GoldenRatio^(-1), 0.6180339887498948], 
+                Axes -> {True, True}, AxesLabel -> {None, None}, 
+                AxesOrigin -> {0, 0}, AxesStyle -> Directive[
+                  AbsoluteThickness[0.2]], BaseStyle -> Automatic, 
+                DisplayFunction :> Identity, Epilog -> {
+                  AbsolutePointSize[5], 
+                  Hue[0], {
+                   TagBox[
+                    TooltipBox[
+                    PointBox[{27, 8}], 
+                    
+                    TemplateBox[{"\"(\"", "27", "\",\"", "8", "\")\""}, 
+                    "RowDefault"]], Annotation[#, 
+                    Row[{"(", 27, ",", 8, ")"}], "Tooltip"]& ]}}, 
+                Frame -> {{False, False}, {False, False}}, 
+                FrameLabel -> {{None, None}, {None, None}}, FrameStyle -> 
+                Directive[
+                  AbsoluteThickness[0.2]], 
+                FrameTicks -> {{Automatic, Automatic}, {
+                  Automatic, Automatic}}, GridLines -> {None, None}, 
+                GridLinesStyle -> {
+                  GrayLevel[0.85], 
+                  GrayLevel[0.9]}, ImageSize -> 300., 
+                Method -> {
+                 "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+                  PointSize[Medium], "PointSizeFunction" -> "SmallPointSize", 
+                  "ScalingFunctions" -> None, 
+                  "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+                    (Identity[#]& )[
+                    Part[#, 1]], 
+                    (Identity[#]& )[
+                    Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+                    (Identity[#]& )[
+                    Part[#, 1]], 
+                    (Identity[#]& )[
+                    Part[#, 2]]}& )}}, 
+                PlotRange -> {{-0.51275, 32.4}, {-0.1519257269070295, 
+                 9.599999800981102}}, PlotRangeClipping -> True, 
+                PlotRangePadding -> {{
+                   Scaled[0.02], 
+                   Scaled[0.02]}, {
+                   Scaled[0.02], 
+                   Scaled[0.02]}}, Prolog -> {
+                  Opacity[0], 
+                  TagBox[
+                   RectangleBox[
+                    Scaled[{0, 0}], 
+                    Scaled[{1, 1}]], Annotation[#, "Plot", "Frame"]& ]}, 
+                Ticks -> {Automatic, Automatic}}], 
+              TagBox[
+               GridBox[{{
+                  GraphicsBox[{
+                    RGBColor[0.24720000000000014`, 0.24, 0.6], {
+                    AbsoluteThickness[2], 
+                    LineBox[{{0, 0}, {1, 0}}]}}, ImageSize -> NCache[
+                    Rational[143, 10], 14.3], 
+                   BaselinePosition -> (Center -> Center)], 
+                  StyleBox[
+                   FractionBox[
+                    RowBox[{"8", " ", "X"}], "27"], {
+                   FontFamily -> "Verdana", FontSize -> 10, 
+                    GrayLevel[0.5], 
+                    LinebreakAdjustments -> {1, 100, 1, 0, 100}, LineIndent -> 
+                    0}, StripOnInput -> False]}, {
+                  GraphicsBox[{
+                    RGBColor[0.6, 0.24, 0.4428931686004542], {
+                    AbsoluteThickness[2], 
+                    LineBox[{{0, 0}, {1, 0}}]}}, ImageSize -> NCache[
+                    Rational[143, 10], 14.3], 
+                   BaselinePosition -> (Center -> Center)], 
+                  StyleBox["8", {FontFamily -> "Verdana", FontSize -> 10, 
+                    GrayLevel[0.5], 
+                    LinebreakAdjustments -> {1, 100, 1, 0, 100}, LineIndent -> 
+                    0}, StripOnInput -> False]}}, 
+                GridBoxAlignment -> {"Columns" -> {{Left}}}, AutoDelete -> 
+                False, GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                GridBoxSpacings -> {"Columns" -> {{0.3}}, "Rows" -> {{0.3}}}],
+                "Grid"]}, "Labeled", DisplayFunction -> (FormBox[
+               GridBox[{{
+                  TagBox[
+                   ItemBox[
+                    PaneBox[
+                    TagBox[#, "SkipImageSizeLevel"], 
+                    Alignment -> {Center, Baseline}, BaselinePosition -> 
+                    Baseline], DefaultBaseStyle -> "Labeled"], 
+                   "SkipImageSizeLevel"], 
+                  
+                  ItemBox[#2, Alignment -> {Inherited, Bottom}, 
+                   DefaultBaseStyle -> "LabeledLabel"]}}, 
+                GridBoxAlignment -> {
+                 "Columns" -> {{Center}}, "Rows" -> {{Center}}}, AutoDelete -> 
+                False, GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                BaselinePosition -> {1, 1}], TraditionalForm]& ), 
+             InterpretationFunction -> (RowBox[{
+                StyleBox[
+                "Labeled", FontFamily -> "Bitstream Vera Sans", 
+                 FontSize -> -1 + Inherited], "[", 
+                RowBox[{#, ",", #2, ",", 
+                  RowBox[{"(", "\[NoBreak]", 
+                    GridBox[{{
+                    StyleBox[
+                    "Right", FontFamily -> "Bitstream Vera Sans", 
+                    FontSize -> -1 + Inherited], 
+                    StyleBox[
+                    "Bottom", FontFamily -> "Bitstream Vera Sans", 
+                    FontSize -> -1 + Inherited]}}, RowSpacings -> 1, 
+                    ColumnSpacings -> 1, RowAlignments -> Baseline, 
+                    ColumnAlignments -> Center], "\[NoBreak]", ")"}]}], 
+                "]"}]& )], TraditionalForm]], "Output", {
+          Background -> None, 
+           GraphicsBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics"}, 
+             DefaultAxesStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsAxes"], DefaultFrameStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsFrame"], DefaultFrameTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsFrameTicks"], 
+             DefaultTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsTicks"]}, 
+           Graphics3DBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics3D"}}}, 
+          NumberPoint -> ".", CellSize -> {550, Automatic}, 
+          AutoStyleOptions -> {"HighlightFormattingErrors" -> False}, 
+          RenderingOptions -> {
+           "3DRenderingMethod" -> "BSPTreeOrDepthBuffer"}]}], 
+       XMLElement[
+       "dataformats", {}, {"minput,computabledata,formatteddata"}]}]}], 
+   Typeset`pod4$$ = XMLElement[
+   "pod", {"error" -> "false", "id" -> "AlternateForm", "numsubpods" -> "1", 
+     "position" -> "400", "scanner" -> "Simplification", "title" -> 
+     "Alternate form"}, {
+     XMLElement["subpod", {"title" -> ""}, {
+       XMLElement["moutput", {}, {"-8 + (8 X)/27 == 0"}], 
+       XMLElement["cell", {"compressed" -> False, "string" -> True}, {
+         Cell[
+          BoxData[
+           FormBox[
+            RowBox[{
+              RowBox[{
+                FractionBox[
+                 RowBox[{"8", " ", "X"}], "27"], "-", "8"}], "\[LongEqual]", 
+              "0"}], TraditionalForm]], "Output", {
+          Background -> None, 
+           GraphicsBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics"}, 
+             DefaultAxesStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsAxes"], DefaultFrameStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsFrame"], DefaultFrameTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsFrameTicks"], 
+             DefaultTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsTicks"]}, 
+           Graphics3DBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics3D"}}}, 
+          NumberPoint -> ".", CellSize -> {550, Automatic}, 
+          AutoStyleOptions -> {"HighlightFormattingErrors" -> False}, 
+          RenderingOptions -> {
+           "3DRenderingMethod" -> "BSPTreeOrDepthBuffer"}]}], 
+       XMLElement[
+       "dataformats", {}, {
+        "plaintext,moutput,computabledata,formatteddata,formuladata"}]}]}], 
+   Typeset`pod5$$ = XMLElement[
+   "pod", {"error" -> "false", "id" -> "Solution", "numsubpods" -> "1", 
+     "position" -> "500", "primary" -> "true", "scanner" -> "Reduce", "title" -> 
+     "Solution"}, {
+     XMLElement["subpod", {"title" -> ""}, {
+       XMLElement[
+       "minput", {}, {
+        "Select[Solve[(8 X)/27 == 8, X], Element[X /. #1, Reals] & ]"}], 
+       XMLElement["moutput", {}, {"X == 27"}], 
+       XMLElement["cell", {"compressed" -> False, "string" -> True}, {
+         Cell[
+          BoxData[
+           FormBox[
+            FormBox[
+             FormBox[
+              TagBox[
+               GridBox[{{
+                  PaneBox[
+                   RowBox[{"X", "\[LongEqual]", "27"}], BaselinePosition -> 
+                   Baseline, ImageSize -> 550]}}, 
+                GridBoxAlignment -> {"Columns" -> {{Left}}}, 
+                AllowScriptLevelChange -> False, DefaultBaseStyle -> "Column",
+                 GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], 
+               "Column"], TraditionalForm], TraditionalForm], 
+            TraditionalForm]], "Output", {
+          Background -> None, 
+           GraphicsBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics"}, 
+             DefaultAxesStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsAxes"], DefaultFrameStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsFrame"], DefaultFrameTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsFrameTicks"], 
+             DefaultTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsTicks"]}, 
+           Graphics3DBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics3D"}}}, 
+          NumberPoint -> ".", CellSize -> {550, Automatic}, 
+          AutoStyleOptions -> {"HighlightFormattingErrors" -> False}, 
+          RenderingOptions -> {
+           "3DRenderingMethod" -> "BSPTreeOrDepthBuffer"}]}], 
+       XMLElement[
+       "dataformats", {}, {
+        "plaintext,minput,moutput,computabledata,formatteddata,formuladata"}]}\
+], 
+     XMLElement["states", {"count" -> "1"}, {
+       XMLElement[
+       "state", {
+        "name" -> "Step-by-step solution", "input" -> 
+         "Solution__Step-by-step solution", "stepbystep" -> "true"}, {}]}]}], 
+   Typeset`pod6$$ = XMLElement[
+   "pod", {"title" -> "Number line", "scanner" -> "Reduce", "id" -> 
+     "NumberLine", "position" -> "600", "error" -> "false", "numsubpods" -> 
+     "1"}, {
+     XMLElement["subpod", {"title" -> ""}, {
+       XMLElement["minput", {}, {"NumberLinePlot[(8 X)/27 == 8, X]"}], 
+       XMLElement["cell", {"compressed" -> False, "string" -> True}, {
+         Cell[
+          BoxData[
+           FormBox[
+            TemplateBox[{
+              GraphicsBox[{
+                TagBox[
+                 TooltipBox[{
+                   PointSize[0.02], 
+                   RGBColor[0.24720000000000014`, 0.24, 0.6], 
+                   PointBox[{27., 0.48600000000000004`}]}, "27"], 
+                 Annotation[#, 27., "Tooltip"]& ]}, ImageSize -> 300., 
+               Axes -> {True, False}, AxesStyle -> {}, 
+               PlotRange -> {{18.9, 35.1}, Automatic}, AxesOrigin -> {0, 0}], 
+              "\"\""}, "Labeled", DisplayFunction -> (FormBox[
+               GridBox[{{
+                  TagBox[
+                   ItemBox[
+                    PaneBox[
+                    TagBox[#, "SkipImageSizeLevel"], 
+                    Alignment -> {Center, Baseline}, BaselinePosition -> 
+                    Baseline], DefaultBaseStyle -> "Labeled"], 
+                   "SkipImageSizeLevel"]}, {
+                  ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
+                GridBoxAlignment -> {
+                 "Columns" -> {{Center}}, "Rows" -> {{Center}}}, AutoDelete -> 
+                False, GridBoxItemSize -> {
+                 "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                BaselinePosition -> {1, 1}], TraditionalForm]& ), 
+             InterpretationFunction -> (RowBox[{
+                StyleBox[
+                "Labeled", FontFamily -> "Bitstream Vera Sans", 
+                 FontSize -> -1 + Inherited], "[", 
+                RowBox[{#, ",", #2, ",", 
+                  StyleBox[
+                  "Bottom", FontFamily -> "Bitstream Vera Sans", 
+                   FontSize -> -1 + Inherited]}], "]"}]& )], 
+            TraditionalForm]], "Output", {
+          Background -> None, 
+           GraphicsBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics"}, 
+             DefaultAxesStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsAxes"], DefaultFrameStyle -> Directive[
+               GrayLevel[0, 0.35], FontColor -> GrayLevel[0.25], FontOpacity -> 
+               1, "GraphicsFrame"], DefaultFrameTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsFrameTicks"], 
+             DefaultTicksStyle -> 
+             Directive[
+              FontFamily -> "Times", FontSize -> 10, "GraphicsTicks"]}, 
+           Graphics3DBoxOptions -> {
+            DefaultBaseStyle -> {FontFamily -> "Times", "Graphics3D"}}}, 
+          NumberPoint -> ".", CellSize -> {550, Automatic}, 
+          AutoStyleOptions -> {"HighlightFormattingErrors" -> False}, 
+          RenderingOptions -> {
+           "3DRenderingMethod" -> "BSPTreeOrDepthBuffer"}]}], 
+       XMLElement[
+       "dataformats", {}, {"minput,computabledata,formatteddata"}]}]}], 
+   Typeset`aux1$$ = {True, False, {False}, True}, Typeset`aux2$$ = {
+   True, False, {False}, True}, Typeset`aux3$$ = {True, False, {False}, True},
+    Typeset`aux4$$ = {True, False, {False}, True}, Typeset`aux5$$ = {
+   True, False, {False}, True}, Typeset`aux6$$ = {True, False, {False}, True},
+    Typeset`asyncpods$$ = {}, Typeset`nonpods$$ = {}, Typeset`initdone$$ = 
+   True, Typeset`queryinfo$$ = {
+   "success" -> "true", "error" -> "false", "numpods" -> "6", "datatypes" -> 
+    "", "timedout" -> "", "timedoutpods" -> "", "timing" -> "1.095", 
+    "parsetiming" -> "0.487", "parsetimedout" -> "false", "recalculate" -> "",
+     "id" -> "MSPa178181he8aa915122664a00004dhg7c7h5h3c15g8", "host" -> 
+    "http://www3.wolframalpha.com", "server" -> "50", "related" -> 
+    "http://www3.wolframalpha.com/api/v2/relatedQueries.jsp?id=\
+MSPa178191he8aa915122664a00001379c68d672022371512289178926255945", "version" -> 
+    "2.6"}, Typeset`sessioninfo$$ = {
+   "TimeZone" -> 1., 
+    "Date" -> {2018, 5, 3, 9, 33, 4.2316026`8.379079853550367}, "Line" -> 1, 
+    "SessionID" -> 20847294942457445314}, Typeset`showpods$$ = {1, 2, 3, 4, 5,
+    6}, Typeset`failedpods$$ = {}, Typeset`chosen$$ = {
+   "Result", "Result", 1, 1, "Output", "(8 X)/27 == 8"}, Typeset`open$$ = 
+   True, Typeset`newq$$ = "(((X*2/3)*2/3)*2/3)=8"}, 
+   DynamicBox[ToBoxes[
+     AlphaIntegration`FormatAlphaResults[
+      Dynamic[{
+       1, {Typeset`pod1$$, Typeset`pod2$$, Typeset`pod3$$, Typeset`pod4$$, 
+         Typeset`pod5$$, Typeset`pod6$$}, {
+        Typeset`aux1$$, Typeset`aux2$$, Typeset`aux3$$, Typeset`aux4$$, 
+         Typeset`aux5$$, Typeset`aux6$$}, Typeset`chosen$$, Typeset`open$$, 
+        Typeset`elements$$, Typeset`q$$, Typeset`opts$$, Typeset`nonpods$$, 
+        Typeset`queryinfo$$, Typeset`sessioninfo$$, Typeset`showpods$$, 
+        Typeset`failedpods$$, Typeset`newq$$}]], StandardForm],
+    ImageSizeCache->{560., {991., 19.}},
+    TrackedSymbols:>{Typeset`showpods$$, Typeset`failedpods$$}],
+   DynamicModuleValues:>{},
+   Initialization:>If[
+     Not[Typeset`initdone$$], Null; WolframAlphaClient`Private`doAsyncUpdates[
+       Hold[{
+        Typeset`pod1$$, Typeset`pod2$$, Typeset`pod3$$, Typeset`pod4$$, 
+         Typeset`pod5$$, Typeset`pod6$$}], Typeset`asyncpods$$, 
+       Dynamic[Typeset`failedpods$$]]; Typeset`asyncpods$$ = {}; 
+     Typeset`initdone$$ = True],
+   SynchronousInitialization->False],
+  BaseStyle->{Deployed -> True},
+  DeleteWithContents->True,
+  Editable->False,
+  SelectWithContents->True]], "WolframAlphaShortInput",ExpressionUUID->\
+"922d7885-6119-43ca-86b8-6f68c29ee57b"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "WolframAlpha","timeout",
+   "\"The call to \\!\\(\\*RowBox[{\\\"WolframAlpha\\\", \\\"[\\\", \
+RowBox[{\\\"\\\\\\\"(((X*2/3)*2/3)*2/3)=8\\\\\\\"\\\", \\\",\\\", \
+\\\"\\\\\\\"MathematicaParse\\\\\\\"\\\"}], \\\"]\\\"}]\\) has exceeded \
+\\!\\(\\*RowBox[{\\\"30.`\\\"}]\\) seconds. Increasing the value of the \
+TimeConstraint option may improve the result.\"",2,1,1,20847294942457445314,
+   "Local"},
+  "MessageTemplate"]], "Message", "MSG",
+ CellChangeTimes->{
+  3.7343251793061686`*^9},ExpressionUUID->"e51aa855-a7f1-4ccf-bfd7-\
+99806652a55e"],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox[
+   RowBox[{"8", " ", "X"}], "27"], "\[Equal]", "8"}]], "Output",
+ CellChangeTimes->{
+  3.734325184321212*^9},ExpressionUUID->"902e9c1d-b04d-430a-a14d-\
+373a90cad722"]
+}, Open  ]]
+},
+WindowSize->{759, 833},
+WindowMargins->{{Automatic, 452}, {Automatic, 69}},
+FrontEndVersion->"11.2 for Microsoft Windows (64-bit) (September 10, 2017)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 84, 0, 34, "WolframAlphaShort",ExpressionUUID->"104cbe6f-9fcb-400a-8d8b-6bfc9132e799"],
+Cell[CellGroupData[{
+Cell[667, 24, 47639, 976, 1027, "WolframAlphaShortInput",ExpressionUUID->"922d7885-6119-43ca-86b8-6f68c29ee57b"],
+Cell[48309, 1002, 577, 12, 40, "Message",ExpressionUUID->"e51aa855-a7f1-4ccf-bfd7-99806652a55e"],
+Cell[48889, 1016, 205, 6, 88, "Output",ExpressionUUID->"902e9c1d-b04d-430a-a14d-373a90cad722"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

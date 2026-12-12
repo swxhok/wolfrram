@@ -1,0 +1,326 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     15220,        318]
+NotebookOptionsPosition[     14497,        297]
+NotebookOutlinePosition[     14912,        313]
+CellTagsIndexPosition[     14869,        310]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Graphics", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"Thick", ",", "Blue", ",", 
+     RowBox[{"KochCurve", "[", "5", "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"Red", ",", 
+       RowBox[{"PointSize", "[", "0.02", "]"}], ",", 
+       RowBox[{"Point", "[", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", "0"}], "}"}], "]"}]}], "}"}]}], "}"}], ",", 
+   RowBox[{"AspectRatio", "->", "Automatic"}], ",", 
+   RowBox[{"Axes", "->", "False"}], ",", 
+   RowBox[{"Frame", "->", "False"}], ",", 
+   RowBox[{"ImageSize", "->", "Large"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.950695873319889*^9, 3.950695873319889*^9}, {
+  3.950696233297844*^9, 3.9506962718956623`*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"47025d39-e684-cb47-a250-f09a1ca6effd"],
+
+Cell[BoxData[
+ GraphicsBox[
+  {RGBColor[0, 0, 1], Thickness[Large], LineBox[CompressedData["
+1:eJxdm3ecl8W1xhE1ChijRrERlRhRY/SqWNCIL0UssaBesYGExJKYKE1QicFr
+JUbBIGaJaAhFll6Wlaa0pXfYXTqssissW2CXqLHcqyR33znn+8zn/e0/+3k+
+z5wzZ86cmTnvmfm1/HWvux9t3KhRoyOOatQo/Z/7l3fjXyaes7t3Ai6v2fZd
+wc0Dkkl/fvOioy9/MjH+hRz+z8Kvzv+/VgP+Z0gy0dvDGx7o8kOFf/tfYxa+
+8tWw5PqqyeUvV76a/Py0D0qrT8wTb/IjhL9/xIqq2y7+W47+ETn9jxS+f9xx
+13387qgc+0eLt/7HCpec+9PVVx01Tvrh6d/syxcO6s8en2M//BDJT3KM/qbN
+r/l5x2SY+CTI50kejP5+81oMWv7GCB//BO8vz8c/SfiWT355zMP3Tk6e8vbw
+Zs/IJNV+yiNThM9a1afFqj5Tk14Xv1D94ydGJ+a/aW7vyMT8N0P40IyXL7to
+yHTZA4+95t8C4bVFm6f9769mqv1/rk0HOFP22vgLhVvP7jZvSq/CpEnGP4Xy
+H/KTHaO/nfsffkomvgq9/UDpn5qZ38Kc+Z8l/L1/9NzwgzdmKX5sfmaLt/mZ
+I7xz0AufPjV+juIHPhu/c4U7PNek7rxZcxU/z3x5++f/vnZeTvx/KDyl17Cv
+ty+ZlxP/H6p/m/+PhJ8PE/SR7Lf5ny/+7DD/C4Tvaj+n5ehvFiTjvX0L5yd4
+/xYfC50fmHx0ZfKzu7+3KGnr9sNP8PlBnvWAfuYXnvlHHox+4tnij/7yPP4W
+C4fwO6Eo6ZuJz8Vuz8jkV+t/8f5N9xQJB/f/rUjxD2/2jZU8GP3v//uzIQ+f
+NE682Zsv+8DYT/vs+PJzxp8v/+zc9HDrcfMmiLfxT5I8GP3Hj9m6Y1/3KeJt
+vqdJHoz+jn1vev68o2f4+l/g4y+QPBj9C8aUnfhBl5kaHzzjB+Mf2mf9V5jj
+30L5/97X8x7ZfMEHvn9E3tb3EuGCtPuzliTzXT98T+/f1n/Epz+bjmCp2tv6
+Xyre1v9S2f/SEx3bfXbNMrWHp/+RkyqXPjRwmfDc/X/qtLZomeyHt/meJXkw
++j/re8fcL76NvM3/bMmD0f9G12Oanrxpjp8fy8Xb/hRxg/Pv/OPG5WoPb/E0
+1/evFcL3dkn/ViTn3lDU7Yqx85KwvbwTedu/Vgq/vmnEg5eUrZB+ePq3/S/i
+L5b9+NHympVqb/vfKvG2/0V8wfW/+d2HvVfJP/Dj3H/Ig9F/n/sfvqnPD/Jg
+9BOf7Z1n/m3/XS381uX/7Pf751erve2/kbf9d41wunp+NHiN2sMTL6c8cmbj
+1zdFHKb/pLWKH9u/14q3/TviID5ireITnni2/X2dcMPk//XFCevUvsE5p9bX
+Rt7W/3rZ3zhM8Pqkg+8PLZyf6PsH8mD0s//Asz8hD0Z/dn9br/0PeTD6x/n+
+yfgS5xk/GP/ke3v4pr5/418w/u/t+z/8FD8fkJ/sGP1P+/kC387PH+wDY39/
+b8/44Bk/GP80y5yP692eIZIHo5/8J8sPlDz5D/rJf852Pnv+R/z7MMANyh/s
+fNgg3s6HjcJb+lZMX3TLRuUn8OQvdn5EHLb/4o3Kf8L2dvIm8XZ+RByW732b
+pB+e/u38KY72NJwOb11eLPvt/Im8nT8RHxs2iGLph5/p/Q8PHRTLnnMfTVd4
+seyHJz9Ffrxj9DO/8O0z+XOx4gH9xI+dfyU5+XWJ8qX79vykwcUlypfgiefK
+w/0vfSy/RPl/nxAgJcp/7PwsUb5v52ep8qXBDzz+r9ealiqfh8ceO19LZc+S
+tPu3SmXPHQ27a0MPytfs/CtNrnMcjq8tpcmxmfy/1ON1iOTJJ9FP/MNn8//S
+ZIxj9Gfz/1LNv53Pm4VPSJdX182KHzufI2/nc8Q3HJ2egJsVP/CjvH87v7co
+frqHA2qL4udAjzRAI2/n95ak0HF6ujzw+Bbph6d/O/8jnp6G/z+35Hy/bBXf
+I5z/ETcc3sObPbNV+X8X5wu8/94hP9iq/P9wwc0NIbBV+T8884N8vmP08/0L
+T7z3cnniCf3Em+UfWxVfln9sUzylq+Ou9tuU/8MTz4vDBr9N8XxrCIBtin94
+8n3kj3WMfvJ5eM6rrH35sp/2jK+t84wfjH92+PkI38/PT/zLeYp+zl948n3k
+Oa/RT/4Pz/mPfeDvXD/5DOODZ/xg/EN7ePKvrH8Lk9vc/+Q/lj9G3vI7/F+Y
+NOxdDStom/IZePIZy/+2C797dvMLj+y8Xe0t/4u85X/bZb8NL7bv4Dz2PDQv
+ZIDCtWl6d/oO2Q9Pvo88GP3Z/Ha78t9uLg9GP/mz5ac7xFt+GvFZ4QCP7eHJ
+36eGCY647Zt727y5d4fyf3iLrw8lD0b/kp8NmHFP/4/EW/zNl31g7Kc944Nn
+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
+cuKvQPs/7eGP8/6Jb+xh/3/A7Wd9wLN+uG9i/0E/PP2zPsGsX9qzvuFZ/2D2
+h06Z+8FKz5enSX6KY/Sf4PeP8E/7/STyzzhGf1nmfrMy6eD3n8i3d8z+Ocnv
+T9lf4dl/2znGP7z/gee9T8uMf8dq/+H9DzzvJZCf5hj9vP/J9p+Xcz7lyf7e
+3j57vuVp/Nxn458mmfvxymSc358jz/sS/M/7h+z8DJT8LMfo5/1DD+ez9/8R
+X3hk+gVcmWz09na/EHm7f4i4YyhQViazvT38cO/fyo/wA5PisEArk5vd/rB6
+DlcmczLv6/cnCxyn1Y3Fx+93/knx9G/3DxGHz4+798t+u3+IvN3/RPx2Ory8
+/fLPbc7jP7ufgB+YnNM8eMjj8VXxzA/yvH9AP+8f4Jl/5ImPs10/8WP3H/sV
+b3b/sV/vh64NBfr9vt5GiJ/u8ftCmOAqt39kEsp/LaqSPh7/x4f7kyrF+3vB
+gKpkhuN7hj557AXXVyXPun74Dt6/3a9UyZ5eoUBdJfvD592wKo3P7j+qNP5v
+wwZcJf/A834Ked6/9XT9Hdz/8NMz7+urFE/on+7z29555t/uZyI291cpfux+
+J/J2P1Md4y9MULXiH36+92/3N9WK/0Xp7cOt1Yr/UH7tVi177f6mWuvn1vdv
+apiCasU/PP3b/U/EofxUUC377f4n8nb/H/EL6fH2r2q9L7rGed6/2f1QTfw9
+Q/hArdH7JXjmC/kxjtHP+y543n8hz3ue41x/T48fu3+KvN0/1Sh+zg8HdE3O
+719qtJ8/GQp8NXr/Nju9fnmuRu9/4Hn/gzzvf9DPex543u9k7cuX/ZxHjI/3
+QYwfjH94/wPPex/k+zrG/8f5+Zv1/zTJ5ztGfzs/3+Gf9PMfeTD2f+T5A+Pj
+/QzjB+Of+Zn3zzXKX/Av73lmuf+7eP7zbbg/jLzd70X5cP3w96gfnv7t/i9i
+Kw/H9nb/V6P3Pnb/Vyv8dPo68txavV+C5/1SSN+uiDgcj51q9f4cnnwVed7/
+oJ/3P/C830Ee3Nj1857H7idrlS/b/WTEYXpfq1W+Db/L8/eHw/1lxBMnp3+1
+yv/D9eL8yNv1TcRXr0l30Kgfnv7t/jPiu0MCfED2vxPuPw+ID+W/DhF/kpZP
+Lzug/B8efyJP/n+X6yf/hyd/Rh6MfvL/Vs6T/xaG+9eIQ3rX74DyZ7t/jbzd
+v0b8w3T7nhfbwxO/6ely9Zpoz+hw/XxA+b/d30be7m8P6vvh4lT826gfnv6P
+CAlWxOH6KDmo9uF6587I2/1fxEF7j4PK/1s4T/6PPPk/+sn/4cn/kSf/R39Z
+5v3/QeX/yJPf3+L6yf8b+/jg+/v4yf8vcf+w38KT/1dn/Ds2GeP+J/+H57xA
+nnwI/eT/2f7zZB/5DfaT/zA+eMbP+YV/sr+PO6j8H3nyS/xP/p+dn4GSJ39F
+f/b9/0Gd/3Y/HHH4/B13UPmD3S9H3u6HI25WmL7AOaj8B578x+6PDyr/ecc+
+AJT/hO3tjDrlP3Z/XKf857xwgVun/Aee/u3+OeL0dvgfPetkv93vR97unyN+
+MFzg1ck/P3Qe/40OHdQp/68Kz7vrlP/DMz/Ik/+jn/wWnvlHnvjY7/qJHysv
+1Cne7P67Xvl2SN9PrVf+D0/+f1NI4OuV//8lPf7b1Cv/3xruz+sV73Z/Xq/8
+PxwfD9Yr/4cn/7f79WjPVWEC6mX/HzemN/T1Gp/df9dr/OH6enG9/ANPPok8
++f+Vrp/8H578H3niCf3k//DMv93PRxyuX448pPix+/1D4u3+P+LweXfjIcU/
+PPFr9/eHFP8h/f/tIcV/SK8GHJK9dn9/SN+/J4YE55DiH57+7f4/4hD+G6L9
+dv8feV/lwv8PZCxx8A==
+    "]], 
+   {RGBColor[1, 0, 0], PointSize[0.02], PointBox[{0, 0}]}},
+  AspectRatio->Automatic,
+  Axes->False,
+  Frame->False,
+  ImageSize->Large]], "Output",
+ CellChangeTimes->{
+  3.950695880408476*^9, 3.9506962425812054`*^9, {3.950696324619095*^9, 
+   3.95069632534927*^9}},
+ CellLabel->"Out[9]=",ExpressionUUID->"98d92e8d-913c-e844-b67f-4216bba5d9b5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ResourceFunction", "[", "\"\<InstallNotebookAssistant\>\"", "]"}], 
+  "[", "]"}]], "Input",
+ CellChangeTimes->{{3.9506967735011787`*^9, 3.9506967735011787`*^9}},
+ CellLabel->"In[17]:=",ExpressionUUID->"cba21640-ff1b-524d-b272-abfb85319b0a"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["Success",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    TemplateBox[{
+      PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxOpener"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            FrameBox[
+             StyleBox["\"\[Checkmark]\"", 
+              Directive[
+               RGBColor[
+               0.3607843137254902, 0.596078431372549, 0.3803921568627451], 
+               25], StripOnInput -> False], ContentPadding -> False, 
+             FrameStyle -> None, FrameMargins -> {{0, 0}, {0, 0}}, 
+             StripOnInput -> False], 
+            GridBox[{{
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{"\"Message\"", "\": \""}, "RowDefault"], 
+                  "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                 TagBox[
+                 "\"New updates have been installed. Restart the Wolfram \
+system to apply the changes.\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{"\"TimeStamp\"", "\": \""}, "RowDefault"], 
+                  "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                 TagBox["\"Tue 11 Mar 2025 15:46:27\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource["FEBitmaps", "SummaryBoxCloser"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              BaseStyle -> {}, Evaluator -> Automatic, Method -> 
+              "Preemptive"], Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 
+                3.5 (CurrentValue["FontCapHeight"]/AbsoluteCurrentValue[
+                 Magnification])}]], 
+            FrameBox[
+             StyleBox["\"\[Checkmark]\"", 
+              Directive[
+               RGBColor[
+               0.3607843137254902, 0.596078431372549, 0.3803921568627451], 
+               25], StripOnInput -> False], ContentPadding -> False, 
+             FrameStyle -> None, FrameMargins -> {{0, 0}, {0, 0}}, 
+             StripOnInput -> False], 
+            GridBox[{{
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{"\"Message\"", "\": \""}, "RowDefault"], 
+                  "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                 TagBox[
+                 "\"New updates have been installed. Restart the Wolfram \
+system to apply the changes.\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{"\"TimeStamp\"", "\": \""}, "RowDefault"], 
+                  "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                 TagBox["\"Tue 11 Mar 2025 15:46:27\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox[
+                  TemplateBox[{"\"Tag\"", "\": \""}, "RowDefault"], 
+                  "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                 TagBox["\"NotebookAssistantInstalled\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+          AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  Success[
+  "NotebookAssistantInstalled", <|
+   "MessageTemplate" :> 
+    "New updates have been installed. Restart the `system` system to apply \
+the changes.", "MessageParameters" -> <|"system" -> "Wolfram"|>, "TimeStamp" -> 
+    "Tue 11 Mar 2025 15:46:27"|>],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellChangeTimes->{3.950696787503927*^9},
+ CellLabel->"Out[17]=",ExpressionUUID->"ecc5796a-918f-1142-9888-735eae30bea3"]
+}, Open  ]]
+},
+WindowSize->{1012.5, 721.5},
+WindowMargins->{{Automatic, 180.75}, {-15.75, Automatic}},
+FrontEndVersion->"14.2 for Microsoft Windows (64-bit) (December 26, 2024)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"e1a3e546-7aa9-4044-8682-1702938936bc"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 774, 18, 47, "Input",ExpressionUUID->"47025d39-e684-cb47-a250-f09a1ca6effd"],
+Cell[1353, 42, 7241, 124, 199, "Output",ExpressionUUID->"98d92e8d-913c-e844-b67f-4216bba5d9b5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8631, 171, 275, 5, 28, "Input",ExpressionUUID->"cba21640-ff1b-524d-b272-abfb85319b0a"],
+Cell[8909, 178, 5572, 116, 78, "Output",ExpressionUUID->"ecc5796a-918f-1142-9888-735eae30bea3"]
+}, Open  ]]
+}
+]
+*)
+
