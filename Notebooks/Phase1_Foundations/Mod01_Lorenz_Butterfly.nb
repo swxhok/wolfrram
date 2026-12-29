@@ -1,0 +1,408 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[CellGroupData[{
+Cell["Module 1: The Lorenz System and the Butterfly Attractor", "Title", ExpressionUUID->"abaabc42-1167-4313-8bd0-fe7f8ead51b1"],
+
+Cell["Gleick (Chaos, Ch. 1), Strogatz (Nonlinear Dynamics and Chaos, Ch. 9.1\[Dash]9.5), and C2 Symmetry", "Subtitle", ExpressionUUID->"2ef7228b-d925-4396-ad9f-d4f21c63b4e3"],
+
+Cell[TextData[{
+ "In the winter of 1961, MIT meteorologist Edward N. Lorenz restarted a 12-variable atmospheric model on his Royal McBee LGP-30 computer by typing ",
+ StyleBox["0.506", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " instead of the internal six-digit value ",
+ StyleBox["0.506127", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". As James Gleick recounts in ",
+ StyleBox["Chaos", FontSlant->Italic],
+ ", Lorenz expected a negligible one-part-in-a-thousand ripple. Instead, the two simulated weather tracks drifted apart exponentially until they bore no resemblance to each other\[Dash]shattering the classical assumption that deterministic equations guarantee long-range predictability. Seeking the minimal core of that instability, Lorenz distilled Rayleigh\[Dash]B\[EAcute]nard thermal convection into three coupled nonlinear ODEs (1963), the same equations that govern the ",
+ StyleBox["Malkus waterwheel", FontWeight->Bold],
+ " in Strogatz Ch. 9.1. In this notebook we verify every equilibrium, Jacobian, eigenvalue, and bifurcation threshold symbolically, visualize the 3D butterfly attractor and sensitive dependence, explore the Rayleigh parameter ",
+ StyleBox["r", FontSlant->Italic],
+ " interactively across six dynamical regimes, and extract Lorenz's 1D tent-like return map."
+}], "Text", ExpressionUUID->"1c8d3e8b-ad6a-42db-be9b-0fa7a5fac6a8"],
+
+Cell[CellGroupData[{
+Cell["0. Setup", "Section", Background->RGBColor[0.95, 0.97, 1.0], ExpressionUUID->"657683c1-f246-4b6b-ad88-ea981e60502a"],
+
+Cell["Start with a clean global symbol namespace:", "Text", ExpressionUUID->"78bd614d-08b5-49b6-a9df-2ad10083a06a"],
+
+Cell["ClearAll[\"Global`*\"]", "Input", ExpressionUUID->"82af16f7-9e26-4ef3-bc14-cafb87f28604"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["1. The Lorenz Equations, Symmetry, and Volume Contraction", "Section", Background->RGBColor[0.95, 0.97, 1.0], ExpressionUUID->"e5ddbe21-3850-4732-a237-f70b7bdc5c3f"],
+
+Cell[TextData[{
+ "The Lorenz system is the three-dimensional autonomous flow ",
+ StyleBox["x' = sigma (y - x),  y' = r x - y - x z,  z' = x y - b z", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " with positive parameters ",
+ StyleBox["sigma", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " (Prandtl number, standard ",
+ StyleBox["10", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "), ",
+ StyleBox["b", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " (convection-roll aspect ratio, standard ",
+ StyleBox["8/3", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "), and ",
+ StyleBox["r", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " (normalized Rayleigh heating parameter, standard ",
+ StyleBox["28", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "). In Rayleigh\[Dash]B\[EAcute]nard convection, ",
+ StyleBox["x", FontSlant->Italic],
+ " measures the convective overturning rate, ",
+ StyleBox["y", FontSlant->Italic],
+ " measures the horizontal temperature difference between rising and falling fluid, and ",
+ StyleBox["z", FontSlant->Italic],
+ " measures the distortion of the vertical temperature profile from linearity. Equivalently, in Willem Malkus's mechanical waterwheel (Strogatz \[Section]9.1), ",
+ StyleBox["x", FontSlant->Italic],
+ " is the wheel's angular velocity while ",
+ StyleBox["y", FontSlant->Italic],
+ " and ",
+ StyleBox["z", FontSlant->Italic],
+ " are the first Fourier harmonics of the water-mass distribution around the rim."
+}], "Text", ExpressionUUID->"d76376a3-f4dc-48e2-b247-83ae37ef681c"],
+
+Cell[TextData[{
+ StyleBox["C2 Rotational Symmetry: ", FontWeight->Bold],
+ "The equations are invariant under the 180-degree rotation ",
+ StyleBox["(x, y, z) -> (-x, -y, z)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " around the z-axis (reversing clockwise and counterclockwise convection rolls, or wheel spin direction). Consequently, non-trivial solutions come in symmetric pairs or are self-symmetric, and the entire z-axis ",
+ StyleBox["x = y = 0", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " is an invariant line on which ",
+ StyleBox["z(t) = z(0) Exp[-b t] -> 0", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "."
+}], "Item", ExpressionUUID->"44f3947f-7b3b-45b9-a6b5-0fdfefa184c9"],
+
+Cell[TextData[{
+ StyleBox["Constant Volume Contraction: ", FontWeight->Bold],
+ "The divergence of the vector field is strictly negative and constant everywhere in phase space: ",
+ StyleBox["div(f) = -(sigma + 1 + b) < 0", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". By Liouville's theorem, any volume ",
+ StyleBox["V(t)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " of initial conditions shrinks exponentially as ",
+ StyleBox["V(t) = V(0) Exp[-(sigma + 1 + b) t]", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". At standard parameters (",
+ StyleBox["sigma = 10, b = 8/3", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "), volume collapses by a factor of ",
+ StyleBox["Exp[-41/3] \[TildeTilde] 1.16 * 10^-6", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " per unit time! Thus every attractor must have ",
+ StyleBox["zero 3D volume", FontWeight->Bold],
+ " (a point, a curve, or a fractal strange attractor of dimension just above 2, specifically ",
+ StyleBox["d \[TildeTilde] 2.06", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ")."
+}], "Item", ExpressionUUID->"719b11dc-817a-46d2-bad5-88eacd0b1b6a"],
+
+Cell["(* Define the Lorenz vector field and standard parameters *)\nlorenzField[x_, y_, z_, sigma_, r_, b_] := {\n  sigma*(y - x),\n  r*x - y - x*z,\n  x*y - b*z\n};\n\nstdParams = {sigma -> 10, b -> 8/3, r -> 28};\n\n(* 1. Verify C2 equivariance under (x, y, z) -> (-x, -y, z) *)\nsymmetryCheck = Simplify[\n  lorenzField[-x, -y, z, sigma, r, b] == {-1, -1, 1}*lorenzField[x, y, z, sigma, r, b]\n];\n\n(* 2. Compute phase-space divergence and unit-time volume contraction factor *)\ndivField = Simplify[Div[lorenzField[x, y, z, sigma, r, b], {x, y, z}]];\ndivStd = divField /. stdParams;\nvolFactorPerUnitT = N[Exp[divStd], 6];\n\nGrid[\n  {\n    {\"C2 Symmetry (x,y,z) -> (-x,-y,z) holds?\", symmetryCheck},\n    {\"Symbolic divergence div(f)\", divField},\n    {\"Divergence at sigma=10, b=8/3\", divStd},\n    {\"Volume factor V(1)/V(0) = Exp[div(f)]\", volFactorPerUnitT}\n  },\n  Frame -> All,\n  Alignment -> Left\n]", "Input", ExpressionUUID->"cb7f2af3-7ea8-4f75-8452-484605e1b40b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["2. Equilibria, Jacobians, and Bifurcation Thresholds", "Section", Background->RGBColor[0.95, 0.97, 1.0], ExpressionUUID->"f5f134a2-4388-45e2-b751-7cf5e8662df7"],
+
+Cell[CellGroupData[{
+Cell["2.1 Symbolic Equilibria and the Pitchfork Bifurcation at r = 1", "Subsection", ExpressionUUID->"ec840c75-bf38-4e50-96df-c25bd562f62f"],
+
+Cell[TextData[{
+ "Setting ",
+ StyleBox["lorenzField[x, y, z, sigma, r, b] == {0, 0, 0}", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " yields the origin ",
+ StyleBox["O = (0, 0, 0)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " (pure conduction / motionless waterwheel) for all ",
+ StyleBox["r", FontSlant->Italic],
+ ", plus a symmetric pair of convective equilibria ",
+ StyleBox["C+ / C- = (\[PlusMinus]Sqrt[b(r - 1)], \[PlusMinus]Sqrt[b(r - 1)], r - 1)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " born in a ",
+ StyleBox["supercritical pitchfork bifurcation at r = 1", FontWeight->Bold],
+ ". At standard parameters (",
+ StyleBox["sigma = 10, b = 8/3, r = 28", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "), ",
+ StyleBox["C\[PlusMinus] = (\[PlusMinus]6 Sqrt[2], \[PlusMinus]6 Sqrt[2], 27) \[TildeTilde] (\[PlusMinus]8.4853, \[PlusMinus]8.4853, 27)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "."
+}], "Text", ExpressionUUID->"7249e1da-df3e-4616-af65-6e95d0113b5e"],
+
+Cell["(* Solve symbolically for all three fixed points *)\nequilibria = Solve[Thread[lorenzField[x, y, z, sigma, r, b] == 0], {x, y, z}];\nequilibriaPts = {x, y, z} /. equilibria;\n\n(* Evaluate fixed points at sigma = 10, b = 8/3, r = 28 *)\nequilibriaStdExact = Simplify[equilibriaPts /. stdParams];\nequilibriaStdNum = N[equilibriaStdExact, 6];\n\nGrid[\n  Prepend[\n    Transpose[{{\"Origin O\", \"C-\", \"C+\"}, equilibriaPts, equilibriaStdExact, equilibriaStdNum}],\n    {\"Equilibrium\", \"Symbolic (x*, y*, z*)\", \"Exact (r = 28)\", \"Numeric (r = 28)\"}\n  ],\n  Frame -> All,\n  Alignment -> Left\n]", "Input", ExpressionUUID->"f9b6116e-cfb9-4c69-82ec-0d921a905dd7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["2.2 Jacobian and Eigenvalues at the Origin O", "Subsection", ExpressionUUID->"be937e0f-b601-45d7-abb2-ae4b8db49cc3"],
+
+Cell[TextData[{
+ "At the origin ",
+ StyleBox["(0, 0, 0)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", the ",
+ StyleBox["z", FontSlant->Italic],
+ "-direction decouples cleanly with eigenvalue ",
+ StyleBox["lambda_3 = -b < 0", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", while the ",
+ StyleBox["(x, y)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " block has eigenvalues ",
+ StyleBox["(-(sigma + 1) \[PlusMinus] Sqrt[(sigma + 1)^2 + 4 sigma (r - 1)]) / 2", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". For ",
+ StyleBox["0 < r < 1", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", all three eigenvalues are negative and the origin is a global sink. For ",
+ StyleBox["r > 1", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", one real eigenvalue becomes positive while two remain negative, creating a ",
+ StyleBox["1D unstable manifold", FontWeight->Bold],
+ " and a ",
+ StyleBox["2D stable manifold", FontWeight->Bold],
+ " (which contains the invariant z-axis). At ",
+ StyleBox["sigma = 10, b = 8/3, r = 28", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", the exact eigenvalues are ",
+ StyleBox["(-11 + Sqrt[1201])/2 \[TildeTilde] +11.8277", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", ",
+ StyleBox["(-11 - Sqrt[1201])/2 \[TildeTilde] -22.8277", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", and ",
+ StyleBox["-8/3 \[TildeTilde] -2.6667", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "."
+}], "Text", ExpressionUUID->"2e067e95-b3ab-4184-bf2d-58be3aed60c6"],
+
+Cell["(* General Jacobian matrix *)\njac[x_, y_, z_, sigma_, r_, b_] := D[lorenzField[x, y, z, sigma, r, b], {{x, y, z}}];\n\n(* Jacobian and eigenvalues at the Origin O = (0, 0, 0) *)\njacOrigin = jac[0, 0, 0, sigma, r, b];\neigOriginSym = Simplify[Eigenvalues[jacOrigin]];\neigOriginStdExact = Simplify[eigOriginSym /. stdParams];\neigOriginStdNum = SortBy[N[eigOriginStdExact, 8], -Re[#] &];\n\n(* Verify trace equals divergence *)\ntraceOriginCheck = Simplify[Total[eigOriginSym] == divField];\n\nColumn[{\n  Row[{\"Jacobian J(0, 0, 0) = \", MatrixForm[jacOrigin]}],\n  Row[{\"Symbolic eigenvalues: \", eigOriginSym}],\n  Row[{\"Exact eigenvalues (r = 28): \", eigOriginStdExact}],\n  Row[{\"Numeric eigenvalues (r = 28): \", eigOriginStdNum}],\n  Row[{\"Sum of eigenvalues == div(f)? \", traceOriginCheck}]\n}, Spacings -> 1]", "Input", ExpressionUUID->"0f6e6a40-7544-4786-a659-428f4f7ae4a1"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["2.3 Stability of C+ / C- and the Subcritical Hopf Bifurcation at r_H", "Subsection", ExpressionUUID->"b90ecc85-1210-4e1d-aaaa-60d401349a36"],
+
+Cell[TextData[{
+ "By ",
+ StyleBox["C2", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " symmetry, ",
+ StyleBox["C+", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and ",
+ StyleBox["C-", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " share the exact same characteristic polynomial: ",
+ StyleBox["lambda^3 + (sigma + b + 1) lambda^2 + b (sigma + r) lambda + 2 sigma b (r - 1) = 0", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". To find where the complex conjugate pair crosses the imaginary axis, set ",
+ StyleBox["lambda = I omega", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and equate real and imaginary parts to zero. Provided ",
+ StyleBox["sigma > b + 1", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", this gives the ",
+ StyleBox["subcritical Hopf bifurcation threshold", FontWeight->Bold],
+ " ",
+ StyleBox["r_H = sigma (sigma + b + 3) / (sigma - b - 1)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". At ",
+ StyleBox["sigma = 10, b = 8/3", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", ",
+ StyleBox["r_H = 470/19 \[TildeTilde] 24.7368", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". Because the Hopf bifurcation is ",
+ StyleBox["subcritical", FontSlant->Italic],
+ ", unstable limit cycles (born earlier in the homoclinic explosion at ",
+ StyleBox["r \[TildeTilde] 13.926", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ") shrink onto ",
+ StyleBox["C+", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and ",
+ StyleBox["C-", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and annihilate their stability at ",
+ StyleBox["r_H", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". For ",
+ StyleBox["r = 28 > r_H", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", each convective equilibrium is a ",
+ StyleBox["saddle-focus", FontWeight->Bold],
+ " with one fast attracting real direction (",
+ StyleBox["lambda_1 \[TildeTilde] -13.8546", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ") and a 2D spiral-out unstable plane (",
+ StyleBox["lambda_{2,3} \[TildeTilde] +0.09396 \[PlusMinus] 10.1945 I", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ")."
+}], "Text", ExpressionUUID->"1cd0df23-452e-409a-82ff-61f615aad1ae"],
+
+Cell["(* Jacobian and monic characteristic polynomial at C+ (identical spectrum at C-) *)\ncPlusRule = {x -> Sqrt[b*(r - 1)], y -> Sqrt[b*(r - 1)], z -> r - 1};\njacCPlus = Simplify[jac[x, y, z, sigma, r, b] /. cPlusRule];\nmonicCharPolyC = Collect[-CharacteristicPolynomial[jacCPlus, lam], lam];\n\n(* Derive r_H by setting lam = I*omega (omega > 0) and substituting omega^2 -> omegaSq *)\npolyAtImag = ComplexExpand[monicCharPolyC /. lam -> I*omega];\nhopfEqs = {\n  (ComplexExpand[Re[polyAtImag]] /. omega^2 -> omegaSq) == 0,\n  (Simplify[ComplexExpand[Im[polyAtImag]]/omega] /. omega^2 -> omegaSq) == 0\n};\nhopfSol = First[Solve[hopfEqs, {r, omegaSq}]];\nrHSym = Factor[r /. hopfSol];\nomegaHSqSym = Factor[omegaSq /. hopfSol];\nrHStdExact = rHSym /. {sigma -> 10, b -> 8/3};\nrHStdNum = N[rHStdExact, 8];\nomegaHStdNum = N[Sqrt[omegaHSqSym /. {sigma -> 10, b -> 8/3}], 8];\n\n(* Eigenvalues at C+ / C- for sigma = 10, b = 8/3, r = 28 *)\neigCStdNum = SortBy[Eigenvalues[N[jacCPlus /. stdParams, 16]], Re];\n\nColumn[{\n  Row[{\"Jacobian J(C+) = \", MatrixForm[jacCPlus]}],\n  Row[{\"Monic characteristic polynomial: \", monicCharPolyC, \" == 0\"}],\n  Row[{\"Symbolic Hopf threshold r_H = \", rHSym, \"  (requires sigma > b + 1)\"}],\n  Row[{\"r_H at sigma=10, b=8/3: \", rHStdExact, \" \\[TildeTilde] \", rHStdNum,\n       \"  (Hopf frequency omega_H \\[TildeTilde] \", omegaHStdNum, \")\"}],\n  Row[{\"Eigenvalues at C+/C- (r = 28): \", N[eigCStdNum, 8]}],\n  Row[{\"Sum of eigenvalues at C+ (r = 28): \", N[Chop[Total[eigCStdNum]], 8],\n       \"  (matches -41/3 \\[TildeTilde] \", N[-41/3, 8], \")\"}]\n}, Spacings -> 1]", "Input", ExpressionUUID->"a2bb1fb2-9385-4eed-99f0-2658c9fa6419"],
+
+Cell["(* Visualize the leading eigenvalue Re(lambda_max) across r in [0, 35] *)\nmaxReOrigin[rVal_?NumericQ] := Max[Re[Eigenvalues[N[jacOrigin /. {sigma -> 10, b -> 8/3, r -> rVal}]]]];\nmaxReC[rVal_?NumericQ] := Max[Re[Eigenvalues[N[jacCPlus /. {sigma -> 10, b -> 8/3, r -> rVal}]]]];\n\nShow[\n  Plot[\n    {maxReOrigin[rv], ConditionalExpression[maxReC[rv], rv > 1]},\n    {rv, 0.05, 35},\n    PlotStyle -> {\n      Directive[Thick, RGBColor[0.12, 0.47, 0.71]],\n      Directive[Thick, RGBColor[0.84, 0.15, 0.16]]\n    },\n    PlotRange -> {{0, 35}, {-2.5, 4.0}},\n    AxesLabel -> {\"r\", \"Max Re(\\[Lambda])\"},\n    PlotLabel -> Style[\"Stability Spectrum: Pitchfork (r = 1) and Subcritical Hopf (r_H \\[TildeTilde] 24.74)\", 13, Bold],\n    PlotLegends -> Placed[{\"Origin O\", \"Convective rolls C+ / C-\"}, {0.72, 0.78}],\n    GridLines -> {{1, 470/19, 28}, {0}},\n    GridLinesStyle -> Directive[Dashed, GrayLevel[0.55]],\n    ImageSize -> Large\n  ],\n  Graphics[{\n    Black, PointSize[0.015], Point[{1, 0}], Point[{470/19, 0}],\n    Text[Style[\"r = 1\\n(Pitchfork)\", 10], {3.2, -0.7}],\n    Text[Style[\"r_H = 470/19 \\[TildeTilde] 24.74\\n(Subcritical Hopf)\", 10], {24.74, -1.2}],\n    Text[Style[\"r = 28\\n(Chaos)\", 10, RGBColor[0.6, 0.1, 0.1]], {30.5, 0.75}]\n  }]\n]", "Input", ExpressionUUID->"51d05412-9163-440b-9eeb-d842efa9f2d0"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["3. The 3D Butterfly Attractor and Sensitive Dependence", "Section", Background->RGBColor[0.95, 0.97, 1.0], ExpressionUUID->"a00ea0f1-9225-4f74-bc3f-8df349c9e2c2"],
+
+Cell[CellGroupData[{
+Cell["3.1 The 3D Butterfly Attractor (sigma = 10, b = 8/3, r = 28)", "Subsection", ExpressionUUID->"5feb165d-4fc8-4588-b4fe-8f2b50910d6b"],
+
+Cell[TextData[{
+ "At ",
+ StyleBox["r = 28", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", all three fixed points ",
+ StyleBox["O", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", ",
+ StyleBox["C+", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", and ",
+ StyleBox["C-", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " are unstable (marked with ",
+ StyleBox["open circles", FontWeight->Bold],
+ " following Strogatz's convention), yet a trapping ellipsoid guarantees that every trajectory enters and remains inside a bounded region while phase-space volume shrinks at rate ",
+ StyleBox["e^(-41 t / 3)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". Trajectories spiral outward around ",
+ StyleBox["C+", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " until they approach the saddle at ",
+ StyleBox["O", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and switch unpredictably to the ",
+ StyleBox["C-", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " wing, tracing Lorenz's iconic double-spiral butterfly."
+}], "Text", ExpressionUUID->"da7109f9-4d27-4882-97c6-174870c495a4"],
+
+Cell["(* Reusable high-accuracy NDSolveValue helper *)\nsolveLorenz[rVal_?NumericQ, init : {x0_?NumericQ, y0_?NumericQ, z0_?NumericQ}, tEnd_?NumericQ, sigmaVal_: 10, bVal_: 8/3] :=\n  Module[{x, y, z, t},\n    NDSolveValue[\n      {\n        x'[t] == sigmaVal*(y[t] - x[t]),\n        y'[t] == rVal*x[t] - y[t] - x[t]*z[t],\n        z'[t] == x[t]*y[t] - bVal*z[t],\n        x[0] == x0, y[0] == y0, z[0] == z0\n      },\n      {x, y, z},\n      {t, 0, tEnd},\n      MaxSteps -> Infinity,\n      AccuracyGoal -> 12,\n      PrecisionGoal -> 12\n    ]\n  ];\n\n(* Integrate a standard chaotic trajectory at r = 28 *)\ntMaxButterfly = 50;\n{xB, yB, zB} = solveLorenz[28, {0, 1, 0}, tMaxButterfly];\n\n(* Strogatz-style open-circle markers for the three unstable equilibria at r = 28 *)\nunstableMarkers28 = Graphics3D[{\n  Text[Style[\"\\[EmptyCircle]\", 18, Bold, Black], {0, 0, 0}],\n  Text[Style[\"O\", 12, Bold, Black], {0, -3.0, -2.5}],\n  Text[Style[\"\\[EmptyCircle]\", 18, Bold, Black], {6 Sqrt[2], 6 Sqrt[2], 27}],\n  Text[Style[\"C+\", 12, Bold, Black], {6 Sqrt[2] + 2.5, 6 Sqrt[2] + 2.5, 29.5}],\n  Text[Style[\"\\[EmptyCircle]\", 18, Bold, Black], {-6 Sqrt[2], -6 Sqrt[2], 27}],\n  Text[Style[\"C-\", 12, Bold, Black], {-6 Sqrt[2] - 2.5, -6 Sqrt[2] - 2.5, 29.5}]\n}];\n\nShow[\n  ParametricPlot3D[\n    {xB[t], yB[t], zB[t]},\n    {t, 0, tMaxButterfly},\n    PlotPoints -> 400,\n    MaxRecursion -> 6,\n    PlotStyle -> Thickness[0.0025],\n    ColorFunction -> Function[{xv, yv, zv, tv}, ColorData[\"Rainbow\"][tv]],\n    AxesLabel -> {\"x\", \"y\", \"z\"},\n    PlotLabel -> Style[\"Lorenz Butterfly Attractor (\\[Sigma] = 10, b = 8/3, r = 28)\", 14, Bold],\n    BoxRatios -> {1, 1, 1},\n    PlotRange -> All,\n    ViewPoint -> {1.8, -2.6, 1.1},\n    ImageSize -> Large\n  ],\n  unstableMarkers28\n]", "Input", ExpressionUUID->"b6f4d3dd-ae75-44d3-87a4-e19dd9d54074"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["3.2 Sensitive Dependence and the Prediction Horizon (10^-6 Perturbation)", "Subsection", ExpressionUUID->"941335e8-6275-46ab-9913-03ecd79e5a26"],
+
+Cell[TextData[{
+ "Reproducing Lorenz's 1961 discovery, we launch two trajectories separated by ",
+ StyleBox["delta_0 = 10^-6", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ": ",
+ StyleBox["(0, 1, 0)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and ",
+ StyleBox["(0, 1 + 10^-6, 0)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". Because the largest Lyapunov exponent of the Lorenz attractor at ",
+ StyleBox["r = 28", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " is ",
+ StyleBox["lambda_max \[TildeTilde] 0.9056", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", tiny initial errors amplify as ",
+ StyleBox["delta(t) \[TildeTilde] delta_0 Exp[lambda_max t]", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". For ",
+ StyleBox["delta_0 = 10^-6", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", the two weather tracks remain visually indistinguishable until ",
+ StyleBox["t \[TildeTilde] 28\[Dash]30", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", after which they jump onto opposite wings of the butterfly. Improving measurement precision by a factor of 10 only buys ",
+ StyleBox["Log[10]/lambda_max \[TildeTilde] 2.54", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " additional time units of predictability (Strogatz \[Section]9.3)."
+}], "Text", ExpressionUUID->"0e96f696-b605-4cfe-9472-e0e6c289275b"],
+
+Cell["(* Compare two trajectories starting 10^-6 apart *)\ntMaxDiv = 45;\n{x1, y1, z1} = solveLorenz[28, {0, 1, 0}, tMaxDiv];\n{x2, y2, z2} = solveLorenz[28, {0, 1 + 10^-6, 0}, tMaxDiv];\n\n(* 1. 3D overlay of both trajectories *)\nbutterflyOverlay = ParametricPlot3D[\n  {{x1[t], y1[t], z1[t]}, {x2[t], y2[t], z2[t]}},\n  {t, 0, tMaxDiv},\n  PlotPoints -> 350,\n  MaxRecursion -> 5,\n  PlotStyle -> {\n    Directive[Thickness[0.0028], RGBColor[0.12, 0.47, 0.71]],\n    Directive[Thickness[0.0028], RGBColor[0.89, 0.22, 0.18], Opacity[0.8]]\n  },\n  AxesLabel -> {\"x\", \"y\", \"z\"},\n  PlotLabel -> Style[\"3D Overlay: Two Trajectories 10^-6 Apart\", 12, Bold],\n  PlotLegends -> Placed[{\"(0, 1, 0)\", \"(0, 1 + 10^-6, 0)\"}, Below],\n  BoxRatios -> {1, 1, 1},\n  ViewPoint -> {1.8, -2.6, 1.1},\n  ImageSize -> 380\n];\n\n(* 2. Time-series comparison of x(t) *)\nxComparisonPlot = Plot[\n  {x1[t], x2[t]},\n  {t, 0, tMaxDiv},\n  PlotStyle -> {\n    Directive[Thick, RGBColor[0.12, 0.47, 0.71]],\n    Directive[Thick, Dashed, RGBColor[0.89, 0.22, 0.18]]\n  },\n  AxesLabel -> {\"t\", \"x(t)\"},\n  PlotLabel -> Style[\"Time Series x(t): Divergence Near t \\[TildeTilde] 30\", 12, Bold],\n  PlotLegends -> Placed[{\"x1(t)\", \"x2(t)  (delta0 = 10^-6)\"}, Below],\n  GridLines -> {{30}, None},\n  GridLinesStyle -> Directive[Dotted, Gray],\n  ImageSize -> 420\n];\n\n(* 3. Logarithmic separation plot vs. Lyapunov growth Exp[0.9056 t] *)\nsepPlot = LogPlot[\n  {\n    Norm[{x1[t] - x2[t], y1[t] - y2[t], z1[t] - z2[t]}],\n    10^-6 * Exp[0.9056*t]\n  },\n  {t, 0, tMaxDiv},\n  PlotRange -> {{0, tMaxDiv}, {10^-7, 10^2}},\n  PlotStyle -> {\n    Directive[Thick, RGBColor[0.17, 0.63, 0.17]],\n    Directive[Dashed, Black]\n  },\n  AxesLabel -> {\"t\", \"||delta(t)||\"},\n  PlotLabel -> Style[\"Exponential Separation & Prediction Horizon (\\[Lambda]_max \\[TildeTilde] 0.906)\", 12, Bold],\n  PlotLegends -> Placed[{\"||u1(t) - u2(t)||\", \"10^-6 Exp[0.9056 t]\"}, Below],\n  GridLines -> {{30}, {1}},\n  GridLinesStyle -> Directive[Dotted, Gray],\n  ImageSize -> 420\n];\n\nColumn[{\n  Row[{butterflyOverlay, Spacer[15], xComparisonPlot}],\n  Spacer[10],\n  sepPlot\n}]", "Input", ExpressionUUID->"d43847cc-dc95-47a1-a4c1-c54027ff6d06"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["4. Interactive Parameter Explorer (r from 0.5 to 220)", "Section", Background->RGBColor[0.95, 0.97, 1.0], ExpressionUUID->"d4d3388b-cd59-4ae0-b3f1-406fcb740eef"],
+
+Cell[TextData[{
+ "Use the slider or one-click regime presets below to sweep ",
+ StyleBox["r", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " from ",
+ StyleBox["0.5", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " to ",
+ StyleBox["220", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " (with ",
+ StyleBox["sigma = 10, b = 8/3", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "). Watch how the equilibria change from ",
+ StyleBox["solid black dots", FontWeight->Bold],
+ " (stable sinks) to ",
+ StyleBox["open circles", FontWeight->Bold],
+ " (unstable saddles/saddle-foci) across six distinct regimes:"
+}], "Text", ExpressionUUID->"5c4d2f0e-6ac9-4042-bd82-34b132262dee"],
+
+Cell[TextData[{
+ StyleBox["r < 1 (e.g., r = 0.5): ", FontWeight->Bold],
+ "Origin O is a global sink; all trajectories decay to rest."
+}], "Item", ExpressionUUID->"45fb99d4-8949-4e1f-a21d-324b99267141"],
+
+Cell[TextData[{
+ StyleBox["1 < r < 24.74 (e.g., r = 10): ", FontWeight->Bold],
+ "Pitchfork bifurcation creates stable convection rolls C+ and C-."
+}], "Item", ExpressionUUID->"f1bd136d-5ffa-44d0-ad2b-1fcb67466734"],
+
+Cell[TextData[{
+ StyleBox["r = 21 (13.926 < r < 24.06): ", FontWeight->Bold],
+ "Transient chaos (preturbulence): chaotic wandering before eventually spiraling into C+ or C-."
+}], "Item", ExpressionUUID->"7969fdbc-feca-4572-94a3-aeb345ae3b95"],
+
+Cell[TextData[{
+ StyleBox["r = 28 (r > r_H \[TildeTilde] 24.74): ", FontWeight->Bold],
+ "Standard chaotic butterfly attractor; all three equilibria are unstable."
+}], "Item", ExpressionUUID->"e90bf5a7-756f-4b8f-b4a4-697fcca7a45c"],
+
+Cell[TextData[{
+ StyleBox["145 <= r <= 166 (e.g., 160, 150, 148, 145): ", FontWeight->Bold],
+ "Reverse period-doubling cascade as r decreases (periodic orbit at 160 -> period-2 at 150 -> period-4 at 148 -> chaos by 145). Toggle 'Skip transient' ON to see clean closed limit cycles!"
+}], "Item", ExpressionUUID->"58599ad9-a159-42af-b7fc-b223682fe63b"],
+
+Cell[TextData[{
+ StyleBox["r = 166.3: ", FontWeight->Bold],
+ "Type-I Pomeau\[Dash]Manneville intermittency just above the tangent bifurcation at r \[TildeTilde] 166.07: long near-periodic laminar stretches interrupted by chaotic bursts."
+}], "Item", ExpressionUUID->"fa1074b1-fd23-41db-ba38-9d29a0076b9c"],
+
+Cell["Manipulate[\n  Module[\n    {\n      sigma = 10, b = 8/3, rH = 470/19,\n      x, y, z, t, xF, yF, zF, tStart,\n      regimeLabel, eqGraphics, p3d, pTS\n    },\n    tStart = If[skipTransient, Min[25, tMax/2], 0];\n    {xF, yF, zF} = NDSolveValue[\n      {\n        x'[t] == sigma*(y[t] - x[t]),\n        y'[t] == r*x[t] - y[t] - x[t]*z[t],\n        z'[t] == x[t]*y[t] - b*z[t],\n        x[0] == 0, y[0] == 1, z[0] == 0\n      },\n      {x, y, z},\n      {t, 0, tMax},\n      MaxSteps -> Infinity\n    ];\n\n    regimeLabel = Which[\n      r < 1, \"Origin Sink (r < 1): pure conduction, global attraction to O\",\n      r < 13.926, \"Stable Convection Rolls (1 < r < 13.93): trajectories spiral into C+ or C-\",\n      r < 24.06, \"Transient Chaos / Preturbulence (13.93 < r < 24.06): chaotic saddle before settling to C+ or C-\",\n      r < rH, \"Bistability (24.06 < r < 24.74): strange attractor coexists with stable C+ and C-\",\n      r < 145, \"Chaotic Regime (r > 24.74): Lorenz strange attractor (with periodic windows)\",\n      r <= 166.07, \"Period-Doubling Window (145 <= r <= 166.07): reverse cascade as r decreases\",\n      r <= 167.5, \"Intermittent Chaos (r \\[TildeTilde] 166.3): laminar periodic spells + chaotic bursts\",\n      True, \"High-r Chaotic / Periodic Windows (r > 167.5)\"\n    ];\n\n    (* Strogatz markers: solid black dot = stable sink, open circle = unstable *)\n    eqGraphics = If[\n      r <= 1,\n      Graphics3D[{\n        Text[Style[\"\\[FilledCircle]\", 18, Black], {0, 0, 0}],\n        Text[Style[\"O (stable)\", 11, Bold, Black], {0, 0, 0.35}]\n      }],\n      Module[{cCoord = Sqrt[b*(r - 1)], cGlyph = If[r < rH, \"\\[FilledCircle]\", \"\\[EmptyCircle]\"]},\n        Graphics3D[{\n          Text[Style[\"\\[EmptyCircle]\", 17, Bold, Black], {0, 0, 0}],\n          Text[Style[cGlyph, 18, Bold, Black], {cCoord, cCoord, r - 1}],\n          Text[Style[cGlyph, 18, Bold, Black], {-cCoord, -cCoord, r - 1}]\n        }]\n      ]\n    ];\n\n    p3d = Show[\n      ParametricPlot3D[\n        {xF[t], yF[t], zF[t]},\n        {t, tStart, tMax},\n        PlotPoints -> 300,\n        MaxRecursion -> 4,\n        PlotStyle -> Thickness[0.0025],\n        ColorFunction -> Function[{xv, yv, zv, tv}, ColorData[\"TemperatureMap\"][tv]],\n        AxesLabel -> {\"x\", \"y\", \"z\"},\n        PlotRange -> All,\n        BoxRatios -> {1, 1, 1},\n        ViewPoint -> {1.8, -2.6, 1.1},\n        ImageSize -> 400\n      ],\n      eqGraphics\n    ];\n\n    pTS = Plot[\n      xF[t],\n      {t, tStart, tMax},\n      PlotStyle -> Directive[Thick, RGBColor[0.12, 0.47, 0.71]],\n      AxesLabel -> {\"t\", \"x(t)\"},\n      PlotRange -> All,\n      PlotLabel -> Style[\"x(t) Time Series\", 12, Bold],\n      ImageSize -> 400\n    ];\n\n    Column[{\n      Style[Row[{\"r = \", NumberForm[N[r], {5, 2}], \"  |  \", regimeLabel}], 12, Bold, RGBColor[0.1, 0.25, 0.5]],\n      Spacer[6],\n      Row[{p3d, Spacer[12], pTS}]\n    }, Alignment -> Center]\n  ],\n  {{r, 28, \"Rayleigh parameter r\"}, 0.5, 220, 0.1, Appearance -> \"Labeled\"},\n  Row[{\"Presets:  \", SetterBar[Dynamic[r], {\n    0.5 -> \"Sink (0.5)\",\n    10 -> \"Rolls (10)\",\n    21 -> \"Transient (21)\",\n    28 -> \"Chaos (28)\",\n    160 -> \"Period-1 (160)\",\n    150 -> \"Period-2 (150)\",\n    148 -> \"Period-4 (148)\",\n    145 -> \"Chaos (145)\",\n    166.3 -> \"Intermittent (166.3)\"\n  }]}],\n  {{skipTransient, False, \"Skip transient (t > 25)\"}, {False, True}},\n  {{tMax, 65, \"Max time tMax\"}, 30, 120, 5, Appearance -> \"Labeled\"},\n  TrackedSymbols :> {r, skipTransient, tMax},\n  ContinuousAction -> False\n]", "Input", ExpressionUUID->"3148c9e1-3977-420f-a818-5a12cda5dea4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["5. The 1D Lorenz Return Map (z_{n+1} vs. z_n)", "Section", Background->RGBColor[0.95, 0.97, 1.0], ExpressionUUID->"33f1bb3f-5986-4cdf-bc0e-fd05b3999b35"],
+
+Cell[TextData[{
+ "Because phase-space volume contracts at the staggering rate ",
+ StyleBox["Exp[-41 t / 3]", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", trajectories flatten onto an almost two-dimensional branched sheet. Lorenz realized he could reduce the 3D continuous ODE to a 1D discrete map by recording successive local maxima ",
+ StyleBox["z_1, z_2, z_3, ...", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " of ",
+ StyleBox["z(t)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and plotting ",
+ StyleBox["z_{n+1}", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " against ",
+ StyleBox["z_n", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " (Strogatz \[Section]9.4). Since ",
+ StyleBox["z'(t) = x(t) y(t) - b z(t)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", every local maximum of ",
+ StyleBox["z(t)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " occurs at an exact downward zero-crossing of ",
+ StyleBox["x(t) y(t) - b z(t)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", which we capture cleanly with ",
+ StyleBox["WhenEvent", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " inside ",
+ StyleBox["NDSolveValue", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " (and cross-check with ",
+ StyleBox["FindPeaks", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ")."
+}], "Text", ExpressionUUID->"feb0cc98-af92-4110-bacd-0c93a0e2cd45"],
+
+Cell[TextData[{
+ StyleBox["Why the Lorenz Map Proves No Stable Periodic Orbits Exist at r = 28: ", FontWeight->Bold],
+ "The extracted points collapse onto a razor-thin, tent-like cusp curve ",
+ StyleBox["z_{n+1} = f(z_n)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " whose slope satisfies ",
+ StyleBox["|f'(z)| > 1", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " everywhere! By the chain rule, any ",
+ StyleBox["p", FontSlant->Italic],
+ "-cycle has multiplier ",
+ StyleBox["|(f^p)'(z)| = Product[|f'(z_k)|] > 1", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", so ",
+ StyleBox["every periodic orbit is unstable", FontWeight->Bold],
+ " and tiny differences stretch on every single loop around the attractor."
+}], "Item", ExpressionUUID->"68de6404-ed1c-443b-b90f-1a399f6ac168"],
+
+Cell["(* Extract consecutive local maxima z_n at r = 28 using WhenEvent *)\ntReturnMax = 350;\ntTransient = 20;\n\n{zSolReturn, sownData} = Reap[\n  Module[{x, y, z, t, sigma = 10, r = 28, b = 8/3},\n    NDSolveValue[\n      {\n        x'[t] == sigma*(y[t] - x[t]),\n        y'[t] == r*x[t] - y[t] - x[t]*z[t],\n        z'[t] == x[t]*y[t] - b*z[t],\n        x[0] == 0, y[0] == 1, z[0] == 0,\n        WhenEvent[x[t]*y[t] - b*z[t] < 0, If[t > tTransient, Sow[z[t]]]]\n      },\n      z,\n      {t, 0, tReturnMax},\n      MaxSteps -> Infinity,\n      AccuracyGoal -> 12,\n      PrecisionGoal -> 12\n    ]\n  ]\n];\n\nzPeaksWhenEvent = First[sownData];\nreturnPairs = Partition[zPeaksWhenEvent, 2, 1];\n\n(* Cross-check peak count and range using FindPeaks on a uniform sample *)\nzSamples = Table[zSolReturn[t], {t, tTransient, tReturnMax, 0.01}];\nzPeaksFindPeaks = FindPeaks[zSamples][[All, 2]];\n\nColumn[{\n  Row[{\"WhenEvent local maxima extracted: \", Length[zPeaksWhenEvent],\n       \"  |  z_n range: \", NumberForm[MinMax[zPeaksWhenEvent], {4, 2}]}],\n  Row[{\"FindPeaks cross-check count:      \", Length[zPeaksFindPeaks],\n       \"  |  z_n range: \", NumberForm[MinMax[zPeaksFindPeaks], {4, 2}]}],\n  Spacer[8],\n  Show[\n    ListPlot[\n      returnPairs,\n      PlotStyle -> Directive[PointSize[0.012], RGBColor[0.12, 0.47, 0.71]],\n      PlotRange -> {{28, 50}, {28, 50}},\n      AspectRatio -> 1,\n      Frame -> True,\n      FrameLabel -> {Style[\"z_n\", 13, Italic], Style[\"z_{n+1}\", 13, Italic]},\n      PlotLabel -> Style[\"1D Lorenz Return Map (\\[Sigma] = 10, b = 8/3, r = 28)\", 14, Bold],\n      GridLines -> Automatic,\n      GridLinesStyle -> Directive[LightGray, Dotted],\n      ImageSize -> 480\n    ],\n    Plot[\n      u,\n      {u, 28, 50},\n      PlotStyle -> Directive[Dashed, GrayLevel[0.45]]\n    ],\n    Graphics[{\n      Text[Style[\"z_{n+1} = z_n\", 11, Italic, GrayLevel[0.35]], {45.5, 43.2}],\n      Text[Style[\"Cusp near z_n \\[TildeTilde] 38.5\\n(|f'(z)| > 1 everywhere)\", 11, Bold, RGBColor[0.7, 0.15, 0.15]], {34.5, 47.0}]\n    }]\n  ]\n}]", "Input", ExpressionUUID->"4b2e4cac-3d60-4956-b071-38022c209498"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["6. Active Practice (Strogatz Ch. 9 Exercises)", "Section", Background->RGBColor[0.95, 0.97, 1.0], ExpressionUUID->"67acb1ec-6513-480b-9f5b-e99e3cf62971"],
+
+Cell["Try the following exercises in Exercises/ (scratch notebook or paper) before checking any solutions:", "Text", ExpressionUUID->"c6bbcdca-0999-4924-bffa-cda1f3c9f2e2"],
+
+Cell[TextData[{
+ StyleBox["Exercise 9.2.1 (Subcritical Hopf Threshold r_H): ", FontWeight->Bold],
+ "Starting from the cubic characteristic polynomial at C+ / C-, ",
+ StyleBox["lambda^3 + (sigma + b + 1) lambda^2 + b(sigma + r) lambda + 2 sigma b(r - 1) = 0", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ", substitute ",
+ StyleBox["lambda = i omega", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " directly by hand to derive ",
+ StyleBox["r_H = sigma(sigma + b + 3)/(sigma - b - 1)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " and the Hopf frequency ",
+ StyleBox["omega_H", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ ". Explain geometrically and algebraically why no Hopf bifurcation occurs if ",
+ StyleBox["sigma <= b + 1", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "."
+}], "Item", ExpressionUUID->"cc370f1a-7fd6-4bbc-8c01-ce06cf388840"],
+
+Cell[TextData[{
+ StyleBox["Exercise 9.2.4 (Invariance of the z-Axis): ", FontWeight->Bold],
+ "Show analytically that the z-axis is an invariant line of the Lorenz equations, solve for ",
+ StyleBox["z(t)", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ " explicitly on that axis, and explain what this implies about trajectories starting very close to the z-axis for ",
+ StyleBox["r > 1", FontFamily->"Consolas", Background->GrayLevel[0.95]],
+ "."
+}], "Item", ExpressionUUID->"b601962e-4668-4dea-9f34-8ae3b712163e"]
+}, Open  ]]
+}, Open  ]]
+},
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"eb4a6939-db12-4cfe-a80f-b844cc6b345d"
+]
+(* End of Notebook Content *)
